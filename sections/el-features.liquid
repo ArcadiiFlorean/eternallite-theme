@@ -1,0 +1,350 @@
+<!-- ETERNALITE FEATURES/TRUST - LUXURY SVG ICONS -->
+<style>
+/* ========== FEATURES SECTION ========== */
+.el-features {
+  padding: 120px 50px;
+  background: #ffffff;
+  position: relative;
+}
+
+.el-features__header {
+  text-align: center;
+  margin-bottom: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.el-features__label {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #0d5c3f;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.el-features__title {
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 300;
+  color: #1a1a1a;
+  margin: 0;
+  font-family: 'Times New Roman', Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
+.el-features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ========== FEATURE CARD ========== */
+.el-feature-card {
+  position: relative;
+  background: #ffffff;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border: 1px solid rgba(0,0,0,0.06);
+  text-align: center;
+  padding: 60px 40px 50px;
+}
+
+.el-feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.el-feature-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+  border-color: rgba(212, 175, 55, 0.15);
+}
+
+.el-feature-card:hover::before {
+  width: 100%;
+}
+
+/* ========== ICON CONTAINER ========== */
+.el-feature-card__icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.el-feature-card__icon::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  transition: all 0.5s ease;
+}
+
+.el-feature-card:hover .el-feature-card__icon::before {
+  border-color: rgba(212, 175, 55, 0.3);
+  transform: scale(1.08);
+}
+
+.el-feature-card__icon svg {
+  width: 44px;
+  height: 44px;
+  stroke: #d4af37;
+  fill: none;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: all 0.5s ease;
+}
+
+.el-feature-card:hover .el-feature-card__icon svg {
+  stroke: #c9a84c;
+  transform: scale(1.08);
+}
+
+/* ========== DIVIDER ========== */
+.el-feature-card__divider {
+  width: 40px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.3);
+  margin: 0 auto 28px;
+  transition: width 0.4s ease;
+}
+
+.el-feature-card:hover .el-feature-card__divider {
+  width: 60px;
+  background: #d4af37;
+}
+
+/* ========== CONTENT ========== */
+.el-feature-card__title {
+  font-size: 22px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0 0 16px 0;
+  font-family: 'Times New Roman', Georgia, serif;
+  letter-spacing: 0.02em;
+  transition: color 0.4s ease;
+}
+
+.el-feature-card:hover .el-feature-card__title {
+  color: #0d5c3f;
+}
+
+.el-feature-card__description {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ========== RESPONSIVE ========== */
+@media screen and (max-width: 1024px) {
+  .el-features {
+    padding: 80px 30px;
+  }
+
+  .el-features__grid {
+    gap: 30px;
+  }
+
+  .el-feature-card {
+    padding: 50px 30px 40px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .el-features {
+    padding: 70px 25px;
+  }
+
+  .el-features__grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+
+  .el-feature-card:hover {
+    transform: translateY(-8px);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .el-features {
+    padding: 60px 20px;
+  }
+
+  .el-features__header {
+    margin-bottom: 50px;
+  }
+
+  .el-feature-card {
+    padding: 40px 24px 36px;
+  }
+}
+</style>
+
+<section class="el-features">
+  <div class="el-features__header">
+    <span class="el-features__label">{{ section.settings.label }}</span>
+    <h2 class="el-features__title">{{ section.settings.title }}</h2>
+  </div>
+
+  <div class="el-features__grid">
+
+    <!-- Feature 1: Free & Fast Delivery -->
+    <div class="el-feature-card">
+      <div class="el-feature-card__icon">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 30V12a2 2 0 012-2h22a2 2 0 012 2v18"/>
+          <path d="M30 20h6l6 8v6h-4"/>
+          <path d="M4 34h2"/>
+          <circle cx="13" cy="35" r="4"/>
+          <circle cx="35" cy="35" r="4"/>
+          <path d="M17 34h14"/>
+          <path d="M15 18h8"/>
+          <path d="M15 23h5"/>
+        </svg>
+      </div>
+      <div class="el-feature-card__divider"></div>
+      <h3 class="el-feature-card__title">{{ section.settings.card1_title }}</h3>
+      <p class="el-feature-card__description">{{ section.settings.card1_description }}</p>
+    </div>
+
+    <!-- Feature 2: 24/7 Online Support -->
+    <div class="el-feature-card">
+      <div class="el-feature-card__icon">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 22v-2a16 16 0 10-32 0v2"/>
+          <path d="M8 24a4 4 0 00-4 4v2a4 4 0 004 4h1V24H8z"/>
+          <path d="M40 24a4 4 0 014 4v2a4 4 0 01-4 4h-1V24h1z"/>
+          <path d="M39 34v2a6 6 0 01-6 6h-4"/>
+          <rect x="22" y="40" width="6" height="4" rx="2"/>
+          <circle cx="24" cy="18" r="2" fill="#d4af37" stroke="none"/>
+          <path d="M24 22v6"/>
+          <path d="M21 28h6"/>
+        </svg>
+      </div>
+      <div class="el-feature-card__divider"></div>
+      <h3 class="el-feature-card__title">{{ section.settings.card2_title }}</h3>
+      <p class="el-feature-card__description">{{ section.settings.card2_description }}</p>
+    </div>
+
+    <!-- Feature 3: 30-Day Guarantee -->
+    <div class="el-feature-card">
+      <div class="el-feature-card__icon">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 4l6 6h8v8l6 6-6 6v8h-8l-6 6-6-6H10v-8l-6-6 6-6v-8h8l6-6z"/>
+          <circle cx="24" cy="24" r="9"/>
+          <path d="M20 24l3 3 6-6"/>
+        </svg>
+      </div>
+      <div class="el-feature-card__divider"></div>
+      <h3 class="el-feature-card__title">{{ section.settings.card3_title }}</h3>
+      <p class="el-feature-card__description">{{ section.settings.card3_description }}</p>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EL Features",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Why Choose Us"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "The ETERNALITE Promise"
+    },
+    {
+      "type": "header",
+      "content": "Card 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "card1_image",
+      "label": "Card 1 Image (optional)"
+    },
+    {
+      "type": "text",
+      "id": "card1_title",
+      "label": "Card 1 Title",
+      "default": "Free & Fast Delivery"
+    },
+    {
+      "type": "textarea",
+      "id": "card1_description",
+      "label": "Card 1 Description",
+      "default": "Enjoy complimentary shipping across the UK. Quick, reliable, and hassle-free delivery straight to your door."
+    },
+    {
+      "type": "header",
+      "content": "Card 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "card2_image",
+      "label": "Card 2 Image (optional)"
+    },
+    {
+      "type": "text",
+      "id": "card2_title",
+      "label": "Card 2 Title",
+      "default": "24/7 Online Support"
+    },
+    {
+      "type": "textarea",
+      "id": "card2_description",
+      "label": "Card 2 Description",
+      "default": "Our friendly support team is here for you anytime, day or night. Ready to help with anything you need."
+    },
+    {
+      "type": "header",
+      "content": "Card 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "card3_image",
+      "label": "Card 3 Image (optional)"
+    },
+    {
+      "type": "text",
+      "id": "card3_title",
+      "label": "Card 3 Title",
+      "default": "30-Day Guarantee"
+    },
+    {
+      "type": "textarea",
+      "id": "card3_description",
+      "label": "Card 3 Description",
+      "default": "Not satisfied? Return within 30 days for a full refund. No questions asked. Your satisfaction is our priority."
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Features"
+    }
+  ]
+}
+{% endschema %}

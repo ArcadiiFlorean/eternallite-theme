@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "el-product-breadcrumbs",
+      "settings": {}
+    },
+    "hero": {
+      "type": "el-product-hero",
+      "blocks": {
+        "benefit_1": { "type": "benefit", "settings": { "text": "Enhanced mental clarity and focus" } },
+        "benefit_2": { "type": "benefit", "settings": { "text": "Sustained natural energy" } },
+        "benefit_3": { "type": "benefit", "settings": { "text": "Supports gut health and immunity" } },
+        "benefit_4": { "type": "benefit", "settings": { "text": "Reduces mental fatigue" } },
+        "trust_1":   { "type": "trust_item", "settings": { "icon": "truck",  "title": "Shipping", "body": "Free · Orders £30+" } },
+        "trust_2":   { "type": "trust_item", "settings": { "icon": "beaker", "title": "Tested",   "body": "Lab verified" } },
+        "trust_3":   { "type": "trust_item", "settings": { "icon": "crown",  "title": "British",  "body": "Made in UK" } },
+        "trust_4":   { "type": "trust_item", "settings": { "icon": "return", "title": "Returns",  "body": "30 days" } }
+      },
+      "block_order": [ "benefit_1", "benefit_2", "benefit_3", "benefit_4", "trust_1", "trust_2", "trust_3", "trust_4" ],
+      "settings": {}
+    },
+    "description-band": {
+      "type": "el-product-description",
+      "settings": {}
+    },
+    "accordion": {
+      "type": "el-product-accordion",
+      "blocks": {
+        "panel_1": {
+          "type": "panel",
+          "settings": {
+            "title": "Description",
+            "content": "<p>Think Sharper. Feel Lighter. Perform Better.</p><p>A science-backed formula designed for focus, energy and gut health. No fillers, no compromises.</p><p><strong>Key Benefits</strong></p><ul><li>Enhanced mental clarity and focus</li><li>Sustained natural energy without crashes</li><li>Supports gut health and immunity</li><li>Reduces mental fatigue</li></ul>",
+            "default_open": true
+          }
+        },
+        "panel_2": {
+          "type": "panel",
+          "settings": {
+            "title": "Ingredients",
+            "content": "<p><strong>Premium Ingredients</strong></p><ul><li>Safr'Inside® 30mg — Clinically studied saffron extract for mood and focus</li><li>EnXtra® 300mg — Patented Alpinia galanga for mental alertness</li><li>BC30® 1B CFU — Probiotic for gut health and immunity</li><li>Vitamin B12 25µg — Energy and cognitive function</li><li>Vitamin C 150mg — Antioxidant protection</li><li>Zinc 10mg — Immune support</li></ul>"
+          }
+        },
+        "panel_3": {
+          "type": "panel",
+          "settings": {
+            "title": "How to Use",
+            "content": "<p>Take 2 capsules daily with water, preferably in the morning.</p><p>60 capsules | 30-day supply | Made in the UK | 100% Vegan</p>"
+          }
+        }
+      },
+      "block_order": [ "panel_1", "panel_2", "panel_3" ],
+      "settings": {}
+    },
+    "cta-final": {
+      "type": "el-product-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "hero",
+    "description-band",
+    "accordion",
+    "cta-final"
+  ]
+}

@@ -1,0 +1,605 @@
+{%- if section.settings.show_section -%}
+
+<style>
+.el-home-ingredients {
+  /* v3 design tokens — scoped to el-home-* family */
+  --el-home-bg: #ffffff;
+  --el-home-surface: #f5f5f7;
+  --el-home-cream: #ece8df;
+  --el-home-text: #1d1d1f;
+  --el-home-text-muted: #6e6e73;
+  --el-home-text-subtle: #86868b;
+  --el-home-accent: #c9a961;
+  --el-home-accent-deep: #8a7538;
+  --el-home-accent-soft-bg: rgba(201, 169, 97, 0.08);
+  --el-home-accent-soft-border: rgba(201, 169, 97, 0.55);
+  --el-home-border: #e8e8ea;
+  --el-home-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --el-home-max-width: 1440px;
+  --el-home-gutter: 40px;
+  --el-home-ingredients-gap: 16px;
+
+  color: var(--el-home-text);
+  padding-top: var(--el-home-ingredients-pad-top, 120px);
+  padding-bottom: var(--el-home-ingredients-pad-bottom, 120px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-home-ingredients--bg-white   { background: var(--el-home-bg); }
+.el-home-ingredients--bg-surface { background: var(--el-home-surface); }
+
+.el-home-ingredients,
+.el-home-ingredients__title,
+.el-home-ingredients__eyebrow,
+.el-home-ingredients__intro-text,
+.el-home-ingredients__pillar,
+.el-home-ingredients__badge-patented,
+.el-home-ingredients__brand,
+.el-home-ingredients__ingredient-name,
+.el-home-ingredients__description,
+.el-home-ingredients__role,
+.el-home-ingredients__dose,
+.el-home-ingredients__footer-note,
+.el-home-ingredients__footer-link,
+.el-home-ingredients__placeholder-eyebrow,
+.el-home-ingredients__placeholder-label,
+.el-home-ingredients__placeholder-note,
+.el-home-ingredients__placeholder-format {
+  font-family: var(--el-home-font);
+  font-style: normal;
+}
+
+.el-home-ingredients *,
+.el-home-ingredients *::before,
+.el-home-ingredients *::after { box-sizing: border-box; }
+
+/* ---- Intro ---- */
+.el-home-ingredients__intro {
+  max-width: var(--el-home-max-width);
+  margin: 0 auto 80px;
+  padding: 0 var(--el-home-gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.el-home-ingredients__intro-left { max-width: 900px; }
+.el-home-ingredients__intro-right {
+  max-width: 440px;
+  padding-bottom: 12px;
+}
+
+.el-home-ingredients__eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--el-home-accent);
+}
+
+.el-home-ingredients__title {
+  margin: 16px 0 0;
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--el-home-text);
+}
+
+.el-home-ingredients__title-muted { color: var(--el-home-text-muted); }
+
+.el-home-ingredients__intro-text {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--el-home-text-muted);
+}
+
+/* ---- Grid ---- */
+.el-home-ingredients__grid {
+  max-width: var(--el-home-max-width);
+  margin: 0 auto;
+  padding: 0 var(--el-home-gutter);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--el-home-ingredients-gap);
+}
+
+/* ---- Card ---- */
+.el-home-ingredients__card {
+  margin: 0;
+  padding: 0;
+  background: var(--el-home-bg);
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.el-home-ingredients__image-frame {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--el-home-cream);
+  overflow: hidden;
+}
+
+.el-home-ingredients__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Placeholder (cream tone) ---- */
+.el-home-ingredients__placeholder {
+  position: absolute;
+  inset: 0;
+  background: var(--el-home-cream);
+  color: var(--el-home-text);
+}
+
+.el-home-ingredients__placeholder-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(29, 29, 31, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 29, 31, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.el-home-ingredients__placeholder-tick {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0.6;
+}
+.el-home-ingredients__placeholder-tick--tl { top: 20px; left: 20px;
+  border-top: 1px solid var(--el-home-text-muted);
+  border-left: 1px solid var(--el-home-text-muted); }
+.el-home-ingredients__placeholder-tick--tr { top: 20px; right: 20px;
+  border-top: 1px solid var(--el-home-text-muted);
+  border-right: 1px solid var(--el-home-text-muted); }
+.el-home-ingredients__placeholder-tick--bl { bottom: 20px; left: 20px;
+  border-bottom: 1px solid var(--el-home-text-muted);
+  border-left: 1px solid var(--el-home-text-muted); }
+.el-home-ingredients__placeholder-tick--br { bottom: 20px; right: 20px;
+  border-bottom: 1px solid var(--el-home-text-muted);
+  border-right: 1px solid var(--el-home-text-muted); }
+
+.el-home-ingredients__placeholder-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 0 16px;
+  width: 100%;
+}
+
+.el-home-ingredients__placeholder-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--el-home-text-muted);
+  margin-bottom: 14px;
+}
+
+.el-home-ingredients__placeholder-label {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--el-home-text);
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.25;
+}
+
+.el-home-ingredients__placeholder-note {
+  font-size: 13px;
+  color: var(--el-home-text-muted);
+  margin: 12px auto 0;
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+.el-home-ingredients__placeholder-format {
+  position: absolute;
+  left: 20px;
+  bottom: 14px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--el-home-text-muted);
+}
+
+/* ---- Card body ---- */
+.el-home-ingredients__card-body {
+  padding: 32px 32px 36px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.el-home-ingredients__card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 12px;
+}
+
+.el-home-ingredients__pillar {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--el-home-text-muted);
+}
+
+.el-home-ingredients__badge-patented {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--el-home-accent-deep);
+  border: 1px solid var(--el-home-accent-soft-border);
+  background: var(--el-home-accent-soft-bg);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.el-home-ingredients__brand {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--el-home-text);
+}
+
+.el-home-ingredients__ingredient-name {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--el-home-text-muted);
+}
+
+.el-home-ingredients__description {
+  margin: 20px 0 24px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--el-home-text-muted);
+}
+
+.el-home-ingredients__card-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--el-home-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.el-home-ingredients__role {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--el-home-text-muted);
+}
+
+.el-home-ingredients__dose {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--el-home-text);
+}
+
+/* ---- Footer (below grid) ---- */
+.el-home-ingredients__footer {
+  max-width: var(--el-home-max-width);
+  margin: 56px auto 0;
+  padding: 0 var(--el-home-gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.el-home-ingredients__footer-note {
+  margin: 0;
+  max-width: 640px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--el-home-text-subtle);
+}
+
+.el-home-ingredients__footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--el-home-text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.el-home-ingredients__footer-link:hover { border-bottom-color: var(--el-home-text); }
+
+.el-home-ingredients__footer-link-arrow {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.el-home-ingredients__footer-link:hover .el-home-ingredients__footer-link-arrow {
+  transform: translateX(2px);
+}
+
+/* ---- Responsive ---- */
+/* Tablet 900-1100 — 3 cols, tighter */
+@media screen and (max-width: 1100px) {
+  .el-home-ingredients { --el-home-gutter: 30px; }
+  .el-home-ingredients__card-body { padding: 28px 24px 32px; }
+  .el-home-ingredients__brand { font-size: 24px; }
+}
+
+/* Mobile 600-900 — 2 cols, stack intro */
+@media screen and (max-width: 900px) {
+  .el-home-ingredients__intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+  .el-home-ingredients__intro-right { padding-bottom: 0; }
+  .el-home-ingredients__grid { grid-template-columns: repeat(2, 1fr); }
+  .el-home-ingredients__title { font-size: clamp(40px, 8vw, 64px); }
+  .el-home-ingredients__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 40px;
+  }
+}
+
+/* Mobile small <600 — 1 col */
+@media screen and (max-width: 600px) {
+  .el-home-ingredients { --el-home-gutter: 20px; }
+  .el-home-ingredients__intro { margin-bottom: 48px; }
+  .el-home-ingredients__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .el-home-ingredients__title { font-size: clamp(32px, 10vw, 52px); }
+  .el-home-ingredients__intro-text { font-size: 16px; }
+  .el-home-ingredients__card-body { padding: 24px 20px 28px; }
+  .el-home-ingredients__brand { font-size: 22px; }
+  .el-home-ingredients__dose { font-size: 18px; }
+}
+</style>
+
+<section
+  class="el-home-ingredients el-home-ingredients--bg-{{ section.settings.section_bg }}"
+  aria-labelledby="el-home-ingredients-title-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  style="--el-home-ingredients-pad-top: {{ section.settings.padding_top }}px; --el-home-ingredients-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+
+  <div class="el-home-ingredients__intro">
+    <div class="el-home-ingredients__intro-left">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="el-home-ingredients__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      <h2 class="el-home-ingredients__title" id="el-home-ingredients-title-{{ section.id }}">
+        <span class="el-home-ingredients__title-lead">{{ section.settings.title_lead | escape }}</span>
+        <span class="el-home-ingredients__title-muted"> {{ section.settings.title_muted | escape }}</span>
+      </h2>
+    </div>
+
+    {%- if section.settings.intro_paragraph != blank -%}
+      <div class="el-home-ingredients__intro-right">
+        <p class="el-home-ingredients__intro-text">{{ section.settings.intro_paragraph | escape }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="el-home-ingredients__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ingredient' -%}
+          {%- assign is_patented = false -%}
+          {%- if block.settings.brand != blank or block.settings.is_patented -%}
+            {%- assign is_patented = true -%}
+          {%- endif -%}
+
+          {%- assign img_label = block.settings.image_label_override -%}
+          {%- if img_label == blank -%}
+            {%- if block.settings.brand != blank -%}
+              {%- assign img_label = block.settings.brand | append: ' — hero photography' -%}
+            {%- else -%}
+              {%- assign img_label = block.settings.name | append: ' — hero photography' -%}
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- assign img_note = 'A clean, editorial shot of ' | append: block.settings.name | downcase | append: ' — ingredient hero style.' -%}
+
+          <article class="el-home-ingredients__card" role="listitem" {{ block.shopify_attributes }}>
+            <div class="el-home-ingredients__image-frame">
+              {%- if block.settings.image != blank -%}
+                <img
+                  class="el-home-ingredients__image"
+                  src="{{ block.settings.image | image_url: width: 1200 }}"
+                  srcset="{{ block.settings.image | image_url: width: 400 }} 400w, {{ block.settings.image | image_url: width: 600 }} 600w, {{ block.settings.image | image_url: width: 900 }} 900w, {{ block.settings.image | image_url: width: 1200 }} 1200w"
+                  sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+                  alt="{{ img_label | escape }}"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <div class="el-home-ingredients__placeholder" aria-label="Image placeholder: {{ img_label | escape }}">
+                  <div class="el-home-ingredients__placeholder-grid" aria-hidden="true"></div>
+                  <span class="el-home-ingredients__placeholder-tick el-home-ingredients__placeholder-tick--tl" aria-hidden="true"></span>
+                  <span class="el-home-ingredients__placeholder-tick el-home-ingredients__placeholder-tick--tr" aria-hidden="true"></span>
+                  <span class="el-home-ingredients__placeholder-tick el-home-ingredients__placeholder-tick--bl" aria-hidden="true"></span>
+                  <span class="el-home-ingredients__placeholder-tick el-home-ingredients__placeholder-tick--br" aria-hidden="true"></span>
+                  <div class="el-home-ingredients__placeholder-center">
+                    <div class="el-home-ingredients__placeholder-eyebrow">Image placeholder</div>
+                    <div class="el-home-ingredients__placeholder-label">{{ img_label | escape }}</div>
+                    <div class="el-home-ingredients__placeholder-note">{{ img_note | escape }}</div>
+                  </div>
+                  <div class="el-home-ingredients__placeholder-format" aria-hidden="true">[ Format · Square 1:1 ]</div>
+                </div>
+              {%- endif -%}
+            </div>
+
+            <div class="el-home-ingredients__card-body">
+              <div class="el-home-ingredients__card-header">
+                {%- if block.settings.pillar != blank -%}
+                  <span class="el-home-ingredients__pillar">{{ block.settings.pillar | capitalize }}</span>
+                {%- endif -%}
+                {%- if is_patented -%}
+                  <span class="el-home-ingredients__badge-patented">Patented</span>
+                {%- endif -%}
+              </div>
+
+              {%- if block.settings.brand != blank -%}
+                <h3 class="el-home-ingredients__brand">{{ block.settings.brand | escape }}</h3>
+                <div class="el-home-ingredients__ingredient-name">{{ block.settings.name | escape }}</div>
+              {%- else -%}
+                <h3 class="el-home-ingredients__brand">{{ block.settings.name | escape }}</h3>
+              {%- endif -%}
+
+              {%- if block.settings.description != blank -%}
+                <p class="el-home-ingredients__description">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+
+              <div class="el-home-ingredients__card-footer">
+                {%- if block.settings.role != blank -%}
+                  <span class="el-home-ingredients__role">{{ block.settings.role | escape }}</span>
+                {%- endif -%}
+                {%- if block.settings.dose != blank -%}
+                  <span class="el-home-ingredients__dose">{{ block.settings.dose | escape }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.footer_note != blank or section.settings.footer_link_url != blank -%}
+    <div class="el-home-ingredients__footer">
+      {%- if section.settings.footer_note != blank -%}
+        <p class="el-home-ingredients__footer-note">{{ section.settings.footer_note | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.footer_link_url != blank and section.settings.footer_link_label != blank -%}
+        <a href="{{ section.settings.footer_link_url }}" class="el-home-ingredients__footer-link">
+          {{ section.settings.footer_link_label | escape }}
+          <span class="el-home-ingredients__footer-link-arrow" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
+          </span>
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+</section>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Home Ingredients",
+  "tag": "section",
+  "class": "section-el-home-ingredients",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_section", "label": "Show section", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 120 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 120 },
+    {
+      "type": "select",
+      "id": "section_bg",
+      "label": "Section background",
+      "options": [
+        { "value": "white",   "label": "White" },
+        { "value": "surface", "label": "Surface (soft grey)" }
+      ],
+      "default": "surface"
+    },
+
+    { "type": "header", "content": "Intro" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Inside the capsule." },
+    { "type": "text", "id": "title_lead", "label": "Title — lead", "default": "Nine actives." },
+    { "type": "text", "id": "title_muted", "label": "Title — muted", "default": "Four of them patented." },
+    { "type": "textarea", "id": "intro_paragraph", "label": "Intro paragraph", "default": "Every milligram is disclosed. Each ingredient is dosed as in its pivotal clinical trial — not scattered through a proprietary blend." },
+
+    { "type": "header", "content": "Footer" },
+    { "type": "textarea", "id": "footer_note", "label": "Footer note", "default": "Patented ingredient names are registered trademarks of their respective holders, used under licence. No stimulants, no fillers, no titanium dioxide." },
+    { "type": "text", "id": "footer_link_label", "label": "Footer link label", "default": "Download full specification" },
+    { "type": "url", "id": "footer_link_url", "label": "Footer link URL", "info": "If empty, the link is hidden." }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "select",
+          "id": "pillar",
+          "label": "Pillar tag",
+          "options": [
+            { "value": "focus",  "label": "Focus" },
+            { "value": "energy", "label": "Energy" },
+            { "value": "gut",    "label": "Gut" },
+            { "value": "sleep",  "label": "Sleep" }
+          ],
+          "default": "focus"
+        },
+        { "type": "text", "id": "brand", "label": "Brand name (patented)", "info": "e.g. Safr'Inside®. If set, card shows PATENTED badge automatically." },
+        { "type": "text", "id": "name", "label": "Ingredient name", "default": "Ingredient name" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "text", "id": "role", "label": "Role", "default": "Role" },
+        { "type": "text", "id": "dose", "label": "Dose", "default": "0 mg" },
+        { "type": "checkbox", "id": "is_patented", "label": "Force PATENTED badge (if no brand set)", "default": false },
+        { "type": "image_picker", "id": "image", "label": "Image (square 1:1 recommended)" },
+        { "type": "text", "id": "image_label_override", "label": "Placeholder label (shown if no image)", "info": "If empty, defaults to '{brand or name} — hero photography'." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Home Ingredients",
+      "blocks": [
+        { "type": "ingredient", "settings": { "pillar": "sleep",  "brand": "Safr'Inside®", "name": "Saffron Extract",    "description": "Patented cold-extracted saffron, concentrated to preserve the actives that support restful sleep and a steadier mood.", "role": "Mood & sleep quality",        "dose": "30 mg" } },
+        { "type": "ingredient", "settings": { "pillar": "energy", "brand": "EnXtra®",      "name": "Alpinia Galanga",    "description": "A clinically-studied root extract shown to support alert attention for up to five hours — no caffeine involved.",           "role": "Non-stimulant mental energy", "dose": "300 mg" } },
+        { "type": "ingredient", "settings": { "pillar": "sleep",  "brand": "KSM-66®",      "name": "Ashwagandha",        "description": "The most rigorously-studied ashwagandha on the market. Full-spectrum, standardised, and dosed as in trials.",             "role": "Stress regulation & sleep",   "dose": "300 mg" } },
+        { "type": "ingredient", "settings": { "pillar": "gut",    "brand": "BC30®",        "name": "Bacillus Coagulans", "description": "A spore-forming probiotic strain that survives stomach acid and colonises the gut without refrigeration.",                   "role": "Gut microbiome",              "dose": "1B CFU" } },
+        { "type": "ingredient", "settings": { "pillar": "focus",  "brand": "",             "name": "L-Theanine",         "description": "An amino acid from green tea, paired beautifully with the day's caffeine. Softens the edge without dulling it.",             "role": "Calm focus",                  "dose": "200 mg" } },
+        { "type": "ingredient", "settings": { "pillar": "gut",    "brand": "",             "name": "L-Glutamine",        "description": "The principal fuel for enterocytes — the cells that quietly maintain the gut lining, day in, day out.",                     "role": "Gut barrier integrity",       "dose": "200 mg" } },
+        { "type": "ingredient", "settings": { "pillar": "energy", "brand": "",             "name": "Vitamin B12",        "description": "Methylcobalamin — the bioidentical form. Contributes to the reduction of tiredness and fatigue (EFSA).",                   "role": "Energy & cognition",          "dose": "25 mcg" } },
+        { "type": "ingredient", "settings": { "pillar": "energy", "brand": "",             "name": "Vitamin C",          "description": "Calcium ascorbate — a gentler, non-acidic form. Contributes to normal energy-yielding metabolism (EFSA).",                  "role": "Antioxidant & energy",        "dose": "150 mg" } },
+        { "type": "ingredient", "settings": { "pillar": "focus",  "brand": "",             "name": "Zinc",               "description": "Zinc bisglycinate — a highly-absorbed chelated form. Contributes to normal cognitive function (EFSA).",                      "role": "Cognitive function",          "dose": "10 mg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

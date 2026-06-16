@@ -1,0 +1,724 @@
+{%- liquid
+  assign collection_handle = section.settings.collection
+  assign products_to_show = section.settings.products_per_page | default: 12
+  if collection_handle != blank
+    assign current_collection = collections[collection_handle]
+  else
+    assign current_collection = collection
+  endif
+-%}
+
+<style>
+.el-collection {
+  background: #ffffff;
+  color: #1a1a1a;
+  padding: 0;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* HERO — Luxury Editorial */
+.el-collection__header {
+  text-align: center;
+  padding: 120px 50px 80px 50px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.el-collection__header .el-deco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 20px;
+}
+.el-collection__header .el-deco-line {
+  height: 1px;
+  width: 60px;
+  background: #d4af37;
+  display: block;
+}
+.el-collection__header .el-deco-diamond {
+  width: 6px;
+  height: 6px;
+  background: #d4af37;
+  transform: rotate(45deg);
+  display: block;
+  flex-shrink: 0;
+}
+.el-collection__header .el-deco-dot {
+  width: 3px;
+  height: 3px;
+  background: rgba(212, 175, 55, 0.5);
+  border-radius: 50%;
+  display: block;
+  flex-shrink: 0;
+}
+
+.el-collection__label {
+  display: inline-block;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #d4af37;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.el-collection__title {
+  font-family: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(48px, 7vw, 80px);
+  font-weight: 400;
+  color: #0f1f18;
+  line-height: 1.05;
+  margin: 0 0 24px;
+}
+
+.el-collection__subtitle {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  color: #6b6b5e;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.el-collection__toolbar {
+  max-width: 1500px;
+  margin: 0 auto 60px auto;
+  padding: 22px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8f8f8;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  position: relative;
+  z-index: 1;
+}
+
+.el-collection__count {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: #1a1a1a;
+  text-transform: uppercase;
+}
+
+.el-collection__count strong {
+  color: #d4af37;
+  font-weight: 700;
+}
+
+.el-collection__sort {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.el-collection__sort-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #555555;
+  text-transform: uppercase;
+}
+
+.el-collection__sort-select {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  color: #1a1a1a;
+  padding: 12px 35px 12px 18px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.el-collection__sort-select:hover,
+.el-collection__sort-select:focus {
+  border-color: #0d5c3f;
+  outline: none;
+}
+
+.el-collection__sort-select option {
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+.el-collection__grid {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 50px 140px 50px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.el-product-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  flex-direction: column;
+}
+
+.el-product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 5;
+}
+
+.el-product-card:hover {
+  background: #ffffff;
+  border-color: #0d5c3f;
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08), 0 0 40px rgba(13, 92, 63, 0.08);
+}
+
+.el-product-card:hover::before {
+  opacity: 1;
+}
+
+.el-product-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  overflow: hidden;
+  background: #f8f8f8;
+}
+
+.el-product-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.6s ease;
+}
+
+.el-product-card__image--secondary {
+  opacity: 0;
+}
+
+.el-product-card:hover .el-product-card__image--primary {
+  transform: scale(1.08);
+  opacity: 0;
+}
+
+.el-product-card:hover .el-product-card__image--secondary {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.el-product-card__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f8f8;
+}
+
+.el-product-card__placeholder svg {
+  width: 60px;
+  height: 60px;
+  opacity: 0.18;
+  fill: #1a1a1a;
+}
+
+.el-product-card__badges {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 3;
+}
+
+.el-product-card__badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.el-product-card__badge--sold {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+.el-product-card__badge--sale {
+  background: #d4af37;
+  color: #1a1a1a;
+}
+
+.el-product-card__badge--new {
+  background: #ffffff;
+  color: #d4af37;
+  border: 1px solid #d4af37;
+}
+
+.el-product-card__quick {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 100%);
+  transform: translateY(100%);
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 4;
+}
+
+.el-product-card:hover .el-product-card__quick {
+  transform: translateY(0);
+}
+
+.el-product-card__quick-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  background: #d4af37;
+  color: #1a1a1a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.el-product-card__quick-btn:hover {
+  background: #0d5c3f;
+  color: #ffffff;
+}
+
+.el-product-card__quick-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.el-product-card__info {
+  padding: 28px 25px 30px 25px;
+  text-align: center;
+  position: relative;
+}
+
+.el-product-card__vendor {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: #d4af37;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.el-product-card__title {
+  font-size: 20px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0 0 10px 0;
+  font-family: 'Times New Roman', Georgia, serif;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  transition: color 0.3s ease;
+}
+
+.el-product-card:hover .el-product-card__title {
+  color: #0d5c3f;
+}
+
+.el-product-card__divider {
+  width: 30px;
+  height: 1px;
+  background: #e5e5e5;
+  margin: 16px auto;
+  transition: width 0.5s ease, background 0.5s ease;
+}
+
+.el-product-card:hover .el-product-card__divider {
+  width: 60px;
+  background: #0d5c3f;
+}
+
+.el-product-card__price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Times New Roman', Georgia, serif;
+}
+
+.el-product-card__price-current {
+  font-size: 22px;
+  font-weight: 400;
+  color: #1a1a1a;
+  letter-spacing: 0.02em;
+}
+
+.el-product-card__price-compare {
+  font-size: 16px;
+  color: #999999;
+  text-decoration: line-through;
+}
+
+.el-product-card__price--sale .el-product-card__price-current {
+  color: #d4af37;
+}
+
+.el-collection__empty {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 100px 50px 140px 50px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.el-collection__empty-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 30px;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.el-collection__empty-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: #d4af37;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.el-collection__empty-title {
+  font-size: 32px;
+  font-weight: 300;
+  color: #1a1a1a;
+  font-family: 'Times New Roman', Georgia, serif;
+  margin: 0 0 15px 0;
+}
+
+.el-collection__empty-text {
+  font-size: 15px;
+  color: #555555;
+  line-height: 1.8;
+  margin: 0 0 35px 0;
+}
+
+.el-collection__empty-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 40px;
+  background: #d4af37;
+  color: #1a1a1a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.4s ease;
+}
+
+.el-collection__empty-btn:hover {
+  background: #0d5c3f;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(13, 92, 63, 0.25);
+}
+
+@media screen and (max-width: 1200px) {
+  .el-collection__grid { grid-template-columns: repeat(3, 1fr); gap: 35px; }
+}
+
+@media screen and (max-width: 900px) {
+  .el-collection__header { padding: 100px 30px 70px 30px; }
+  .el-collection__toolbar { padding: 20px 30px; flex-direction: column; gap: 18px; align-items: flex-start; }
+  .el-collection__grid { grid-template-columns: repeat(2, 1fr); gap: 25px; padding: 0 30px 100px 30px; }
+  .el-product-card__info { padding: 22px 18px 25px 18px; }
+  .el-product-card__title { font-size: 17px; }
+  .el-product-card__price-current { font-size: 19px; }
+}
+
+@media screen and (max-width: 600px) {
+  .el-collection__header { padding: 90px 20px 60px 20px; }
+  .el-collection__title { font-size: clamp(38px, 10vw, 56px); }
+  .el-collection__toolbar { padding: 18px 20px; margin-bottom: 40px; }
+  .el-collection__grid { grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 0 20px 80px 20px; }
+  .el-product-card__info { padding: 18px 12px 22px 12px; }
+  .el-product-card__title { font-size: 15px; }
+  .el-product-card__vendor { font-size: 9px; }
+  .el-product-card__price-current { font-size: 16px; }
+  .el-product-card__price-compare { font-size: 13px; }
+  .el-product-card__badge { font-size: 9px; padding: 6px 10px; }
+  .el-product-card__quick { padding: 12px; }
+  .el-product-card__quick-btn { padding: 11px 14px; font-size: 10px; }
+}
+</style>
+
+<section class="el-collection">
+  <div class="el-collection__header">
+    <div class="el-deco" aria-hidden="true">
+      <span class="el-deco-dot"></span>
+      <span class="el-deco-line"></span>
+      <span class="el-deco-diamond"></span>
+      <span class="el-deco-line"></span>
+      <span class="el-deco-dot"></span>
+    </div>
+    {%- if section.settings.label != blank -%}
+      <span class="el-collection__label">{{ section.settings.label }}</span>
+    {%- endif -%}
+    <h1 class="el-collection__title">
+      {%- if section.settings.title != blank -%}
+        {{ section.settings.title }}
+      {%- else -%}
+        {{ current_collection.title | default: 'All Products' }}
+      {%- endif -%}
+    </h1>
+    <p class="el-collection__subtitle">
+      {%- if section.settings.subtitle != blank -%}
+        {{ section.settings.subtitle }}
+      {%- else -%}
+        {{ current_collection.description | strip_html | default: 'Premium, science-backed formulas crafted for daily performance and long-term wellbeing.' }}
+      {%- endif -%}
+    </p>
+  </div>
+
+  {%- if current_collection.products.size > 0 -%}
+    <div class="el-collection__toolbar">
+      <span class="el-collection__count">
+        Showing <strong>{{ current_collection.products.size }}</strong> {% if current_collection.products.size == 1 %}Product{% else %}Products{% endif %}
+      </span>
+      {%- if section.settings.show_sort -%}
+        <form class="el-collection__sort">
+          <label class="el-collection__sort-label" for="SortBy">Sort By</label>
+          <select name="sort_by" id="SortBy" class="el-collection__sort-select">
+            <option value="manual">Featured</option>
+            <option value="best-selling">Best Selling</option>
+            <option value="title-ascending">Alphabetical, A-Z</option>
+            <option value="title-descending">Alphabetical, Z-A</option>
+            <option value="price-ascending">Price, Low to High</option>
+            <option value="price-descending">Price, High to Low</option>
+            <option value="created-descending">Date, New to Old</option>
+            <option value="created-ascending">Date, Old to New</option>
+          </select>
+        </form>
+      {%- endif -%}
+    </div>
+
+    <div class="el-collection__grid">
+      {%- for product in current_collection.products limit: products_to_show -%}
+        <a href="{{ product.url }}" class="el-product-card">
+          <div class="el-product-card__media">
+            <div class="el-product-card__badges">
+              {%- if product.available == false -%}
+                <span class="el-product-card__badge el-product-card__badge--sold">Sold Out</span>
+              {%- elsif product.compare_at_price > product.price -%}
+                <span class="el-product-card__badge el-product-card__badge--sale">Sale</span>
+              {%- endif -%}
+              {%- if product.tags contains 'new' or product.tags contains 'New' -%}
+                <span class="el-product-card__badge el-product-card__badge--new">New</span>
+              {%- endif -%}
+            </div>
+
+            {%- if product.featured_image != blank -%}
+              <img
+                class="el-product-card__image el-product-card__image--primary"
+                src="{{ product.featured_image | image_url: width: 600 }}"
+                alt="{{ product.featured_image.alt | escape | default: product.title }}"
+                loading="lazy"
+                width="600"
+                height="660"
+              >
+              {%- if product.images[1] != blank -%}
+                <img
+                  class="el-product-card__image el-product-card__image--secondary"
+                  src="{{ product.images[1] | image_url: width: 600 }}"
+                  alt="{{ product.title | escape }}"
+                  loading="lazy"
+                  width="600"
+                  height="660"
+                >
+              {%- endif -%}
+            {%- else -%}
+              <div class="el-product-card__placeholder">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+            {%- endif -%}
+
+            {%- if section.settings.show_quick_add -%}
+              <div class="el-product-card__quick">
+                <span class="el-product-card__quick-btn">
+                  View Product
+                  <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="el-product-card__info">
+            {%- if section.settings.show_vendor and product.vendor != blank -%}
+              <span class="el-product-card__vendor">{{ product.vendor }}</span>
+            {%- endif -%}
+            <h3 class="el-product-card__title">{{ product.title }}</h3>
+            <div class="el-product-card__divider"></div>
+            <div class="el-product-card__price{% if product.compare_at_price > product.price %} el-product-card__price--sale{% endif %}">
+              <span class="el-product-card__price-current">{{ product.price | money }}</span>
+              {%- if product.compare_at_price > product.price -%}
+                <span class="el-product-card__price-compare">{{ product.compare_at_price | money }}</span>
+              {%- endif -%}
+            </div>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="el-collection__empty">
+      <div class="el-collection__empty-icon">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <h2 class="el-collection__empty-title">No Products Found</h2>
+      <p class="el-collection__empty-text">This collection is currently empty. Please check back soon as we're constantly adding new premium formulas to our range.</p>
+      <a href="{{ routes.root_url }}" class="el-collection__empty-btn">Return Home</a>
+    </div>
+  {%- endif -%}
+</section>
+
+{%- if section.settings.show_sort -%}
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var sortSelect = document.getElementById('SortBy');
+      if (!sortSelect) return;
+      var url = new URL(window.location.href);
+      var current = url.searchParams.get('sort_by');
+      if (current) sortSelect.value = current;
+      sortSelect.addEventListener('change', function() {
+        url.searchParams.set('sort_by', this.value);
+        window.location.href = url.toString();
+      });
+    });
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Collection",
+  "tag": "section",
+  "class": "section-el-collection",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Collection Source"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Leave empty to use the current collection page (e.g. /collections/all)"
+    },
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "THE ETERNALITE EDIT"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "info": "Leave empty to use the collection title"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "info": "Leave empty to use the collection description",
+      "default": "Premium, science-backed formulas crafted for daily performance and long-term wellbeing."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products to show",
+      "min": 4,
+      "max": 48,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show quick view button on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "Show sort dropdown",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Collection"
+    }
+  ]
+}
+{% endschema %}

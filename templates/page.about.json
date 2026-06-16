@@ -1,0 +1,95 @@
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "el-page-breadcrumbs",
+      "settings": {}
+    },
+    "hero": {
+      "type": "el-about-hero",
+      "settings": {}
+    },
+    "philosophy": {
+      "type": "el-about-philosophy",
+      "blocks": {
+        "principle_1": {
+          "type": "principle",
+          "settings": {
+            "number": "01",
+            "title": "Restraint over volume.",
+            "body": "Most supplements include 47 ingredients to tell you they're complete. We include 9 because each is dosed at clinical levels. The rest is dilution dressed as science."
+          }
+        },
+        "principle_2": {
+          "type": "principle",
+          "settings": {
+            "number": "02",
+            "title": "Transparency over proprietary blends.",
+            "body": "Every milligram of every active is disclosed on the label. No proprietary blends, no asterisks, no marketing names hiding under-dosing."
+          }
+        },
+        "principle_3": {
+          "type": "principle",
+          "settings": {
+            "number": "03",
+            "title": "Daily, not occasional.",
+            "body": "Cognitive Reserve is priced and designed to be taken every morning, indefinitely. Like brushing your teeth — not like a Monday detox."
+          }
+        }
+      },
+      "block_order": ["principle_1", "principle_2", "principle_3"],
+      "settings": {}
+    },
+    "reviewer": {
+      "type": "el-about-reviewer",
+      "settings": {}
+    },
+    "operations": {
+      "type": "el-about-operations",
+      "blocks": {
+        "op_1": {
+          "type": "operation_item",
+          "settings": {
+            "icon": "beaker",
+            "title": "Pharmaceutical-grade.",
+            "body": "Manufactured in a GMP-certified facility in Hertfordshire, UK."
+          }
+        },
+        "op_2": {
+          "type": "operation_item",
+          "settings": {
+            "icon": "shield",
+            "title": "Independently tested.",
+            "body": "Every batch is assayed for heavy metals, microbial load, and active content."
+          }
+        },
+        "op_3": {
+          "type": "operation_item",
+          "settings": {
+            "icon": "truck",
+            "title": "UK-shipped, climate-controlled.",
+            "body": "Free delivery on orders over £30, dispatched within 24 hours."
+          }
+        },
+        "op_4": {
+          "type": "operation_item",
+          "settings": {
+            "icon": "crown",
+            "title": "Sustainably packaged.",
+            "body": "Recyclable glass jar with cruelty-free, recycled-paper labels."
+          }
+        }
+      },
+      "block_order": ["op_1", "op_2", "op_3", "op_4"],
+      "settings": {}
+    },
+    "invitation": {
+      "type": "el-about-invitation",
+      "settings": {}
+    },
+    "letters": {
+      "type": "el-about-letters",
+      "settings": {}
+    }
+  },
+  "order": ["breadcrumbs", "hero", "philosophy", "reviewer", "operations", "invitation", "letters"]
+}

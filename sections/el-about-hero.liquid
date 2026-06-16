@@ -1,0 +1,143 @@
+{%- if section.settings.show_section -%}
+
+<style>
+.el-about-hero {
+  /* v3 design tokens — scoped to el-about-* family */
+  --el-about-bg: {{ section.settings.section_bg }};
+  --el-about-text: #1d1d1f;
+  --el-about-text-muted: #6e6e73;
+  --el-about-eyebrow: {{ section.settings.eyebrow_color }};
+  --el-about-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --el-about-hero-pad-top: {{ section.settings.padding_top }}px;
+  --el-about-hero-pad-bottom: {{ section.settings.padding_bottom }}px;
+  --el-about-hero-heading-max: {{ section.settings.heading_max_size }}px;
+  --el-about-hero-subline-max: {{ section.settings.subline_max_width }}px;
+
+  background: var(--el-about-bg);
+  color: var(--el-about-text);
+  padding: var(--el-about-hero-pad-top) 40px var(--el-about-hero-pad-bottom);
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-about-hero,
+.el-about-hero__eyebrow,
+.el-about-hero__heading,
+.el-about-hero__heading-muted,
+.el-about-hero__subline {
+  font-family: var(--el-about-font);
+  font-style: normal;
+}
+
+.el-about-hero *,
+.el-about-hero *::before,
+.el-about-hero *::after { box-sizing: border-box; }
+
+.el-about-hero__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.el-about-hero__eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-about-eyebrow);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.el-about-hero__heading {
+  margin: 24px 0 0;
+  font-size: clamp(64px, 10vw, var(--el-about-hero-heading-max));
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  color: var(--el-about-text);
+}
+
+.el-about-hero__heading-muted {
+  color: var(--el-about-text-muted);
+}
+
+.el-about-hero__subline {
+  margin: 40px auto 0;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--el-about-text-muted);
+  max-width: var(--el-about-hero-subline-max);
+}
+
+@media (max-width: 1100px) {
+  .el-about-hero__heading {
+    font-size: clamp(56px, 9vw, 80px);
+  }
+}
+
+@media (max-width: 700px) {
+  .el-about-hero {
+    padding: 100px 20px 70px;
+  }
+  .el-about-hero__heading {
+    font-size: clamp(48px, 12vw, 64px);
+    line-height: 1;
+  }
+  .el-about-hero__subline {
+    font-size: 18px;
+    margin-top: 28px;
+  }
+}
+</style>
+
+<section class="el-about-hero">
+  <div class="el-about-hero__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <div class="el-about-hero__eyebrow">{{ section.settings.eyebrow }}</div>
+    {%- endif -%}
+
+    <h1 class="el-about-hero__heading">
+      {{- section.settings.heading_lead -}}
+      {%- if section.settings.heading_muted != blank -%}
+        <br><span class="el-about-hero__heading-muted">{{ section.settings.heading_muted }}</span>
+      {%- endif -%}
+    </h1>
+
+    {%- if section.settings.subline != blank -%}
+      <p class="el-about-hero__subline">{{ section.settings.subline }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL About Hero",
+  "tag": "section",
+  "class": "section-el-about-hero",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_section",   "label": "Show section",   "default": true },
+    { "type": "color",    "id": "section_bg",     "label": "Section background", "default": "#ffffff" },
+    { "type": "range",    "id": "padding_top",    "label": "Padding top",    "min": 60, "max": 240, "step": 4, "unit": "px", "default": 160 },
+    { "type": "range",    "id": "padding_bottom", "label": "Padding bottom", "min": 40, "max": 240, "step": 4, "unit": "px", "default": 120 },
+
+    { "type": "header", "content": "Content" },
+    { "type": "text",     "id": "eyebrow",            "label": "Eyebrow",                 "default": "About ETERNALITE." },
+    { "type": "text",     "id": "heading_lead",       "label": "Heading — lead",          "default": "We make less." },
+    { "type": "text",     "id": "heading_muted",      "label": "Heading — muted line",    "default": "On purpose.", "info": "Rendered on a new line in muted grey. Leave blank for a single-line heading." },
+    { "type": "range",    "id": "heading_max_size",   "label": "Heading max size (desktop ceiling)", "min": 64, "max": 160, "step": 2, "unit": "px", "default": 120 },
+    { "type": "textarea", "id": "subline",            "label": "Subline",                 "default": "ETERNALITE was built around a single belief: most supplement cabinets are noise. So we made one capsule, designed for people who can't afford the noise — but who refuse to settle for clinical-sounding promises." },
+    { "type": "range",    "id": "subline_max_width",  "label": "Subline max width",       "min": 480, "max": 960, "step": 10, "unit": "px", "default": 720 },
+
+    { "type": "header", "content": "Style" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow color", "default": "#c9a961" }
+  ],
+  "presets": [
+    { "name": "EL About Hero" }
+  ]
+}
+{% endschema %}

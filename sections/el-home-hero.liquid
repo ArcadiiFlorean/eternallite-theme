@@ -1,0 +1,543 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'el-home-hero-form-' | append: section.id
+
+  if section.settings.use_product_title and product != blank
+    assign hero_title = product.title
+  else
+    assign hero_title = section.settings.title_override
+    if hero_title == blank
+      assign hero_title = product.title | default: 'Cognitive Reserve'
+    endif
+  endif
+
+  assign mf_tagline = product.metafields.el.tagline.value | default: section.settings.tagline
+  assign mf_tagline_muted = product.metafields.el.tagline_muted.value | default: section.settings.tagline_muted
+
+  if section.settings.hero_image != blank
+    assign hero_image = section.settings.hero_image
+  else
+    assign hero_image = product.featured_image
+  endif
+
+  assign hero_alt = section.settings.hero_image_alt
+  if hero_alt == blank
+    assign hero_alt = product.title | default: 'Cognitive Reserve hero'
+  endif
+
+  assign use_form = false
+  if section.settings.primary_cta_behavior == 'form' and product != blank and product.has_only_default_variant
+    assign use_form = true
+  endif
+
+  assign hero_product = section.settings.hero_product
+  if hero_product != blank
+    assign display_price = hero_product.price | money
+  elsif section.settings.price_display != blank
+    assign display_price = section.settings.price_display
+  else
+    assign display_price = blank
+  endif
+-%}
+
+{%- if section.settings.show_section -%}
+
+{%- comment -%} Font Inter — defensive local load. Will be migrated to layout/theme.liquid once all el-home-* sections are built. {%- endcomment -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+.el-home-hero {
+  /* v3 design tokens — scoped per el-home-* family, shared names across sections */
+  --el-home-bg: #ffffff;
+  --el-home-surface: #f5f5f7;
+  --el-home-text: #1d1d1f;
+  --el-home-text-muted: #6e6e73;
+  --el-home-text-subtle: #86868b;
+  --el-home-accent: #c9a961;
+  --el-home-btn-bg: #1d1d1f;
+  --el-home-btn-bg-hover: #2a2a2e;
+  --el-home-btn-fg: #ffffff;
+  --el-home-border: #e8e8ea;
+  --el-home-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --el-home-radius-pill: 999px;
+  --el-home-radius-img: 24px;
+  --el-home-max-width: 1440px;
+  --el-home-gutter: 40px;
+
+  background: var(--el-home-bg);
+  color: var(--el-home-text);
+  font-family: var(--el-home-font);
+  padding-top: var(--el-home-hero-pad-top, 36px);
+  padding-bottom: var(--el-home-hero-pad-bottom, 80px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-home-hero__title,
+.el-home-hero__eyebrow,
+.el-home-hero__tagline,
+.el-home-hero__tagline-lead,
+.el-home-hero__tagline-muted,
+.el-home-hero__price-row,
+.el-home-hero__price,
+.el-home-hero__link,
+.el-home-hero__cta {
+  font-family: var(--el-home-font);
+  font-style: normal;
+}
+
+.el-home-hero *,
+.el-home-hero *::before,
+.el-home-hero *::after { box-sizing: border-box; }
+
+.el-home-hero__intro {
+  max-width: var(--el-home-max-width);
+  margin: 0 auto;
+  padding: 0 var(--el-home-gutter);
+  text-align: center;
+}
+
+.el-home-hero__eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--el-home-accent);
+}
+
+.el-home-hero__title {
+  margin: 16px 0 0;
+  font-size: clamp(48px, 8vw, 112px);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.035em;
+  color: var(--el-home-text);
+}
+
+.el-home-hero__tagline {
+  margin: 20px auto 0;
+  max-width: 900px;
+  font-size: clamp(20px, 2.5vw, 32px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  /* One logical paragraph — spans wrap naturally on narrow screens */
+}
+
+.el-home-hero__tagline-lead { color: var(--el-home-text); }
+
+.el-home-hero__tagline-muted {
+  color: var(--el-home-text-muted);
+  margin-left: 0.3em;
+}
+
+.el-home-hero__price-row {
+  margin-top: 28px;
+  font-size: 17px;
+  color: var(--el-home-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.el-home-hero__price { font-weight: 600; }
+
+.el-home-hero__sep { color: var(--el-home-text-subtle); }
+
+.el-home-hero__link {
+  color: var(--el-home-text);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.el-home-hero__link:hover { border-bottom-color: var(--el-home-text); }
+
+.el-home-hero__link-arrow {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.el-home-hero__link:hover .el-home-hero__link-arrow { transform: translateX(2px); }
+
+.el-home-hero__ctas {
+  margin-top: 28px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.el-home-hero__form { margin: 0; }
+
+.el-home-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 26px;
+  border-radius: var(--el-home-radius-pill);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.el-home-hero__cta:focus-visible {
+  outline: 2px solid var(--el-home-accent);
+  outline-offset: 3px;
+}
+
+.el-home-hero__cta--primary {
+  min-width: 220px;
+  background: var(--el-home-btn-bg);
+  color: var(--el-home-btn-fg);
+  border: none;
+}
+
+.el-home-hero__cta--primary:hover:not(:disabled) { background: var(--el-home-btn-bg-hover); }
+
+.el-home-hero__cta--primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.el-home-hero__cta--ghost {
+  background: transparent;
+  color: var(--el-home-text);
+  border: 1px solid var(--el-home-text);
+}
+
+.el-home-hero__cta--ghost:hover {
+  background: var(--el-home-text);
+  color: var(--el-home-btn-fg);
+}
+
+.el-home-hero__media {
+  max-width: var(--el-home-max-width);
+  margin: 64px auto 0;
+  padding: 0 var(--el-home-gutter);
+}
+
+.el-home-hero__image-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--el-home-radius-img);
+  background: var(--el-home-surface);
+  aspect-ratio: var(--el-home-hero-image-ratio, 21/9);
+}
+
+.el-home-hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.el-home-hero__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.el-home-hero__video--desktop { display: block; }
+.el-home-hero__video--mobile  { display: none; }
+
+@media (max-width: 768px) {
+  .el-home-hero__video--desktop { display: none; }
+  .el-home-hero__video--mobile  { display: block; }
+}
+
+.el-home-hero__video-overlay {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.el-home-hero__statement {
+  position: absolute;
+  top: 48px;
+  left: 48px;
+  z-index: 2;
+  max-width: 540px;
+  color: #ffffff;
+  font-family: var(--el-home-font);
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .el-home-hero__statement {
+    top: 32px;
+    left: 32px;
+    font-size: clamp(26px, 4vw, 36px);
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .el-home-hero__statement {
+    top: 24px;
+    left: 24px;
+    font-size: clamp(22px, 5vw, 28px);
+    max-width: 280px;
+  }
+}
+
+.el-home-hero__image-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--el-home-text-muted);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Responsive */
+@media screen and (max-width: 1100px) {
+  .el-home-hero { --el-home-gutter: 30px; }
+}
+
+@media screen and (max-width: 600px) {
+  .el-home-hero { --el-home-gutter: 20px; }
+  .el-home-hero__title { font-size: clamp(36px, 12vw, 56px); }
+  .el-home-hero__media { margin-top: 48px; }
+  .el-home-hero__ctas { width: 100%; flex-direction: column; gap: 10px; }
+  .el-home-hero__form { width: 100%; }
+  .el-home-hero__cta { width: 100%; min-width: 0; }
+}
+</style>
+
+<section
+  class="el-home-hero"
+  aria-labelledby="el-home-hero-title-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  style="--el-home-hero-pad-top: {{ section.settings.padding_top }}px; --el-home-hero-pad-bottom: {{ section.settings.padding_bottom }}px; --el-home-hero-image-ratio: {{ section.settings.hero_image_ratio }};"
+>
+
+  <div class="el-home-hero__intro">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="el-home-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    <h1 class="el-home-hero__title" id="el-home-hero-title-{{ section.id }}">{{ hero_title | escape }}</h1>
+
+    {%- if mf_tagline != blank or mf_tagline_muted != blank -%}
+      <p class="el-home-hero__tagline">
+        {%- if mf_tagline != blank -%}<span class="el-home-hero__tagline-lead">{{ mf_tagline | escape }}</span>{%- endif -%}
+        {%- if mf_tagline_muted != blank -%}<span class="el-home-hero__tagline-muted">{{ mf_tagline_muted | escape }}</span>{%- endif -%}
+      </p>
+    {%- endif -%}
+
+    {%- assign subscribe_pct = section.settings.subscribe_discount_percent | default: 5 -%}
+    {%- if display_price != blank or subscribe_pct > 0 -%}
+      <div class="el-home-hero__price-row">
+        {%- if section.settings.price_prefix != blank and display_price != blank -%}
+          <span>{{ section.settings.price_prefix }}</span>
+        {%- endif -%}
+        {%- if display_price != blank -%}
+          <strong class="el-home-hero__price">{{ display_price }}</strong>
+        {%- endif -%}
+        {%- if subscribe_pct > 0 -%}
+          <span class="el-home-hero__sep" aria-hidden="true">·</span>
+          <a class="el-home-hero__link" href="{{ section.settings.subscribe_link | default: '#' }}">
+            Subscribe and save {{ subscribe_pct }}%
+            <span class="el-home-hero__link-arrow" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
+            </span>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="el-home-hero__ctas">
+      {%- if use_form -%}
+        {%- form 'product', product, id: product_form_id, class: 'el-home-hero__form', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" name="add" class="el-home-hero__cta el-home-hero__cta--primary"{% unless current_variant.available %} disabled{% endunless %}>
+            {%- if current_variant.available -%}{{ section.settings.primary_cta_label }}{%- else -%}Sold out{%- endif -%}
+          </button>
+        {%- endform -%}
+      {%- else -%}
+        <a href="#el-home-ritual" class="el-home-hero__cta el-home-hero__cta--primary" data-el-home-hero-scroll>
+          {{ section.settings.primary_cta_label }}
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.secondary_cta_link != blank -%}
+        <a href="{{ section.settings.secondary_cta_link }}" class="el-home-hero__cta el-home-hero__cta--ghost"{% if section.settings.secondary_cta_link contains 'youtube' or section.settings.secondary_cta_link contains 'vimeo' %} target="_blank" rel="noopener"{% endif %}>
+          {{ section.settings.secondary_cta_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="el-home-hero__media">
+    <div class="el-home-hero__image-frame">
+      {%- if section.settings.enable_video and section.settings.video_desktop_url != blank -%}
+        <video
+          class="el-home-hero__video el-home-hero__video--desktop"
+          autoplay muted loop playsinline preload="metadata"
+          {% if hero_image != blank %}poster="{{ hero_image | image_url: width: 1440 }}"{% endif %}>
+          <source src="{{ section.settings.video_desktop_url }}" type="video/mp4">
+        </video>
+        {%- if section.settings.video_mobile_url != blank -%}
+          <video
+            class="el-home-hero__video el-home-hero__video--mobile"
+            autoplay muted loop playsinline preload="metadata">
+            <source src="{{ section.settings.video_mobile_url }}" type="video/mp4">
+          </video>
+        {%- endif -%}
+        {%- if section.settings.overlay_opacity > 0 -%}
+          <div class="el-home-hero__video-overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};" aria-hidden="true"></div>
+        {%- endif -%}
+        {%- if section.settings.show_overlay_text and section.settings.overlay_statement != blank -%}
+          <div class="el-home-hero__statement" aria-hidden="true">
+            {{ section.settings.overlay_statement | escape }}
+          </div>
+        {%- endif -%}
+      {%- elsif hero_image != blank -%}
+        <img
+          class="el-home-hero__image"
+          src="{{ hero_image | image_url: width: 2880 }}"
+          srcset="{{ hero_image | image_url: width: 800 }} 800w, {{ hero_image | image_url: width: 1440 }} 1440w, {{ hero_image | image_url: width: 2200 }} 2200w, {{ hero_image | image_url: width: 2880 }} 2880w"
+          sizes="(max-width: 1440px) 100vw, 1440px"
+          alt="{{ hero_alt | escape }}"
+          width="{{ hero_image.width }}"
+          height="{{ hero_image.height }}"
+          loading="eager"
+          fetchpriority="high"
+        >
+      {%- else -%}
+        <div class="el-home-hero__image-placeholder">Hero media</div>
+      {%- endif -%}
+    </div>
+  </div>
+
+
+</section>
+
+<script>
+(function() {
+  var section = document.querySelector('[data-section-id="{{ section.id }}"]');
+  if (!section) return;
+
+  var scrollBtn = section.querySelector('[data-el-home-hero-scroll]');
+  if (scrollBtn) {
+    scrollBtn.addEventListener('click', function(e) {
+      var target = document.getElementById('el-home-ritual');
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+})();
+</script>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Home Hero",
+  "tag": "section",
+  "class": "section-el-home-hero",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_section", "label": "Show section", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 120 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
+
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New · N° 001 Flagship" },
+    { "type": "checkbox", "id": "use_product_title", "label": "Use product title", "default": true, "info": "If off, the override below is used." },
+    { "type": "text", "id": "title_override", "label": "Title override" },
+    { "type": "text", "id": "tagline", "label": "Tagline — lead", "default": "Your daily edge.", "info": "Overridden by product.metafields.el.tagline if set." },
+    { "type": "text", "id": "tagline_muted", "label": "Tagline — muted", "default": "Built for the always-on professional.", "info": "Overridden by product.metafields.el.tagline_muted if set." },
+
+    { "type": "header", "content": "Product" },
+    { "type": "product", "id": "hero_product", "label": "Featured product", "info": "Select Cognitive Reserve to render the price dynamically. Leave empty to use the manual price text below as fallback." },
+
+    { "type": "header", "content": "Price & subscribe" },
+    { "type": "text", "id": "price_display", "label": "Price display (manual override)", "info": "Use this to set the price text on pages without product context (like homepage). If empty, pulls from product." },
+    { "type": "text", "id": "price_prefix", "label": "Price prefix", "default": "From" },
+    { "type": "range", "id": "subscribe_discount_percent", "label": "Subscribe & Save discount", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 5, "info": "Visual discount shown next to the price. Same as the value in the Ritual section." },
+    { "type": "url", "id": "subscribe_link", "label": "Subscribe link URL" },
+
+    { "type": "header", "content": "Call to action" },
+    { "type": "text", "id": "primary_cta_label", "label": "Primary CTA label", "default": "Add to Bag" },
+    {
+      "type": "select",
+      "id": "primary_cta_behavior",
+      "label": "Primary CTA behavior",
+      "options": [
+        { "value": "form", "label": "Add to cart (single-variant only)" },
+        { "value": "anchor", "label": "Scroll to #el-home-ritual" }
+      ],
+      "default": "form",
+      "info": "Auto-falls back to scroll if the product has multiple variants."
+    },
+    { "type": "text", "id": "secondary_cta_label", "label": "Secondary CTA label", "default": "Watch the film" },
+    { "type": "url", "id": "secondary_cta_link", "label": "Secondary CTA URL", "info": "If empty, the secondary CTA is hidden." },
+
+    { "type": "header", "content": "Hero media" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image", "info": "Falls back to product featured image." },
+    { "type": "text", "id": "video_desktop_url", "label": "Video — desktop URL", "info": "MP4 direct URL for desktop background video. Loops automatically. Leave blank to disable." },
+    { "type": "text", "id": "video_mobile_url", "label": "Video — mobile URL", "info": "MP4 direct URL for mobile portrait video. Leave blank to disable." },
+    { "type": "checkbox", "id": "enable_video", "label": "Enable background video", "default": true, "info": "If off, falls back to hero_image." },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay darkness (for text legibility)", "min": 0, "max": 60, "step": 5, "unit": "%", "default": 0, "info": "Dark overlay on top of video. 0 = no overlay." },
+
+    { "type": "header", "content": "Hero statement" },
+    { "type": "checkbox", "id": "show_overlay_text", "label": "Show hero statement", "default": true },
+    { "type": "text", "id": "overlay_statement", "label": "Hero statement", "default": "Outperform yourself.", "info": "Short iconic tagline overlaid top-left on video." },
+    {
+      "type": "select",
+      "id": "hero_image_ratio",
+      "label": "Aspect ratio",
+      "options": [
+        { "value": "21/9", "label": "Ultrawide 21:9" },
+        { "value": "16/9", "label": "Landscape 16:9" },
+        { "value": "4/3",  "label": "4:3" },
+        { "value": "1/1",  "label": "Square 1:1" }
+      ],
+      "default": "21/9"
+    },
+    { "type": "text", "id": "hero_image_alt", "label": "Alt text", "info": "Falls back to product title." }
+  ],
+  "presets": [
+    { "name": "EL Home Hero" }
+  ]
+}
+{% endschema %}

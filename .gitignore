@@ -1,0 +1,8 @@
+﻿node_modules/
+.shopify/
+*.log
+.env
+config/settings_data.json
+_design-reference/
+_backups/
+_backup-live-29apr/

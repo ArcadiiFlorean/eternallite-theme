@@ -1,0 +1,438 @@
+{%- if cart.item_count > 0 -%}
+
+<style>
+.el-cart-summary {
+  /* v3 design tokens */
+  --el-bg: #ffffff;
+  --el-text: #1d1d1f;
+  --el-text-muted: #6e6e73;
+  --el-border: #e8e8ea;
+  --el-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  background: var(--el-bg);
+  color: var(--el-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-cart-summary,
+.el-cart-summary__eyebrow,
+.el-cart-summary__ship-title,
+.el-cart-summary__ship-body,
+.el-cart-summary__card-eyebrow,
+.el-cart-summary__card-title,
+.el-cart-summary__row-label,
+.el-cart-summary__row-value,
+.el-cart-summary__total-label,
+.el-cart-summary__total-value,
+.el-cart-summary__checkout,
+.el-cart-summary__trust {
+  font-family: var(--el-font);
+  font-style: normal;
+}
+
+.el-cart-summary *,
+.el-cart-summary *::before,
+.el-cart-summary *::after { box-sizing: border-box; }
+
+.el-cart-summary__shell {
+  max-width: var(--el-cart-summary-max, 1100px);
+  margin: 0 auto;
+  padding: var(--el-cart-summary-pad-y, 80px) var(--el-cart-summary-pad-x, 40px);
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ---- Left column ---- */
+.el-cart-summary__left { min-width: 0; }
+
+.el-cart-summary__eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-text-muted);
+  letter-spacing: -0.005em;
+}
+
+.el-cart-summary__ship-grid {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.el-cart-summary__ship-item {
+  flex: 1;
+  padding-top: 24px;
+  border-top: 1px solid var(--el-border);
+  min-width: 0;
+}
+
+.el-cart-summary__ship-icon {
+  color: var(--el-text);
+  display: inline-flex;
+}
+
+.el-cart-summary__ship-icon svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.el-cart-summary__ship-title {
+  margin: 16px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--el-text);
+}
+
+.el-cart-summary__ship-body {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--el-text-muted);
+}
+
+/* ---- Right column (sticky card) ---- */
+.el-cart-summary__card {
+  background: var(--el-bg);
+  border: 1px solid var(--el-border);
+  border-radius: var(--el-cart-summary-card-radius, 20px);
+  padding: var(--el-cart-summary-card-pad, 28px);
+  position: sticky;
+  top: 100px;
+}
+
+.el-cart-summary__card-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--el-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.el-cart-summary__card-title {
+  margin: 8px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--el-text);
+  line-height: 1.2;
+}
+
+.el-cart-summary__divider {
+  height: 1px;
+  background: var(--el-border);
+  margin: 20px 0;
+  border: none;
+}
+
+.el-cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  padding: 8px 0;
+}
+
+.el-cart-summary__row-label { color: var(--el-text); }
+
+.el-cart-summary__row-value {
+  color: var(--el-text);
+  font-weight: 500;
+}
+
+.el-cart-summary__row-value--muted {
+  color: var(--el-text-muted);
+  font-weight: 400;
+}
+
+.el-cart-summary__total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.el-cart-summary__total-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--el-text);
+}
+
+.el-cart-summary__total-value {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--el-text);
+  line-height: 1;
+}
+
+/* ---- Checkout button ---- */
+.el-cart-summary__form { margin: 0; padding: 0; }
+
+.el-cart-summary__checkout {
+  margin-top: 24px;
+  width: 100%;
+  height: 60px;
+  border: none;
+  border-radius: 999px;
+  background: var(--el-text);
+  color: var(--el-bg);
+  font-family: var(--el-font);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.el-cart-summary__checkout:hover { background: #2a2a2e; }
+
+.el-cart-summary__checkout svg { display: block; }
+
+/* ---- Trust strip ---- */
+.el-cart-summary__trust {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--el-text-muted);
+}
+
+.el-cart-summary__trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.el-cart-summary__trust-item svg {
+  display: block;
+  width: 11px;
+  height: 11px;
+}
+
+/* ---- Responsive ---- */
+@media screen and (max-width: 900px) {
+  .el-cart-summary__shell { grid-template-columns: 1fr; gap: 32px; padding: 60px 24px; }
+  .el-cart-summary__card { position: static; top: auto; }
+  .el-cart-summary__ship-grid { flex-direction: column; gap: 20px; }
+  .el-cart-summary__ship-item { padding-top: 20px; }
+  .el-cart-summary__total-value { font-size: 28px; }
+}
+
+@media screen and (max-width: 600px) {
+  .el-cart-summary__shell { padding: 48px 20px; gap: 28px; }
+  .el-cart-summary__card { padding: 24px; }
+  .el-cart-summary__card-title { font-size: 22px; }
+  .el-cart-summary__total-value { font-size: 26px; }
+  .el-cart-summary__checkout { height: 56px; font-size: 15px; }
+  .el-cart-summary__trust { flex-wrap: wrap; gap: 8px 14px; }
+}
+</style>
+
+<section
+  class="el-cart-summary"
+  data-section-id="{{ section.id }}"
+  style="--el-cart-summary-max: {{ section.settings.container_max_width }}px; --el-cart-summary-pad-y: {{ section.settings.section_padding_y }}px; --el-cart-summary-pad-x: 40px; --el-cart-summary-card-radius: {{ section.settings.card_radius }}px; --el-cart-summary-card-pad: {{ section.settings.card_padding }}px;"
+>
+  <div class="el-cart-summary__shell">
+
+    <!-- LEFT — What ships with it -->
+    <div class="el-cart-summary__left">
+      {%- if section.settings.left_eyebrow != blank -%}
+        <p class="el-cart-summary__eyebrow">{{ section.settings.left_eyebrow | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="el-cart-summary__ship-grid" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'ship_item' -%}
+              <div class="el-cart-summary__ship-item" role="listitem" {{ block.shopify_attributes }}>
+                <span class="el-cart-summary__ship-icon" aria-hidden="true">
+                  {%- case block.settings.icon -%}
+                    {%- when 'truck' -%}
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="15" height="13" rx="1"/><path d="M18 13h6l4 4v5h-10z"/><circle cx="9" cy="24" r="2.5"/><circle cx="23" cy="24" r="2.5"/></svg>
+                    {%- when 'shield' -%}
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l11 4v7c0 6-5 11-11 13-6-2-11-7-11-13V8z"/><path d="M11 16l4 4 6-7"/></svg>
+                    {%- when 'compass' -%}
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M21 11l-3 7-7 3 3-7z"/></svg>
+                    {%- when 'check' -%}
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l6 6 12-14"/></svg>
+                    {%- when 'lock' -%}
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="14" width="18" height="14" rx="2"/><path d="M11 14V9a5 5 0 0 1 10 0v5"/></svg>
+                    {%- else -%}
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/></svg>
+                  {%- endcase -%}
+                </span>
+                {%- if block.settings.title != blank -%}
+                  <h4 class="el-cart-summary__ship-title">{{ block.settings.title | escape }}</h4>
+                {%- endif -%}
+                {%- if block.settings.body != blank -%}
+                  <p class="el-cart-summary__ship-body">{{ block.settings.body | escape }}</p>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- RIGHT — Order summary card -->
+    <aside class="el-cart-summary__card" aria-labelledby="el-cart-summary-card-title-{{ section.id }}">
+      {%- if section.settings.summary_eyebrow != blank -%}
+        <p class="el-cart-summary__card-eyebrow">{{ section.settings.summary_eyebrow | escape }}</p>
+      {%- endif -%}
+
+      <h3 class="el-cart-summary__card-title" id="el-cart-summary-card-title-{{ section.id }}">
+        {{ cart.item_count }}
+        {%- if cart.item_count == 1 -%} {{ section.settings.item_singular | escape }}{%- else -%} {{ section.settings.item_plural | escape }}{%- endif -%}
+      </h3>
+
+      <hr class="el-cart-summary__divider">
+
+      <div class="el-cart-summary__row">
+        <span class="el-cart-summary__row-label">{{ section.settings.subtotal_label | escape }}</span>
+        <span class="el-cart-summary__row-value">{{ cart.items_subtotal_price | money }}</span>
+      </div>
+
+      <div class="el-cart-summary__row">
+        <span class="el-cart-summary__row-label">{{ section.settings.shipping_label | escape }}</span>
+        <span class="el-cart-summary__row-value el-cart-summary__row-value--muted">{{ section.settings.shipping_value | escape }}</span>
+      </div>
+
+      {%- if cart.cart_level_discount_applications.size > 0 -%}
+        {%- for discount in cart.cart_level_discount_applications -%}
+          <div class="el-cart-summary__row">
+            <span class="el-cart-summary__row-label">{{ discount.title }}</span>
+            <span class="el-cart-summary__row-value">−{{ discount.total_allocated_amount | money }}</span>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+
+      <hr class="el-cart-summary__divider">
+
+      <div class="el-cart-summary__total-row">
+        <span class="el-cart-summary__total-label">{{ section.settings.total_label | escape }}</span>
+        <span class="el-cart-summary__total-value">{{ cart.total_price | money }}</span>
+      </div>
+
+      <form action="{{ routes.cart_url }}" method="post" novalidate class="el-cart-summary__form">
+        <button type="submit" name="checkout" class="el-cart-summary__checkout">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 14px; height: 14px;">
+            <rect x="3" y="6" width="8" height="6" rx="1"/>
+            <path d="M5 6V4a2 2 0 0 1 4 0v2"/>
+          </svg>
+          {{ section.settings.checkout_label | escape }}
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 14px; height: 14px;">
+            <path d="M3 7h8M7 3l4 4-4 4"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="el-cart-summary__trust" role="list">
+        {%- if section.settings.trust_1 != blank -%}
+          <span class="el-cart-summary__trust-item" role="listitem">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L6 10.5 11 4"/></svg>
+            {{ section.settings.trust_1 | escape }}
+          </span>
+        {%- endif -%}
+        {%- if section.settings.trust_2 != blank -%}
+          <span class="el-cart-summary__trust-item" role="listitem">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L6 10.5 11 4"/></svg>
+            {{ section.settings.trust_2 | escape }}
+          </span>
+        {%- endif -%}
+        {%- if section.settings.trust_3 != blank -%}
+          <span class="el-cart-summary__trust-item" role="listitem">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L6 10.5 11 4"/></svg>
+            {{ section.settings.trust_3 | escape }}
+          </span>
+        {%- endif -%}
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Cart Summary",
+  "tag": "section",
+  "class": "section-el-cart-summary",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "section_padding_y",   "label": "Section padding (vertical)", "min": 32, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "container_max_width", "label": "Container max-width", "min": 720, "max": 1400, "step": 20, "unit": "px", "default": 1100 },
+    { "type": "range", "id": "card_radius",         "label": "Summary card radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "card_padding",        "label": "Summary card padding", "min": 16, "max": 48, "step": 2, "unit": "px", "default": 28 },
+
+    { "type": "header", "content": "Left column" },
+    { "type": "text", "id": "left_eyebrow", "label": "Eyebrow", "default": "What ships with it." },
+
+    { "type": "header", "content": "Summary card" },
+    { "type": "text", "id": "summary_eyebrow",  "label": "Card eyebrow",   "default": "Order summary" },
+    { "type": "text", "id": "item_singular",    "label": "Singular suffix", "default": "item" },
+    { "type": "text", "id": "item_plural",      "label": "Plural suffix",   "default": "items" },
+    { "type": "text", "id": "subtotal_label",   "label": "Subtotal label",  "default": "Subtotal" },
+    { "type": "text", "id": "shipping_label",   "label": "Shipping label",  "default": "Shipping" },
+    { "type": "text", "id": "shipping_value",   "label": "Shipping value",  "default": "Calculated at checkout" },
+    { "type": "text", "id": "total_label",      "label": "Total label",     "default": "Total" },
+    { "type": "text", "id": "checkout_label",   "label": "Checkout button label", "default": "Checkout securely" },
+
+    { "type": "header", "content": "Trust strip (under checkout button)" },
+    { "type": "text", "id": "trust_1", "label": "Trust 1", "default": "Secure" },
+    { "type": "text", "id": "trust_2", "label": "Trust 2", "default": "Free UK delivery" },
+    { "type": "text", "id": "trust_3", "label": "Trust 3", "default": "30-day promise" }
+  ],
+  "blocks": [
+    {
+      "type": "ship_item",
+      "name": "Ship item",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck",   "label": "Truck (delivery)" },
+            { "value": "shield",  "label": "Shield (returns)" },
+            { "value": "compass", "label": "Compass (cancel anytime)" },
+            { "value": "check",   "label": "Check" },
+            { "value": "lock",    "label": "Lock (secure)" }
+          ],
+          "default": "truck"
+        },
+        { "type": "text",     "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "body",  "label": "Body" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Cart Summary",
+      "blocks": [
+        { "type": "ship_item", "settings": { "icon": "truck",   "title": "Free UK delivery", "body": "Tracked. 1–2 working days." } },
+        { "type": "ship_item", "settings": { "icon": "shield",  "title": "30-day promise",   "body": "Returns, no questions, on first bottle." } },
+        { "type": "ship_item", "settings": { "icon": "compass", "title": "Cancel anytime",   "body": "No locks. No fees. Just consistency." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

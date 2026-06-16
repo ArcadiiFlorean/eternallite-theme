@@ -1,0 +1,348 @@
+{%- if section.settings.show_section -%}
+
+<style>
+.el-home-approach {
+  /* v3 design tokens — scoped to el-home-* family */
+  --el-home-bg: #ffffff;
+  --el-home-surface: #f5f5f7;
+  --el-home-text: #1d1d1f;
+  --el-home-text-muted: #6e6e73;
+  --el-home-text-subtle: #86868b;
+  --el-home-accent: #c9a961;
+  --el-home-border: #e8e8ea;
+  --el-home-border-soft: #d2d2d7;
+  --el-home-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --el-home-max-width: 1440px;
+  --el-home-gutter: 40px;
+
+  color: var(--el-home-text);
+  padding-top: var(--el-home-approach-pad-top, 140px);
+  padding-bottom: var(--el-home-approach-pad-bottom, 140px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-home-approach--bg-white   { background: var(--el-home-bg); }
+.el-home-approach--bg-surface { background: var(--el-home-surface); }
+
+.el-home-approach,
+.el-home-approach__title,
+.el-home-approach__eyebrow,
+.el-home-approach__intro,
+.el-home-approach__phase-label,
+.el-home-approach__phase-title,
+.el-home-approach__phase-desc,
+.el-home-approach__reviewer-label,
+.el-home-approach__reviewer-name,
+.el-home-approach__reviewer-credentials,
+.el-home-approach__reviewer-quote {
+  font-family: var(--el-home-font);
+  font-style: normal;
+}
+
+.el-home-approach *,
+.el-home-approach *::before,
+.el-home-approach *::after { box-sizing: border-box; }
+
+/* ---- Header ---- */
+.el-home-approach__header {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--el-home-gutter);
+  text-align: center;
+}
+
+.el-home-approach__eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--el-home-accent);
+}
+
+.el-home-approach__title {
+  margin: 16px 0 0;
+  font-size: clamp(56px, 8vw, 112px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--el-home-text);
+}
+
+.el-home-approach__title-muted { color: var(--el-home-text-muted); }
+
+.el-home-approach__intro {
+  margin: 32px auto 0;
+  max-width: 700px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--el-home-text-muted);
+}
+
+/* ---- Phases grid ---- */
+.el-home-approach__phases {
+  max-width: var(--el-home-max-width);
+  margin: 120px auto 0;
+  padding: 0 var(--el-home-gutter);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  text-align: left;
+}
+
+.el-home-approach__phase {
+  margin: 0;
+  padding: 0 0 0 32px;
+  border-left: 1px solid var(--el-home-border-soft);
+}
+
+.el-home-approach__phase-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--el-home-accent);
+}
+
+.el-home-approach__phase-title {
+  margin: 14px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--el-home-text);
+}
+
+.el-home-approach__phase-desc {
+  margin: 16px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--el-home-text-muted);
+}
+
+/* ---- Reviewer card ---- */
+.el-home-approach__reviewer {
+  max-width: 900px;
+  margin: 120px auto 0;
+  padding: 48px 40px;
+  background: var(--el-home-bg);
+  border-radius: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 32px rgba(0, 0, 0, 0.04);
+  display: grid;
+  grid-template-columns: 0.9fr 1.6fr;
+  gap: 56px;
+  align-items: center;
+  text-align: left;
+}
+
+.el-home-approach__reviewer-left { min-width: 0; }
+
+.el-home-approach__reviewer-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--el-home-accent);
+}
+
+.el-home-approach__reviewer-name {
+  margin: 12px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--el-home-text);
+}
+
+.el-home-approach__reviewer-credentials {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--el-home-text-muted);
+}
+
+.el-home-approach__reviewer-quote {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--el-home-text);
+}
+
+/* ---- Responsive ---- */
+/* Tablet 900-1100 — 3 cols phases, same padding */
+@media screen and (max-width: 1100px) {
+  .el-home-approach { --el-home-gutter: 30px; }
+  .el-home-approach__phases { gap: 32px; }
+  .el-home-approach__phase { padding-left: 24px; }
+  .el-home-approach__phase-title { font-size: 24px; }
+  .el-home-approach__reviewer { padding: 40px 32px; gap: 40px; }
+}
+
+/* Mobile 600-900 — 1 col phases + reviewer stack */
+@media screen and (max-width: 900px) {
+  .el-home-approach {
+    padding-top: var(--el-home-approach-pad-top-mobile, 100px);
+    padding-bottom: var(--el-home-approach-pad-bottom-mobile, 100px);
+  }
+  .el-home-approach__phases {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    margin-top: 80px;
+  }
+  .el-home-approach__title { font-size: clamp(40px, 9vw, 72px); }
+  .el-home-approach__reviewer {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 80px;
+    align-items: start;
+  }
+  .el-home-approach__reviewer-quote { font-size: 18px; }
+}
+
+/* Mobile small <600 */
+@media screen and (max-width: 600px) {
+  .el-home-approach {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    --el-home-gutter: 20px;
+  }
+  .el-home-approach__title { font-size: clamp(32px, 10vw, 52px); }
+  .el-home-approach__intro { font-size: 16px; }
+  .el-home-approach__phases { gap: 28px; margin-top: 60px; }
+  .el-home-approach__phase { padding-left: 20px; }
+  .el-home-approach__phase-title { font-size: 22px; }
+  .el-home-approach__phase-desc { font-size: 15px; }
+  .el-home-approach__reviewer {
+    padding: 32px 24px;
+    margin-top: 60px;
+  }
+  .el-home-approach__reviewer-name { font-size: 17px; }
+  .el-home-approach__reviewer-quote { font-size: 17px; }
+}
+</style>
+
+<section
+  class="el-home-approach el-home-approach--bg-{{ section.settings.section_bg }}"
+  aria-labelledby="el-home-approach-title-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  style="--el-home-approach-pad-top: {{ section.settings.padding_top }}px; --el-home-approach-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+
+  <div class="el-home-approach__header">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="el-home-approach__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+
+    <h2 class="el-home-approach__title" id="el-home-approach-title-{{ section.id }}">
+      <span class="el-home-approach__title-lead">{{ section.settings.title_lead | escape }}</span>
+      <span class="el-home-approach__title-muted">{{ section.settings.title_muted | escape }}</span>
+    </h2>
+
+    {%- if section.settings.intro_paragraph != blank -%}
+      <p class="el-home-approach__intro">{{ section.settings.intro_paragraph | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="el-home-approach__phases" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'phase' -%}
+          <article class="el-home-approach__phase" role="listitem" {{ block.shopify_attributes }}>
+            {%- if block.settings.label != blank -%}
+              <span class="el-home-approach__phase-label">{{ block.settings.label | escape }}</span>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h3 class="el-home-approach__phase-title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.description != blank -%}
+              <p class="el-home-approach__phase-desc">{{ block.settings.description | escape }}</p>
+            {%- endif -%}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_reviewer and section.settings.reviewer_quote != blank -%}
+    <div class="el-home-approach__reviewer">
+      <div class="el-home-approach__reviewer-left">
+        {%- if section.settings.reviewer_label != blank -%}
+          <span class="el-home-approach__reviewer-label">{{ section.settings.reviewer_label | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.reviewer_name != blank -%}
+          <h4 class="el-home-approach__reviewer-name">{{ section.settings.reviewer_name | escape }}</h4>
+        {%- endif -%}
+        {%- if section.settings.reviewer_credentials != blank -%}
+          <p class="el-home-approach__reviewer-credentials">{{ section.settings.reviewer_credentials | escape }}</p>
+        {%- endif -%}
+      </div>
+      <blockquote class="el-home-approach__reviewer-quote">{{ section.settings.reviewer_quote | escape }}</blockquote>
+    </div>
+  {%- endif -%}
+
+</section>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Home Approach",
+  "tag": "section",
+  "class": "section-el-home-approach",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_section", "label": "Show section", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 140 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 140 },
+    {
+      "type": "select",
+      "id": "section_bg",
+      "label": "Section background",
+      "options": [
+        { "value": "white",   "label": "White" },
+        { "value": "surface", "label": "Surface (soft grey)" }
+      ],
+      "default": "surface"
+    },
+
+    { "type": "header", "content": "Header" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The approach." },
+    { "type": "text", "id": "title_lead", "label": "Title — lead", "default": "One capsule." },
+    { "type": "text", "id": "title_muted", "label": "Title — muted", "default": " Four systems. Designed to work together." },
+    { "type": "textarea", "id": "intro_paragraph", "label": "Intro paragraph", "default": "Most supplements pick a lane. Cognitive Reserve treats focus, energy, gut and sleep as one connected system — because they are." },
+
+    { "type": "header", "content": "Reviewer" },
+    { "type": "checkbox", "id": "show_reviewer", "label": "Show reviewer card", "default": true },
+    { "type": "text", "id": "reviewer_label", "label": "Reviewer label", "default": "Reviewed by" },
+    { "type": "text", "id": "reviewer_name", "label": "Reviewer name", "default": "Dr. Clara Whitmore" },
+    { "type": "text", "id": "reviewer_credentials", "label": "Reviewer credentials", "default": "MRCP, PhD Neuroscience · King's College London · Formulation reviewer since 2024" },
+    { "type": "textarea", "id": "reviewer_quote", "label": "Reviewer quote", "default": "\"A rare formulation that respects both dosage and restraint. The right choice for a patient who wants one considered supplement, not a cabinet of them.\"" }
+  ],
+  "blocks": [
+    {
+      "type": "phase",
+      "name": "Phase",
+      "limit": 5,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label (e.g. Day 1, Week 2)", "default": "Day 1" },
+        { "type": "text", "id": "title", "label": "Phase title", "default": "Absorbed, without friction." },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Chelated minerals, bioidentical B12, and a spore-forming probiotic pass through the stomach and into circulation intact." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Home Approach",
+      "blocks": [
+        { "type": "phase", "settings": { "label": "Day 1",  "title": "Absorbed, without friction.", "description": "Chelated minerals, bioidentical B12, and a spore-forming probiotic pass through the stomach and into circulation intact." } },
+        { "type": "phase", "settings": { "label": "Week 2", "title": "Stress response softens.",    "description": "KSM-66® ashwagandha has been consistently shown to reduce cortisol markers over a fortnight of consistent use." } },
+        { "type": "phase", "settings": { "label": "Week 4", "title": "A new baseline settles.",     "description": "Saffron supports sleep quality; Alpinia galanga supports attention; the microbiome begins to rebalance." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

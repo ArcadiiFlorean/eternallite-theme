@@ -1,0 +1,8 @@
+*.tmp
+*.tmp.*
+*~
+.DS_Store
+Thumbs.db
+node_modules/
+_design-reference/
+.env

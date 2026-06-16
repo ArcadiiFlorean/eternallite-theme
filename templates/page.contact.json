@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "el-contact": {
+      "type": "el-contact",
+      "blocks": {
+        "faq_1": { "type": "faq", "settings": { "question": "Where's my order?",                "answer": "We ship within 24h Mon–Fri. UK orders arrive in 2–3 working days. International 5–9. You'll get a tracking link by email.",                                                "category": "Shipping" } },
+        "faq_2": { "type": "faq", "settings": { "question": "Can I cancel my subscription?",    "answer": "Yes — anytime, from your account, no fees, no calls. Skip a delivery, pause for a month, or cancel entirely. Self-service.",                                            "category": "Subscription" } },
+        "faq_3": { "type": "faq", "settings": { "question": "I want to return my order.",       "answer": "30-day promise on first orders. Email us with your order number — we send a prepaid return label within 24h.",                                                          "category": "Returns" } },
+        "faq_4": { "type": "faq", "settings": { "question": "Is it safe with my medication?",   "answer": "In most cases, yes — but we recommend checking with your GP if you take prescription medication, particularly SSRIs or blood thinners.",                                "category": "Product" } },
+        "faq_5": { "type": "faq", "settings": { "question": "When will I notice a difference?", "answer": "Calm focus and softer caffeine edge in the first few days. Steadier energy + better sleep settle over 3–4 weeks of consistent use.",                                    "category": "Product" } },
+        "faq_6": { "type": "faq", "settings": { "question": "Is it suitable for vegans?",       "answer": "Yes — capsule is plant-based. KSM-66 is extracted using milk as a solvent but contains no dairy in the final product.",                                                  "category": "Product" } },
+        "resource_1": { "type": "resource", "settings": { "icon": "book",   "title": "Read the science.",         "body": "Mechanisms, dosing rationale, and clinical references behind every active ingredient.", "link_text": "Visit" } },
+        "resource_2": { "type": "resource", "settings": { "icon": "users",  "title": "Customer stories.",         "body": "How members are using Cognitive Reserve in their daily ritual.",                       "link_text": "Visit" } },
+        "resource_3": { "type": "resource", "settings": { "icon": "shield", "title": "Certificates of analysis.", "body": "Lab results from independent batch testing — heavy metals, microbial load, active content.", "link_text": "Visit" } }
+      },
+      "block_order": ["faq_1", "faq_2", "faq_3", "faq_4", "faq_5", "faq_6", "resource_1", "resource_2", "resource_3"],
+      "settings": {}
+    }
+  },
+  "order": ["el-contact"]
+}

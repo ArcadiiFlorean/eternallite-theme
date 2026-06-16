@@ -1,0 +1,1021 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'el-product-form-' | append: section.id
+-%}
+
+<style>
+.el-product {
+  background: #ffffff;
+  color: #0f1f18;
+  padding: 0;
+  font-family: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---- Product Hero ---- */
+.el-product-hero {
+  background: #ffffff;
+  padding: 60px 20px 30px;
+  text-align: center;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.el-product-eyebrow {
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 11px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  margin: 0;
+}
+
+.el-product__breadcrumb {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 30px 50px 0 50px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #888888;
+  position: relative;
+  z-index: 1;
+}
+
+.el-product__breadcrumb a {
+  color: #888888;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.el-product__breadcrumb a:hover { color: #0d5c3f; }
+
+.el-product__breadcrumb .sep {
+  color: #d4af37;
+  margin: 0 10px;
+}
+
+.el-product__container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 50px 50px 80px 50px;
+  display: grid;
+  grid-template-columns: 60% 40%;
+  gap: 70px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Gallery ---- */
+.el-product__media {
+  position: sticky;
+  top: 30px;
+}
+
+.el-product__main-image {
+  position: relative;
+  background: #f8f8f8;
+  border: 1px solid #e5e5e5;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.el-product__main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.el-product__main-image:hover img {
+  transform: scale(1.04);
+}
+
+.el-product__main-badge {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  background: #d4af37;
+  color: #1a1a1a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  z-index: 3;
+}
+
+.el-product__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f8f8;
+}
+
+.el-product__placeholder svg {
+  width: 80px;
+  height: 80px;
+  opacity: 0.2;
+  fill: #1a1a1a;
+}
+
+.el-product__thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.el-product__thumb {
+  position: relative;
+  background: #f8f8f8;
+  border: 1px solid #e5e5e5;
+  aspect-ratio: 1;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.el-product__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.el-product__thumb:hover {
+  border-color: #0d5c3f;
+}
+
+.el-product__thumb.is-active {
+  border-color: #0d5c3f;
+}
+
+.el-product__thumb.is-active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid #0d5c3f;
+  pointer-events: none;
+}
+
+/* ---- Info ---- */
+.el-product__info {
+  padding-top: 8px;
+}
+
+.el-product__vendor {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #d4af37;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  position: relative;
+  padding-left: 50px;
+}
+
+.el-product__vendor::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 35px;
+  height: 1px;
+  background: #d4af37;
+}
+
+.el-product__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 400;
+  color: #0f1f18;
+  margin: 0 0 16px 0;
+  line-height: 1.1;
+}
+
+.el-product__tagline {
+  font-size: 17px;
+  color: #d4af37;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-style: italic;
+  margin: 0 0 22px 0;
+}
+
+.el-product__rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.el-product__stars {
+  display: flex;
+  gap: 3px;
+  color: #d4af37;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.el-product__rating-text {
+  font-size: 12px;
+  color: #888888;
+  letter-spacing: 0.03em;
+}
+
+.el-product__price-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.el-product__price {
+  font-family: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: #0f1f18;
+  line-height: 1;
+}
+
+.el-product__price-compare {
+  font-size: 22px;
+  color: #999999;
+  text-decoration: line-through;
+  font-family: 'Times New Roman', Georgia, serif;
+}
+
+.el-product__sale-badge {
+  background: #d4af37;
+  color: #1a1a1a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+}
+
+.el-product__price-info {
+  width: 100%;
+  font-size: 12px;
+  color: #888888;
+  letter-spacing: 0.03em;
+}
+
+.el-product__short-desc {
+  font-family: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #6b6b5e;
+  margin-bottom: 30px;
+  font-weight: 400;
+}
+
+/* ---- Variants ---- */
+.el-product__variants {
+  margin-bottom: 26px;
+}
+
+.el-product__variant-label {
+  display: block;
+  font-family: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #0f1f18;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.el-product__variant-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.el-product__variant-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+  padding: 13px 22px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  color: #1a1a1a;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.el-product__variant-option:hover {
+  border-color: #0d5c3f;
+  color: #0d5c3f;
+}
+
+.el-product__variant-option.is-active {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #1a1a1a;
+}
+
+.el-product__variant-option.is-unavailable {
+  opacity: 0.4;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* ---- Quantity + Add ---- */
+.el-product__qty-add {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.el-product__quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
+  height: 58px;
+  flex-shrink: 0;
+  transition: border-color 0.3s ease;
+}
+
+.el-product__quantity:hover {
+  border-color: #0d5c3f;
+}
+
+.el-product__qty-btn {
+  width: 48px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: #1a1a1a;
+  font-size: 20px;
+  font-weight: 300;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.el-product__qty-btn:hover { color: #0d5c3f; }
+
+.el-product__qty-input {
+  width: 50px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  text-align: center;
+  color: #1a1a1a;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.el-product__qty-input::-webkit-outer-spin-button,
+.el-product__qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.el-product__qty-input { -moz-appearance: textfield; }
+.el-product__qty-input:focus { outline: none; }
+
+.el-product__add-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 58px;
+  padding: 18px 48px;
+  background: #0f1f18;
+  color: #f5f0e8;
+  font-family: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.el-product__add-btn:hover:not(:disabled) {
+  background: #d4af37;
+  color: #0f1f18;
+}
+
+.el-product__add-btn:disabled {
+  background: #f0f0f0;
+  border-color: #f0f0f0;
+  color: #aaaaaa;
+  cursor: not-allowed;
+}
+
+.el-product__add-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.el-product__buy-now {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 58px;
+  background: transparent;
+  color: #1a1a1a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: 1px solid #1a1a1a;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  margin-bottom: 32px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.el-product__buy-now:hover {
+  background: #0d5c3f;
+  border-color: #0d5c3f;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(13, 92, 63, 0.25);
+}
+
+/* ---- Trust Bar — Variant G ---- */
+.el-trust-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 28px 0;
+  margin-bottom: 30px;
+  background: #ffffff;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.el-trust-item {
+  padding: 22px 12px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.el-trust-word {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 24px;
+  color: #1a3d2e;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.el-trust-rule {
+  width: 20px;
+  height: 1px;
+  background: #d4af37;
+  margin: 0 auto 10px;
+}
+
+.el-trust-label {
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #6b6b5e;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ---- Accordion ---- */
+.el-product__accordion {
+  border-top: 1px solid #e5e5e5;
+  background: transparent;
+  margin: 10px 0 0 0;
+  padding: 0;
+}
+
+.el-acc-item {
+  border-bottom: 1px solid #e5e5e5;
+  transition: border-color 0.3s ease;
+}
+
+.el-acc-item.is-open {
+  border-bottom-color: #0d5c3f;
+}
+
+.el-acc-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  cursor: pointer;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  text-align: left;
+  transition: color 0.3s ease;
+}
+
+.el-acc-trigger:hover { color: #0d5c3f; }
+.el-acc-item.is-open .el-acc-trigger { color: #0d5c3f; }
+
+.el-acc-trigger__icon {
+  width: 16px;
+  height: 16px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.el-acc-trigger__icon::before,
+.el-acc-trigger__icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  transition: transform 0.4s ease;
+}
+
+.el-acc-trigger__icon::before {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+
+.el-acc-trigger__icon::after {
+  top: 0;
+  left: 50%;
+  width: 1.5px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.el-acc-item.is-open .el-acc-trigger__icon::after {
+  transform: translateX(-50%) rotate(90deg);
+}
+
+.el-acc-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.el-acc-item.is-open .el-acc-content {
+  max-height: 1500px;
+}
+
+.el-acc-content__inner {
+  padding: 0 0 25px 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #555555;
+}
+
+.el-acc-content__inner p { margin: 0 0 14px 0; }
+.el-acc-content__inner p:last-child { margin-bottom: 0; }
+
+.el-acc-content__inner ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.el-acc-content__inner li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 10px;
+}
+
+.el-acc-content__inner li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  background: #d4af37;
+  border-radius: 50%;
+}
+
+.el-acc-content__inner strong {
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+@media screen and (max-width: 1100px) {
+  .el-product__container { gap: 50px; padding: 40px 30px 70px 30px; }
+  .el-product__breadcrumb { padding: 30px 30px 0 30px; }
+}
+
+@media screen and (max-width: 900px) {
+  .el-product__container { grid-template-columns: 1fr; gap: 50px; }
+  .el-product__media { position: relative; top: 0; }
+  .el-product__title { font-size: 28px; }
+  .el-product__price { font-size: 32px; }
+  .el-trust-bar { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
+
+@media screen and (max-width: 600px) {
+  .el-product__container { padding: 30px 20px 60px 20px; }
+  .el-product__breadcrumb { padding: 20px 20px 0 20px; font-size: 10px; }
+  .el-product__title { font-size: 26px; }
+  .el-product__price { font-size: 28px; }
+  .el-product__price-compare { font-size: 18px; }
+  .el-product__qty-add { flex-direction: column; }
+  .el-product__quantity { width: 100%; justify-content: space-between; }
+  .el-product__qty-input { flex: 1; }
+  .el-product__thumbs { grid-template-columns: repeat(4, 1fr); }
+  .el-product__vendor { padding-left: 0; }
+  .el-product__vendor::before { display: none; }
+}
+</style>
+
+<section class="el-product">
+  <div class="el-product-hero">
+    <div class="el-deco" aria-hidden="true">
+      <span class="el-deco-dot"></span>
+      <span class="el-deco-line"></span>
+      <span class="el-deco-diamond"></span>
+      <span class="el-deco-line"></span>
+      <span class="el-deco-dot"></span>
+    </div>
+    <p class="el-product-eyebrow">{{ section.settings.product_eyebrow | default: 'COGNITIVE FORMULA' }}</p>
+  </div>
+
+  <nav class="el-product__breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span class="sep">/</span>
+    <a href="{{ routes.collections_url }}">Collections</a>
+    <span class="sep">/</span>
+    <span>{{ product.title }}</span>
+  </nav>
+
+  <div class="el-product__container">
+    <div class="el-product__media">
+      <div class="el-product__main-image">
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          <span class="el-product__main-badge">Sale</span>
+        {%- else -%}
+          <span class="el-product__main-badge">{{ section.settings.image_badge }}</span>
+        {%- endif -%}
+        {%- if product.featured_image != blank -%}
+          <img id="ElProductMainImage" src="{{ product.featured_image | image_url: width: 1400 }}" alt="{{ product.title | escape }}">
+        {%- else -%}
+          <div class="el-product__placeholder">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if product.images.size > 1 -%}
+        <div class="el-product__thumbs">
+          {%- for image in product.images limit: 5 -%}
+            <button type="button" class="el-product__thumb{% if forloop.first %} is-active{% endif %}" data-image="{{ image | image_url: width: 1400 }}">
+              <img src="{{ image | image_url: width: 200 }}" alt="{{ product.title | escape }}" loading="lazy">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="el-product__info">
+      {%- if product.vendor != blank -%}
+        <span class="el-product__vendor">{{ product.vendor }}</span>
+      {%- else -%}
+        <span class="el-product__vendor">Eternallite</span>
+      {%- endif -%}
+
+      <h1 class="el-product__title">{{ product.title }}</h1>
+
+      {%- if section.settings.tagline != blank -%}
+        <p class="el-product__tagline">{{ section.settings.tagline }}</p>
+      {%- endif -%}
+
+      <div class="el-product__rating">
+        <div class="el-product__stars">★★★★★</div>
+        <span class="el-product__rating-text">{{ section.settings.rating_text }}</span>
+      </div>
+
+      <div class="el-product__price-wrap">
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          {%- assign discount = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price -%}
+          <span class="el-product__price">{{ current_variant.price | money }}</span>
+          <span class="el-product__price-compare">{{ current_variant.compare_at_price | money }}</span>
+          <span class="el-product__sale-badge">Save {{ discount }}%</span>
+        {%- else -%}
+          <span class="el-product__price">{{ current_variant.price | money }}</span>
+        {%- endif -%}
+        <span class="el-product__price-info">Tax included. Shipping calculated at checkout.</span>
+      </div>
+
+      {%- if product.description != blank -%}
+        <div class="el-product__short-desc">{{ product.description | strip_html | truncate: 220 }}</div>
+      {%- endif -%}
+
+      {%- form 'product', product, id: product_form_id, novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" id="ElProductVariantId">
+
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <div class="el-product__variants">
+              <span class="el-product__variant-label">{{ option.name }}</span>
+              <div class="el-product__variant-options" data-option-index="{{ forloop.index0 }}">
+                {%- for value in option.values -%}
+                  <button type="button" class="el-product__variant-option{% if option.selected_value == value %} is-active{% endif %}" data-value="{{ value | escape }}">
+                    {{ value }}
+                  </button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <div class="el-product__qty-add">
+          <div class="el-product__quantity">
+            <button type="button" class="el-product__qty-btn" data-qty="minus" aria-label="Decrease quantity">−</button>
+            <input type="number" name="quantity" value="1" min="1" class="el-product__qty-input" id="ElProductQty">
+            <button type="button" class="el-product__qty-btn" data-qty="plus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="submit" name="add" class="el-product__add-btn"{% unless current_variant.available %} disabled{% endunless %}>
+            {%- if current_variant.available -%}
+              Add to Cart
+              <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            {%- else -%}
+              Sold Out
+            {%- endif -%}
+          </button>
+        </div>
+
+        {%- if current_variant.available -%}
+          <button type="button" class="el-product__buy-now" id="ElProductBuyNow">Buy It Now</button>
+        {%- endif -%}
+      {%- endform -%}
+
+      <div class="el-trust-bar">
+        <div class="el-trust-item">
+          <div class="el-trust-word">Shipping</div>
+          <div class="el-trust-rule"></div>
+          <div class="el-trust-label">Free &middot; Orders &pound;30+</div>
+        </div>
+        <div class="el-trust-item">
+          <div class="el-trust-word">Tested</div>
+          <div class="el-trust-rule"></div>
+          <div class="el-trust-label">Lab verified</div>
+        </div>
+        <div class="el-trust-item">
+          <div class="el-trust-word">British</div>
+          <div class="el-trust-rule"></div>
+          <div class="el-trust-label">Made in UK</div>
+        </div>
+        <div class="el-trust-item">
+          <div class="el-trust-word">Returns</div>
+          <div class="el-trust-rule"></div>
+          <div class="el-trust-label">30 days</div>
+        </div>
+      </div>
+
+      <div class="el-product__accordion">
+        <div class="el-acc-item is-open">
+          <button type="button" class="el-acc-trigger">
+            Description
+            <span class="el-acc-trigger__icon"></span>
+          </button>
+          <div class="el-acc-content">
+            <div class="el-acc-content__inner">
+              {%- if product.description != blank -%}
+                {{ product.description }}
+              {%- else -%}
+                <p>{{ section.settings.description_fallback }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+
+        <div class="el-acc-item">
+          <button type="button" class="el-acc-trigger">
+            Ingredients
+            <span class="el-acc-trigger__icon"></span>
+          </button>
+          <div class="el-acc-content">
+            <div class="el-acc-content__inner">
+              <p>Every formula at Eternallite is built around clean, traceable ingredients — no artificial fillers, no compromises.</p>
+              <ul>
+                <li><strong>Active Botanicals</strong> — clinically backed herbal extracts at therapeutic doses.</li>
+                <li><strong>Bioavailable Minerals</strong> — chelated forms for optimal absorption.</li>
+                <li><strong>Vitamin Complex</strong> — methylated B-vitamins and natural cofactors.</li>
+                <li><strong>Zero Fillers</strong> — no magnesium stearate, no synthetic binders.</li>
+              </ul>
+              <p>{{ section.settings.ingredients_note }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="el-acc-item">
+          <button type="button" class="el-acc-trigger">
+            How to Use
+            <span class="el-acc-trigger__icon"></span>
+          </button>
+          <div class="el-acc-content">
+            <div class="el-acc-content__inner">
+              <ul>
+                <li><strong>Daily Dose</strong> — take 2 capsules with water, ideally in the morning.</li>
+                <li><strong>With or Without Food</strong> — gentle on the stomach, no fasting required.</li>
+                <li><strong>Consistency</strong> — best results after 30 days of continuous use.</li>
+                <li><strong>Storage</strong> — keep in a cool, dry place away from direct sunlight.</li>
+              </ul>
+              <p>{{ section.settings.usage_note }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  var section = document.querySelector('.el-product');
+  if (!section) return;
+
+  // Thumbnail switcher
+  var mainImg = section.querySelector('#ElProductMainImage');
+  var thumbs = section.querySelectorAll('.el-product__thumb');
+  thumbs.forEach(function(t) {
+    t.addEventListener('click', function() {
+      thumbs.forEach(function(x) { x.classList.remove('is-active'); });
+      t.classList.add('is-active');
+      if (mainImg) mainImg.src = t.dataset.image;
+    });
+  });
+
+  // Quantity controls
+  var qtyInput = section.querySelector('#ElProductQty');
+  section.querySelectorAll('.el-product__qty-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if (!qtyInput) return;
+      var val = parseInt(qtyInput.value, 10) || 1;
+      if (btn.dataset.qty === 'plus') val++;
+      else if (val > 1) val--;
+      qtyInput.value = val;
+    });
+  });
+
+  // Variant selection
+  var variantData = {{ product.variants | json }};
+  var variantInput = section.querySelector('#ElProductVariantId');
+  var addBtn = section.querySelector('.el-product__add-btn');
+
+  function getSelectedOptions() {
+    var groups = section.querySelectorAll('.el-product__variant-options');
+    var selected = [];
+    groups.forEach(function(g) {
+      var active = g.querySelector('.el-product__variant-option.is-active');
+      if (active) selected.push(active.dataset.value);
+    });
+    return selected;
+  }
+
+  function updateVariant() {
+    var selected = getSelectedOptions();
+    if (selected.length === 0) return;
+    var match = variantData.find(function(v) {
+      return v.options.every(function(o, i) { return o === selected[i]; });
+    });
+    if (!match) return;
+    if (variantInput) variantInput.value = match.id;
+    if (addBtn) {
+      addBtn.disabled = !match.available;
+      addBtn.innerHTML = match.available
+        ? 'Add to Cart <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>'
+        : 'Sold Out';
+    }
+    var url = new URL(window.location.href);
+    url.searchParams.set('variant', match.id);
+    window.history.replaceState({}, '', url.toString());
+  }
+
+  section.querySelectorAll('.el-product__variant-options').forEach(function(group) {
+    group.querySelectorAll('.el-product__variant-option').forEach(function(opt) {
+      opt.addEventListener('click', function() {
+        group.querySelectorAll('.el-product__variant-option').forEach(function(o) { o.classList.remove('is-active'); });
+        opt.classList.add('is-active');
+        updateVariant();
+      });
+    });
+  });
+
+  // Buy It Now
+  var buyNow = section.querySelector('#ElProductBuyNow');
+  var form = section.querySelector('form[action*="/cart/add"]');
+  if (buyNow && form) {
+    buyNow.addEventListener('click', function() {
+      var fd = new FormData(form);
+      fetch('{{ routes.cart_add_url }}', {
+        method: 'POST',
+        body: fd,
+        headers: { 'Accept': 'application/javascript' }
+      }).then(function() {
+        window.location.href = '{{ routes.cart_url }}';
+      }).catch(function() {
+        window.location.href = '{{ routes.cart_url }}';
+      });
+    });
+  }
+
+  // Accordion
+  section.querySelectorAll('.el-acc-trigger').forEach(function(trigger) {
+    trigger.addEventListener('click', function() {
+      var item = trigger.closest('.el-acc-item');
+      item.classList.toggle('is-open');
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "EL Product Main",
+  "tag": "section",
+  "class": "section-el-product-main",
+  "settings": [
+    {
+      "type": "text",
+      "id": "product_eyebrow",
+      "label": "Hero Eyebrow",
+      "default": "COGNITIVE FORMULA"
+    },
+    {
+      "type": "text",
+      "id": "image_badge",
+      "label": "Image Badge",
+      "default": "Premium"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Product Tagline",
+      "default": "Crafted for those who demand more."
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating Text",
+      "default": "4.9 / 5 · Based on 247 reviews"
+    },
+    {
+      "type": "text",
+      "id": "capsule_count",
+      "label": "Capsule Count Badge",
+      "default": "60 Capsules"
+    },
+    {
+      "type": "textarea",
+      "id": "description_fallback",
+      "label": "Description Fallback",
+      "default": "A meticulously formulated supplement crafted in the UK. Premium ingredients, lab-tested for purity and potency."
+    },
+    {
+      "type": "textarea",
+      "id": "ingredients_note",
+      "label": "Ingredients Note",
+      "default": "Full ingredient transparency on every label. Manufactured in MHRA-registered UK facilities."
+    },
+    {
+      "type": "textarea",
+      "id": "usage_note",
+      "label": "Usage Note",
+      "default": "Always consult a healthcare professional before starting any new supplement regime, especially if pregnant or on medication."
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Product Main"
+    }
+  ]
+}
+{% endschema %}

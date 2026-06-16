@@ -1,0 +1,272 @@
+{%- if section.settings.show_section -%}
+
+<style>
+.el-home-pillars {
+  /* v3 design tokens — scoped to el-home-* family */
+  --el-home-bg: #ffffff;
+  --el-home-surface: #f5f5f7;
+  --el-home-text: #1d1d1f;
+  --el-home-text-muted: #6e6e73;
+  --el-home-text-subtle: #86868b;
+  --el-home-accent: #c9a961;
+  --el-home-border: #e8e8ea;
+  --el-home-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --el-home-max-width: 1440px;
+  --el-home-gutter: 40px;
+
+  color: var(--el-home-text);
+  padding-top: var(--el-home-pillars-pad-top, 100px);
+  padding-bottom: var(--el-home-pillars-pad-bottom, 100px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-home-pillars--bg-white   { background: var(--el-home-bg); }
+.el-home-pillars--bg-surface { background: var(--el-home-surface); }
+
+.el-home-pillars,
+.el-home-pillars__title,
+.el-home-pillars__eyebrow,
+.el-home-pillars__intro-text,
+.el-home-pillars__number,
+.el-home-pillars__col-title,
+.el-home-pillars__col-tagline,
+.el-home-pillars__col-desc,
+.el-home-pillars__disclaimer {
+  font-family: var(--el-home-font);
+  font-style: normal;
+}
+
+.el-home-pillars *,
+.el-home-pillars *::before,
+.el-home-pillars *::after { box-sizing: border-box; }
+
+/* ---- Intro ---- */
+.el-home-pillars__intro {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--el-home-gutter);
+  text-align: center;
+}
+
+.el-home-pillars__eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--el-home-accent);
+}
+
+.el-home-pillars__title {
+  margin: 16px 0 0;
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--el-home-text);
+}
+
+.el-home-pillars__title-muted { color: var(--el-home-text-muted); }
+
+.el-home-pillars__intro-text {
+  margin: 32px auto 0;
+  max-width: 700px;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--el-home-text-muted);
+}
+
+/* ---- Grid ---- */
+.el-home-pillars__grid {
+  max-width: var(--el-home-max-width);
+  margin: 80px auto 0;
+  padding: 0 var(--el-home-gutter);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+}
+
+.el-home-pillars__col {
+  padding: 0;
+  text-align: left;
+}
+
+.el-home-pillars__number {
+  margin: 0 0 24px;
+  font-size: 64px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--el-home-accent);
+}
+
+.el-home-pillars__col-title {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--el-home-text);
+}
+
+.el-home-pillars__col-tagline {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--el-home-text);
+}
+
+.el-home-pillars__col-desc {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--el-home-text-muted);
+}
+
+/* ---- Disclaimer ---- */
+.el-home-pillars__disclaimer {
+  max-width: 760px;
+  margin: 32px auto 0;
+  padding: 0 var(--el-home-gutter);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--el-home-text-subtle);
+}
+
+/* ---- Responsive ---- */
+/* Tablet 700-1099 — 2 columns, gap 32px */
+@media screen and (max-width: 1099px) {
+  .el-home-pillars { --el-home-gutter: 30px; }
+  .el-home-pillars__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+  }
+  .el-home-pillars__title { font-size: clamp(40px, 7vw, 72px); }
+  .el-home-pillars__intro-text { font-size: 19px; }
+}
+
+/* Mobile <700 — 1 column, gap 40px */
+@media screen and (max-width: 699px) {
+  .el-home-pillars { --el-home-gutter: 20px; }
+  .el-home-pillars__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 48px;
+  }
+  .el-home-pillars__title { font-size: clamp(32px, 10vw, 52px); }
+  .el-home-pillars__intro-text { font-size: 17px; }
+}
+</style>
+
+<section
+  class="el-home-pillars el-home-pillars--bg-{{ section.settings.section_bg }}"
+  aria-labelledby="el-home-pillars-title-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  style="--el-home-pillars-pad-top: {{ section.settings.padding_top }}px; --el-home-pillars-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+
+  <div class="el-home-pillars__intro">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="el-home-pillars__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+
+    <h2 class="el-home-pillars__title" id="el-home-pillars-title-{{ section.id }}">
+      <span class="el-home-pillars__title-lead">{{ section.settings.title_lead | escape }}</span>
+      <span class="el-home-pillars__title-muted"> {{ section.settings.title_muted | escape }}</span>
+    </h2>
+
+    {%- if section.settings.intro_paragraph != blank -%}
+      <p class="el-home-pillars__intro-text">{{ section.settings.intro_paragraph | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="el-home-pillars__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'pillar' -%}
+          <article class="el-home-pillars__col" role="listitem" {{ block.shopify_attributes }}>
+            <div class="el-home-pillars__number">{{ block.settings.number | escape }}</div>
+            <h3 class="el-home-pillars__col-title">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.tagline != blank -%}
+              <p class="el-home-pillars__col-tagline">{{ block.settings.tagline | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.description != blank -%}
+              <p class="el-home-pillars__col-desc">{{ block.settings.description | escape }}</p>
+            {%- endif -%}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_disclaimer and section.settings.disclaimer != blank -%}
+    <p class="el-home-pillars__disclaimer">{{ section.settings.disclaimer | escape }}</p>
+  {%- endif -%}
+
+</section>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Home Pillars",
+  "tag": "section",
+  "class": "section-el-home-pillars",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_section", "label": "Show section", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 100 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 100 },
+    {
+      "type": "select",
+      "id": "section_bg",
+      "label": "Section background",
+      "options": [
+        { "value": "white",   "label": "White" },
+        { "value": "surface", "label": "Surface (soft grey)" }
+      ],
+      "default": "white"
+    },
+
+    { "type": "header", "content": "Intro" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What it's for." },
+    { "type": "text", "id": "title_lead", "label": "Title — lead", "default": "Four things it does quietly," },
+    { "type": "text", "id": "title_muted", "label": "Title — muted", "default": "all day." },
+    { "type": "textarea", "id": "intro_paragraph", "label": "Intro paragraph", "default": "Focus, energy, gut and sleep — addressed as one connected system, because that's how they live in the body." },
+
+    { "type": "header", "content": "Disclaimer" },
+    { "type": "checkbox", "id": "show_disclaimer", "label": "Show disclaimer", "default": true },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer text", "default": "EFSA-approved claims: Vitamin B12 contributes to the reduction of tiredness and fatigue. Zinc and Vitamin B12 contribute to normal cognitive function." }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Focus" },
+        { "type": "text", "id": "tagline", "label": "Tagline", "default": "Without overstimulation." },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Calm, directed attention through long meetings and longer afternoons." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Home Pillars",
+      "blocks": [
+        { "type": "pillar", "settings": { "number": "01", "title": "Focus",  "tagline": "Without overstimulation.", "description": "Calm, directed attention through long meetings and longer afternoons." } },
+        { "type": "pillar", "settings": { "number": "02", "title": "Energy", "tagline": "Without stimulants.",      "description": "Sustained mental energy from B-vitamins and adaptogens — no caffeine, no crash." } },
+        { "type": "pillar", "settings": { "number": "03", "title": "Gut",    "tagline": "For the gut-brain axis.",  "description": "Probiotic and amino-acid support for the gut barrier — the seat of how we feel." } },
+        { "type": "pillar", "settings": { "number": "04", "title": "Sleep",  "tagline": "Without sedation.",        "description": "Saffron and ashwagandha for sleep quality and a clearer, softer morning." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

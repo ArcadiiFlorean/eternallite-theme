@@ -1,0 +1,373 @@
+<style>
+.el-footer {
+  background: #ffffff;
+  color: #1d1d1f;
+  padding: 96px 24px 48px;
+  border-top: 1px solid #d2d2d7;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.el-footer__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* TOP — grid 30/70 */
+.el-footer__top {
+  display: grid;
+  grid-template-columns: minmax(240px, 30%) 1fr;
+  gap: 80px;
+  margin-bottom: 64px;
+}
+
+/* Brand */
+.el-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.el-footer__logo {
+  font-family: 'Inter Display', 'Inter', -apple-system, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+  text-decoration: none;
+  display: block;
+}
+.el-footer__tagline {
+  margin: 12px 0 24px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #6e6e73;
+  line-height: 1.5;
+  max-width: 280px;
+}
+.el-footer__social {
+  display: flex;
+  gap: 12px;
+}
+.el-footer__social-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #d2d2d7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1d1d1f;
+  text-decoration: none;
+  transition: all 200ms ease;
+}
+.el-footer__social-link:hover {
+  background: #1d1d1f;
+  color: #ffffff;
+  border-color: #1d1d1f;
+}
+
+/* Nav grid */
+.el-footer__nav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.el-footer__nav-col {
+  display: flex;
+  flex-direction: column;
+}
+.el-footer__nav-title {
+  margin: 0 0 20px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6e6e73;
+}
+.el-footer__nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.el-footer__nav-list a {
+  font-size: 14px;
+  font-weight: 400;
+  color: #1d1d1f;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+.el-footer__nav-list a:hover {
+  color: #6e6e73;
+}
+
+/* Newsletter (in nav grid) */
+.el-footer__newsletter-intro {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #6e6e73;
+  line-height: 1.5;
+}
+.el-footer__newsletter-form {
+  display: flex;
+  width: 100%;
+  border-bottom: 1px solid #d2d2d7;
+  padding-bottom: 12px;
+  transition: border-color 200ms ease;
+}
+.el-footer__newsletter-form:focus-within {
+  border-color: #1d1d1f;
+}
+.el-footer__newsletter-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1d1d1f;
+  padding: 6px 0;
+  outline: none;
+  min-width: 0;
+}
+.el-footer__newsletter-input::placeholder {
+  color: #86868b;
+}
+.el-footer__newsletter-btn {
+  border: 0;
+  background: transparent;
+  color: #1d1d1f;
+  cursor: pointer;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms ease;
+}
+.el-footer__newsletter-btn:hover {
+  transform: translateX(3px);
+}
+
+/* Divider */
+.el-footer__divider {
+  width: 100%;
+  height: 1px;
+  background: #d2d2d7;
+  margin-bottom: 32px;
+}
+
+/* Bottom row */
+.el-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.el-footer__legal {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.el-footer__legal a {
+  font-size: 13px;
+  font-weight: 400;
+  color: #6e6e73;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+.el-footer__legal a:hover {
+  color: #1d1d1f;
+}
+.el-footer__bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.el-footer__copyright {
+  margin: 0;
+  font-size: 12px;
+  color: #86868b;
+  letter-spacing: 0.02em;
+}
+.el-footer__payments {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.el-footer__payment-icon {
+  height: 20px;
+  width: auto;
+  opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .el-footer__top {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .el-footer__nav-grid {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .el-footer {
+    padding: 64px 24px 32px;
+  }
+  .el-footer__top {
+    margin-bottom: 48px;
+  }
+  .el-footer__nav-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .el-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .el-footer__bottom-right {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+</style>
+
+<footer class="el-footer">
+  <div class="el-footer__container">
+
+    <!-- TOP: Brand left + Nav right (grid 30/70) -->
+    <div class="el-footer__top">
+
+      <!-- LEFT — Brand block -->
+      <div class="el-footer__brand">
+        <a href="/" class="el-footer__logo">ETERNALITE</a>
+        <p class="el-footer__tagline">{{ section.settings.tagline | escape }}</p>
+
+        {% if section.settings.social_instagram != blank or section.settings.social_tiktok != blank or section.settings.social_facebook != blank %}
+          <div class="el-footer__social">
+            {% if section.settings.social_instagram != blank %}
+              <a href="{{ section.settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram" class="el-footer__social-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </a>
+            {% endif %}
+            {% if section.settings.social_tiktok != blank %}
+              <a href="{{ section.settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok" class="el-footer__social-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                </svg>
+              </a>
+            {% endif %}
+            {% if section.settings.social_facebook != blank %}
+              <a href="{{ section.settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook" class="el-footer__social-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- RIGHT — Nav grid (3 sub-coloane: Shop / Support / Newsletter) -->
+      <div class="el-footer__nav-grid">
+
+        <div class="el-footer__nav-col">
+          <h3 class="el-footer__nav-title">Shop</h3>
+          <ul class="el-footer__nav-list">
+            <li><a href="/products/cognitive-reserve">Cognitive Reserve</a></li>
+            <li><a href="/pages/about-us">About</a></li>
+          </ul>
+        </div>
+
+        <div class="el-footer__nav-col">
+          <h3 class="el-footer__nav-title">Support</h3>
+          <ul class="el-footer__nav-list">
+            <li><a href="/pages/contact">Contact</a></li>
+            <li><a href="/policies/shipping-policy">Shipping</a></li>
+            <li><a href="/policies/refund-policy">Returns</a></li>
+          </ul>
+        </div>
+
+        {% if section.settings.show_newsletter %}
+          <div class="el-footer__nav-col">
+            <h3 class="el-footer__nav-title">{{ section.settings.newsletter_label | escape }}</h3>
+            {% if section.settings.newsletter_intro != blank %}
+              <p class="el-footer__newsletter-intro">{{ section.settings.newsletter_intro | escape }}</p>
+            {% endif %}
+            {% form 'customer', class: 'el-footer__newsletter-form' %}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <input type="email" name="contact[email]" placeholder="{{ section.settings.newsletter_placeholder | escape }}" required class="el-footer__newsletter-input" aria-label="Email address">
+              <button type="submit" class="el-footer__newsletter-btn" aria-label="Subscribe">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7h8M7 3l4 4-4 4"/>
+                </svg>
+              </button>
+            {% endform %}
+          </div>
+        {% endif %}
+
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="el-footer__divider" aria-hidden="true"></div>
+
+    <!-- BOTTOM: legal left + copyright/payments right -->
+    <div class="el-footer__bottom">
+      <nav class="el-footer__legal" aria-label="Footer legal">
+        <a href="/policies/privacy-policy">Privacy</a>
+        <a href="/policies/terms-of-service">Terms</a>
+        <a href="/policies/refund-policy">Refund Policy</a>
+      </nav>
+
+      <div class="el-footer__bottom-right">
+        <p class="el-footer__copyright">© {{ "now" | date: "%Y" }} {{ section.settings.copyright_text | escape }}</p>
+        {% if section.settings.show_payment_icons %}
+          <div class="el-footer__payments">
+            {% for type in shop.enabled_payment_types %}
+              {{ type | payment_type_svg_tag: class: 'el-footer__payment-icon' }}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "header", "content": "Brand" },
+    { "type": "text", "id": "tagline", "label": "Brand tagline", "default": "Premium daily nootropic. Made in the UK." },
+
+    { "type": "header", "content": "Newsletter" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter signup", "default": true },
+    { "type": "text", "id": "newsletter_label", "label": "Newsletter title", "default": "Newsletter" },
+    { "type": "textarea", "id": "newsletter_intro", "label": "Newsletter intro text", "default": "Get updates on new products and articles." },
+    { "type": "text", "id": "newsletter_placeholder", "label": "Email placeholder", "default": "Enter your email" },
+
+    { "type": "header", "content": "Social media" },
+    { "type": "url", "id": "social_instagram", "label": "Instagram URL", "info": "Leave empty to hide icon" },
+    { "type": "url", "id": "social_tiktok", "label": "TikTok URL", "info": "Leave empty to hide icon" },
+    { "type": "url", "id": "social_facebook", "label": "Facebook URL", "info": "Leave empty to hide icon" },
+
+    { "type": "header", "content": "Bottom" },
+    { "type": "text", "id": "copyright_text", "label": "Copyright text", "default": "ETERNALITE. All rights reserved." },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true }
+  ],
+  "presets": [
+    { "name": "Footer" }
+  ]
+}
+{% endschema %}

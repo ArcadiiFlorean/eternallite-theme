@@ -1,0 +1,133 @@
+<style>
+.el-product-breadcrumbs {
+  --el-bg: #ffffff;
+  --el-text: #1d1d1f;
+  --el-text-muted: #6e6e73;
+  --el-divider: #d2d2d7;
+  --el-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  background: var(--el-bg);
+  color: var(--el-text-muted);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-product-breadcrumbs,
+.el-product-breadcrumbs__list a,
+.el-product-breadcrumbs__list span {
+  font-family: var(--el-font);
+  font-style: normal;
+}
+
+.el-product-breadcrumbs *,
+.el-product-breadcrumbs *::before,
+.el-product-breadcrumbs *::after { box-sizing: border-box; }
+
+.el-product-breadcrumbs__shell {
+  max-width: var(--el-pb-max, 1440px);
+  margin: 0 auto;
+  padding: 0 var(--el-pb-pad-x, 40px);
+}
+
+.el-product-breadcrumbs__list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--el-text-muted);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.el-product-breadcrumbs__sep {
+  color: var(--el-divider);
+  user-select: none;
+}
+
+.el-product-breadcrumbs__link {
+  color: var(--el-text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease;
+  font-weight: 400;
+}
+
+.el-product-breadcrumbs__link:hover {
+  border-bottom-color: var(--el-text-muted);
+}
+
+.el-product-breadcrumbs__current {
+  color: var(--el-text);
+  font-weight: 500;
+}
+
+@media screen and (max-width: 700px) {
+  .el-product-breadcrumbs { --el-pb-pad-x: 20px; }
+  .el-product-breadcrumbs__list { font-size: 12px; gap: 6px; }
+}
+</style>
+
+<nav
+  class="el-product-breadcrumbs"
+  data-section-id="{{ section.id }}"
+  aria-label="Breadcrumb"
+  style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; --el-pb-max: {{ section.settings.container_max_width }}px;"
+>
+  <div class="el-product-breadcrumbs__shell">
+    {%- liquid
+      assign sep = section.settings.separator
+      assign home_label = section.settings.home_label
+      assign collections_fallback_label = section.settings.collections_fallback_label
+
+      assign collection_url = routes.collections_url
+      assign collection_title = collections_fallback_label
+      if product.collections.size > 0
+        assign first_collection = product.collections.first
+        assign collection_url = first_collection.url
+        assign collection_title = first_collection.title
+      endif
+    -%}
+
+    <ol class="el-product-breadcrumbs__list" role="list">
+      <li>
+        <a href="{{ routes.root_url }}" class="el-product-breadcrumbs__link">{{ home_label | escape }}</a>
+      </li>
+      <li class="el-product-breadcrumbs__sep" aria-hidden="true">{{ sep | escape }}</li>
+      <li>
+        <a href="{{ collection_url }}" class="el-product-breadcrumbs__link">{{ collection_title | escape }}</a>
+      </li>
+      <li class="el-product-breadcrumbs__sep" aria-hidden="true">{{ sep | escape }}</li>
+      <li>
+        <span class="el-product-breadcrumbs__current" aria-current="page">{{ product.title | escape }}</span>
+      </li>
+    </ol>
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "EL Product Breadcrumbs",
+  "tag": "section",
+  "class": "section-el-product-breadcrumbs",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "padding_top",         "label": "Padding top",        "min": 0,    "max": 80,   "step": 2,  "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom",      "label": "Padding bottom",     "min": 0,    "max": 80,   "step": 2,  "unit": "px", "default": 24 },
+    { "type": "range", "id": "container_max_width", "label": "Container max-width", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1440 },
+
+    { "type": "header", "content": "Labels" },
+    { "type": "text", "id": "home_label",                  "label": "Home label",                  "default": "Home" },
+    { "type": "text", "id": "collections_fallback_label",  "label": "Collections fallback label", "default": "Collections", "info": "Used when the product has no assigned collection." },
+    { "type": "text", "id": "separator",                   "label": "Separator",                   "default": "/" }
+  ],
+  "presets": [
+    {
+      "name": "EL Product Breadcrumbs",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

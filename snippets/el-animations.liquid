@@ -1,0 +1,210 @@
+<style>
+.el-anim-init {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--el-anim-delay, 0ms);
+  will-change: opacity, transform;
+}
+.el-anim-init.el-anim-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.el-home-hero__cta {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.el-home-day__timeline {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto 48px;
+  padding: 0 40px;
+  height: 2px;
+}
+.el-home-day__timeline-track {
+  position: absolute;
+  top: 50%;
+  left: 40px;
+  right: 40px;
+  height: 1px;
+  background: #e8e8ea;
+  transform: translateY(-50%);
+}
+.el-home-day__timeline-fill {
+  position: absolute;
+  top: 50%;
+  left: 40px;
+  height: 2px;
+  width: 0%;
+  background: #c9a961;
+  transform: translateY(-50%);
+  transition: width 120ms ease-out;
+  max-width: calc(100% - 80px);
+}
+.el-home-day__timeline-dot {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #c9a961;
+  box-shadow: 0 0 0 4px rgba(201, 169, 97, 0.2);
+  transform: translate(calc(40px - 50%), -50%);
+  transition: left 120ms ease-out;
+}
+.el-home-day__card {
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 500ms ease;
+}
+.el-home-day__card--passed {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+.el-home-day__card--passed .el-home-day__time {
+  color: #c9a961;
+  transition: color 500ms ease;
+}
+
+.el-home-ingredients__card {
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 400ms ease;
+}
+.el-home-ingredients__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+.el-home-ingredients__image-frame img {
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.el-home-ingredients__card:hover .el-home-ingredients__image-frame img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-anim-init {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media (max-width: 900px) {
+  .el-home-day__timeline { display: none; }
+  .el-home-day__card--passed {
+    transform: none;
+    box-shadow: none;
+  }
+}
+</style>
+
+<script>
+(function() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReducedMotion) {
+    // Reduced motion path — show everything immediately, skip animations
+    document.querySelectorAll('.el-anim-init').forEach(el => {
+      el.classList.add('el-anim-in');
+    });
+    // Insert static timeline for Day section
+    const daySection = document.querySelector('.el-home-day');
+    const dayGrid = daySection?.querySelector('.el-home-day__grid');
+    if (daySection && dayGrid && !daySection.querySelector('.el-home-day__timeline')) {
+      const timeline = document.createElement('div');
+      timeline.className = 'el-home-day__timeline';
+      timeline.innerHTML = '<div class="el-home-day__timeline-track"></div><div class="el-home-day__timeline-fill" style="width:100%"></div><div class="el-home-day__timeline-dot" style="left:100%"></div>';
+      dayGrid.parentNode.insertBefore(timeline, dayGrid);
+    }
+    return;
+  }
+
+  // 1. FADE-UP ON SCROLL
+  const fadeUpObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('el-anim-in');
+        fadeUpObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
+
+  document.querySelectorAll('.el-home-hero__intro, .el-home-hero__media, .el-home-pillars__intro, .el-home-pillars__col, .el-home-day__intro, .el-home-day__card, .el-home-ingredients__intro, .el-home-ingredients__card').forEach((el, i) => {
+    el.classList.add('el-anim-init');
+    el.style.setProperty('--el-anim-delay', (i % 4) * 100 + 'ms');
+    fadeUpObserver.observe(el);
+  });
+
+  // 2. MAGNETIC BUTTONS
+  document.querySelectorAll('.el-home-hero__cta').forEach(btn => {
+    let rafId = null;
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        btn.style.transform = 'translate(' + (x * 0.15) + 'px, ' + (y * 0.25) + 'px)';
+      });
+    });
+    btn.addEventListener('mouseleave', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      btn.style.transform = '';
+    });
+  });
+
+  // 4. DAY TIMELINE
+  const daySection = document.querySelector('.el-home-day');
+  if (daySection) {
+    const grid = daySection.querySelector('.el-home-day__grid');
+    const cards = daySection.querySelectorAll('.el-home-day__card');
+
+    if (grid && cards.length > 0 && !daySection.querySelector('.el-home-day__timeline')) {
+      const timeline = document.createElement('div');
+      timeline.className = 'el-home-day__timeline';
+      timeline.innerHTML = '<div class="el-home-day__timeline-track"></div><div class="el-home-day__timeline-fill"></div><div class="el-home-day__timeline-dot"></div>';
+      grid.parentNode.insertBefore(timeline, grid);
+    }
+
+    const fill = daySection.querySelector('.el-home-day__timeline-fill');
+    const dot = daySection.querySelector('.el-home-day__timeline-dot');
+
+    function updateTimeline() {
+      const rect = daySection.getBoundingClientRect();
+      const viewportH = window.innerHeight;
+      const sectionTop = rect.top;
+      const sectionHeight = rect.height;
+      let progress = (viewportH - sectionTop) / (viewportH + sectionHeight);
+      progress = Math.max(0, Math.min(1, progress));
+      progress = Math.max(0, Math.min(1, (progress - 0.2) / 0.6));
+      if (fill) fill.style.width = (progress * 100) + '%';
+      if (dot) dot.style.left = (progress * 100) + '%';
+
+      cards.forEach((card, i) => {
+        const cardThreshold = (i + 0.5) / cards.length;
+        if (progress >= cardThreshold) {
+          card.classList.add('el-home-day__card--passed');
+        } else {
+          card.classList.remove('el-home-day__card--passed');
+        }
+      });
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => { updateTimeline(); ticking = false; });
+        ticking = true;
+      }
+    }, { passive: true });
+    updateTimeline();
+  }
+})();
+</script>

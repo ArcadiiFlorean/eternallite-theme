@@ -1,0 +1,1256 @@
+{%- liquid
+  assign prefill_name  = form.name  | default: ''
+  assign prefill_email = form.email | default: ''
+  if prefill_name == '' and customer != blank
+    assign prefill_name = customer.name
+  endif
+  if prefill_email == '' and customer != blank
+    assign prefill_email = customer.email
+  endif
+  assign prefill_subject = form.subject | default: ''
+  assign prefill_body    = form.body    | default: ''
+-%}
+
+<style>
+.el-contact {
+  /* v3 design tokens — scoped to el-contact */
+  --el-contact-bg: #ffffff;
+  --el-contact-bg-alt: #f5f5f7;
+  --el-contact-text: #1d1d1f;
+  --el-contact-text-muted: #6e6e73;
+  --el-contact-text-soft: #86868b;
+  --el-contact-text-faint: #a1a1a6;
+  --el-contact-line: #e8e8ea;
+  --el-contact-line-strong: #d2d2d7;
+  --el-contact-separator: #c2c2c5;
+  --el-contact-breadcrumb-line: #f0f0f1;
+  --el-contact-eyebrow: #c9a961;
+  --el-contact-button-bg: #1d1d1f;
+  --el-contact-button-bg-hover: #2a2a2e;
+  --el-contact-success: #3aaa67;
+  --el-contact-error: #c41e3a;
+  --el-contact-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  background: var(--el-contact-bg);
+  color: var(--el-contact-text);
+  font-family: var(--el-contact-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-contact *,
+.el-contact *::before,
+.el-contact *::after { box-sizing: border-box; }
+
+.el-contact button,
+.el-contact input,
+.el-contact textarea,
+.el-contact select { font-family: inherit; }
+
+.el-contact ::selection { background: var(--el-contact-text); color: #fff; }
+
+.el-contact h1,
+.el-contact h2,
+.el-contact h3 { margin: 0; }
+
+.el-contact a { color: inherit; text-decoration: none; }
+
+.el-contact input::placeholder,
+.el-contact textarea::placeholder { color: var(--el-contact-text-faint); }
+
+/* ──────────────── Breadcrumbs ──────────────── */
+.el-contact__breadcrumbs {
+  border-bottom: 1px solid var(--el-contact-breadcrumb-line);
+}
+.el-contact__breadcrumbs-nav {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  font-size: 13px;
+  color: var(--el-contact-text-muted);
+}
+.el-contact__breadcrumbs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.el-contact__breadcrumbs-link {
+  color: var(--el-contact-text-muted);
+  transition: color .15s ease;
+}
+.el-contact__breadcrumbs-link:hover {
+  color: var(--el-contact-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.el-contact__breadcrumbs-separator {
+  color: var(--el-contact-separator);
+  margin: 0 10px;
+}
+.el-contact__breadcrumbs-current {
+  color: var(--el-contact-text);
+  font-weight: 500;
+}
+
+/* ──────────────── Hero ──────────────── */
+.el-contact__hero {
+  padding: 140px 40px 100px;
+  text-align: center;
+  background: var(--el-contact-bg);
+}
+.el-contact__hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.el-contact__hero-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-contact-eyebrow);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.el-contact__hero-heading {
+  margin-top: 24px;
+  font-size: clamp(56px, 9vw, 112px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  color: var(--el-contact-text);
+}
+.el-contact__hero-heading-muted {
+  color: var(--el-contact-text-muted);
+}
+.el-contact__hero-subline {
+  margin: 32px auto 0;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--el-contact-text-muted);
+  max-width: 580px;
+}
+.el-contact__hero-promise {
+  margin-top: 28px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--el-contact-text-muted);
+}
+
+/* ──────────────── Quick Answers (FAQ) ──────────────── */
+.el-contact__quick {
+  background: var(--el-contact-bg-alt);
+  padding: 100px 40px;
+}
+.el-contact__quick-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.el-contact__quick-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.el-contact__quick-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-contact-text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.el-contact__quick-heading {
+  margin: 14px auto 0;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  max-width: 700px;
+  color: var(--el-contact-text);
+}
+.el-contact__quick-subline {
+  margin: 14px auto 0;
+  font-size: 15px;
+  color: var(--el-contact-text-muted);
+  line-height: 1.55;
+  max-width: 480px;
+}
+.el-contact__faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.el-contact__faq {
+  background: var(--el-contact-bg);
+  border: 1px solid var(--el-contact-line);
+  border-radius: 16px;
+  padding: 0;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.el-contact__faq:hover,
+.el-contact__faq.is-open {
+  border-color: var(--el-contact-text);
+}
+.el-contact__faq:hover {
+  transform: translateY(-2px);
+}
+.el-contact__faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+.el-contact__faq-trigger:focus-visible {
+  outline: 2px solid var(--el-contact-text);
+  outline-offset: -2px;
+  border-radius: 16px;
+}
+.el-contact__faq-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.el-contact__faq-question {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--el-contact-text);
+}
+.el-contact__faq-toggle {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--el-contact-line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--el-contact-text);
+  margin-top: -2px;
+  transition: transform .3s ease, border-color .25s ease;
+}
+.el-contact__faq.is-open .el-contact__faq-toggle {
+  transform: rotate(180deg);
+  border-color: var(--el-contact-text);
+}
+.el-contact__faq-toggle-icon { display: block; }
+.el-contact__faq-toggle-icon--minus { display: none; }
+.el-contact__faq.is-open .el-contact__faq-toggle-icon--plus { display: none; }
+.el-contact__faq.is-open .el-contact__faq-toggle-icon--minus { display: block; }
+.el-contact__faq-answer {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--el-contact-text-muted);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.el-contact__faq.is-open .el-contact__faq-answer {
+  -webkit-line-clamp: unset;
+}
+.el-contact__faq-meta {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.el-contact__faq-cta {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--el-contact-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: border-color .2s ease;
+}
+.el-contact__faq-trigger:hover .el-contact__faq-cta {
+  border-bottom-color: var(--el-contact-text);
+}
+.el-contact__faq-cta-icon { display: inline-flex; }
+.el-contact__faq-cta-label--closed { display: inline; }
+.el-contact__faq-cta-label--open { display: none; }
+.el-contact__faq.is-open .el-contact__faq-cta-label--closed { display: none; }
+.el-contact__faq.is-open .el-contact__faq-cta-label--open { display: inline; }
+.el-contact__faq-category {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--el-contact-text-soft);
+}
+.el-contact__quick-footer {
+  margin-top: 32px;
+  text-align: center;
+}
+.el-contact__quick-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--el-contact-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: border-color .2s ease;
+}
+.el-contact__quick-link:hover {
+  border-bottom-color: var(--el-contact-text);
+}
+
+/* ──────────────── Main contact ──────────────── */
+.el-contact__main {
+  background: var(--el-contact-bg);
+  padding: 140px 40px;
+}
+.el-contact__main-grid {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 80px;
+  align-items: start;
+}
+.el-contact__form-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-contact-eyebrow);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.el-contact__form-heading {
+  margin-top: 18px;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--el-contact-text);
+}
+.el-contact__form-subline {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--el-contact-text-muted);
+  line-height: 1.55;
+  max-width: 540px;
+}
+
+/* ── Form ── */
+.el-contact__form {
+  margin-top: 40px;
+  max-width: 540px;
+}
+.el-contact__success {
+  margin-top: 40px;
+  max-width: 540px;
+  padding: 36px 36px 40px;
+  border-radius: 20px;
+  border: 1px solid var(--el-contact-line);
+  background: var(--el-contact-bg);
+}
+.el-contact__success-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-contact-eyebrow);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.el-contact__success-heading {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin-top: 14px;
+}
+.el-contact__success-body {
+  font-size: 14px;
+  color: var(--el-contact-text-muted);
+  line-height: 1.6;
+  margin-top: 14px;
+}
+.el-contact__form-errors {
+  margin: 0 0 24px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(196, 30, 58, 0.06);
+  border: 1px solid var(--el-contact-error);
+  color: var(--el-contact-error);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.el-contact__form-errors ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.el-contact__field {
+  margin-bottom: 20px;
+}
+.el-contact__field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--el-contact-text-muted);
+  margin-bottom: 8px;
+}
+.el-contact__field-required {
+  color: var(--el-contact-text-faint);
+  font-weight: 400;
+  margin-left: 6px;
+}
+.el-contact__input,
+.el-contact__select,
+.el-contact__textarea {
+  width: 100%;
+  height: 52px;
+  padding: 14px 18px;
+  border: 1px solid var(--el-contact-line-strong);
+  border-radius: 12px;
+  background: var(--el-contact-bg);
+  font-size: 15px;
+  color: var(--el-contact-text);
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.el-contact__input:focus,
+.el-contact__select:focus,
+.el-contact__textarea:focus {
+  border-color: var(--el-contact-text);
+  box-shadow: 0 0 0 1px var(--el-contact-text);
+}
+.el-contact__textarea {
+  height: auto;
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.5;
+  padding: 14px 18px;
+}
+.el-contact__select-wrap {
+  position: relative;
+}
+.el-contact__select {
+  padding-right: 48px;
+  cursor: pointer;
+}
+.el-contact__select-caret {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--el-contact-text-muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+.el-contact__order-wrap {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height .35s ease, opacity .25s ease;
+}
+.el-contact__order-wrap.is-open {
+  max-height: 140px;
+  opacity: 1;
+}
+.el-contact__submit {
+  margin-top: 32px;
+  height: 56px;
+  padding: 0 32px;
+  border-radius: 999px;
+  background: var(--el-contact-button-bg);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background .2s ease, transform .2s ease;
+}
+.el-contact__submit:hover {
+  background: var(--el-contact-button-bg-hover);
+  transform: scale(1.005);
+}
+.el-contact__submit:focus-visible {
+  outline: 2px solid var(--el-contact-text);
+  outline-offset: 3px;
+}
+.el-contact__submit-icon {
+  display: inline-flex;
+  transition: transform .2s ease;
+}
+.el-contact__submit:hover .el-contact__submit-icon {
+  transform: translateX(2px);
+}
+.el-contact__form-disclaimer {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--el-contact-text-soft);
+  line-height: 1.5;
+  max-width: 500px;
+}
+
+/* ── Channels (right rail) ── */
+.el-contact__channels {
+  position: sticky;
+  top: 100px;
+}
+.el-contact__channels-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-contact-text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.el-contact__channel {
+  margin-top: 32px;
+}
+.el-contact__channel:first-of-type {
+  margin-top: 24px;
+}
+.el-contact__channel-icon {
+  color: var(--el-contact-text);
+  display: inline-flex;
+}
+.el-contact__channel-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--el-contact-text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+.el-contact__channel-value,
+.el-contact__channel-value-large {
+  font-weight: 500;
+  color: var(--el-contact-text);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.el-contact__channel-value-large { font-size: 17px; }
+.el-contact__channel-value      { font-size: 15px; }
+.el-contact__channel-value a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.el-contact__channel-note {
+  font-size: 13px;
+  color: var(--el-contact-text-muted);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* ──────────────── Resources ──────────────── */
+.el-contact__resources {
+  background: var(--el-contact-bg-alt);
+  padding: 100px 40px;
+}
+.el-contact__resources-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.el-contact__resources-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.el-contact__resources-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-contact-text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.el-contact__resources-heading {
+  margin: 14px auto 0;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  max-width: 700px;
+  color: var(--el-contact-text);
+}
+.el-contact__resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.el-contact__resource {
+  display: block;
+  background: var(--el-contact-bg);
+  border: 1px solid var(--el-contact-line);
+  border-radius: 20px;
+  padding: 32px;
+  transition: border-color .3s ease, transform .3s ease;
+  color: inherit;
+}
+.el-contact__resource:hover {
+  border-color: var(--el-contact-text);
+  transform: translateY(-4px);
+}
+.el-contact__resource-icon {
+  color: var(--el-contact-text);
+  display: inline-flex;
+}
+.el-contact__resource-icon svg { display: block; }
+.el-contact__resource-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin-top: 24px;
+  color: var(--el-contact-text);
+}
+.el-contact__resource-body {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--el-contact-text-muted);
+  line-height: 1.55;
+}
+.el-contact__resource-link {
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--el-contact-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.el-contact__resource-link-icon {
+  display: inline-flex;
+  transition: transform .25s ease;
+}
+.el-contact__resource:hover .el-contact__resource-link-icon {
+  transform: translateX(2px);
+}
+
+/* ──────────────── Closer ──────────────── */
+.el-contact__closer {
+  background: var(--el-contact-bg);
+  padding: 80px 40px;
+  text-align: center;
+}
+.el-contact__closer-inner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+.el-contact__closer-text {
+  font-size: 14px;
+  color: var(--el-contact-text-muted);
+  letter-spacing: 0.04em;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ──────────────── Responsive ──────────────── */
+@media (max-width: 1100px) {
+  .el-contact__main-grid { grid-template-columns: 1fr; gap: 60px; }
+  .el-contact__faq-grid  { grid-template-columns: 1fr; }
+  .el-contact__channels  { position: static; }
+}
+@media (max-width: 900px) {
+  .el-contact__hero       { padding: 100px 24px 70px; }
+  .el-contact__quick      { padding: 70px 24px; }
+  .el-contact__main       { padding: 90px 24px; }
+  .el-contact__resources  { padding: 70px 24px; }
+  .el-contact__resource-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .el-contact__breadcrumbs-nav { padding: 16px 20px; font-size: 12px; }
+  .el-contact__hero       { padding: 80px 20px 60px; }
+  .el-contact__quick      { padding: 60px 20px; }
+  .el-contact__main       { padding: 80px 20px; }
+  .el-contact__resources  { padding: 60px 20px; }
+  .el-contact__closer     { padding: 56px 20px; }
+  .el-contact__resource-grid { grid-template-columns: 1fr; }
+  .el-contact__quick-heading,
+  .el-contact__resources-heading { font-size: 30px; }
+  .el-contact__form-heading      { font-size: 32px; }
+  .el-contact__submit { width: 100%; justify-content: center; }
+}
+</style>
+
+<section class="el-contact" id="el-contact-{{ section.id }}">
+  {%- if section.settings.show_breadcrumbs -%}
+    <div class="el-contact__breadcrumbs">
+      <nav class="el-contact__breadcrumbs-nav" aria-label="Breadcrumb">
+        <ol class="el-contact__breadcrumbs-list">
+          <li>
+            <a class="el-contact__breadcrumbs-link" href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home_label }}</a>
+          </li>
+          <li aria-hidden="true">
+            <span class="el-contact__breadcrumbs-separator">/</span>
+          </li>
+          <li aria-current="page">
+            <span class="el-contact__breadcrumbs-current">
+              {%- if page.title != blank -%}{{ page.title }}{%- else -%}{{ section.settings.breadcrumb_fallback }}{%- endif -%}
+            </span>
+          </li>
+        </ol>
+      </nav>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ──── Hero ──── {%- endcomment -%}
+  <div class="el-contact__hero">
+    <div class="el-contact__hero-inner">
+      {%- if section.settings.hero_eyebrow != blank -%}
+        <div class="el-contact__hero-eyebrow">{{ section.settings.hero_eyebrow }}</div>
+      {%- endif -%}
+      <h1 class="el-contact__hero-heading">
+        {{- section.settings.hero_heading_lead -}}
+        {%- if section.settings.hero_heading_muted != blank -%}
+          <br><span class="el-contact__hero-heading-muted">{{ section.settings.hero_heading_muted }}</span>
+        {%- endif -%}
+      </h1>
+      {%- if section.settings.hero_subline != blank -%}
+        <p class="el-contact__hero-subline">{{ section.settings.hero_subline }}</p>
+      {%- endif -%}
+      {%- if section.settings.hero_promise != blank -%}
+        <div class="el-contact__hero-promise">{{ section.settings.hero_promise }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} ──── Quick Answers (FAQ) ──── {%- endcomment -%}
+  {%- assign faq_blocks = section.blocks | where: 'type', 'faq' -%}
+  {%- if faq_blocks.size > 0 -%}
+    <div class="el-contact__quick">
+      <div class="el-contact__quick-inner">
+        <div class="el-contact__quick-header">
+          {%- if section.settings.faq_eyebrow != blank -%}
+            <div class="el-contact__quick-eyebrow">{{ section.settings.faq_eyebrow }}</div>
+          {%- endif -%}
+          {%- if section.settings.faq_heading != blank -%}
+            <h2 class="el-contact__quick-heading">{{ section.settings.faq_heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.faq_subline != blank -%}
+            <p class="el-contact__quick-subline">{{ section.settings.faq_subline }}</p>
+          {%- endif -%}
+        </div>
+
+        <div class="el-contact__faq-grid" data-el-contact-faq-grid>
+          {%- for block in faq_blocks -%}
+            <div class="el-contact__faq" data-el-contact-faq {{ block.shopify_attributes }}>
+              <button
+                type="button"
+                class="el-contact__faq-trigger"
+                data-el-contact-faq-trigger
+                aria-expanded="false"
+                aria-controls="el-contact-faq-answer-{{ section.id }}-{{ forloop.index }}"
+              >
+                <div class="el-contact__faq-row">
+                  <h3 class="el-contact__faq-question">{{ block.settings.question }}</h3>
+                  <span class="el-contact__faq-toggle" aria-hidden="true">
+                    <span class="el-contact__faq-toggle-icon el-contact__faq-toggle-icon--plus">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg>
+                    </span>
+                    <span class="el-contact__faq-toggle-icon el-contact__faq-toggle-icon--minus">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 7h10"/></svg>
+                    </span>
+                  </span>
+                </div>
+                <p class="el-contact__faq-answer" id="el-contact-faq-answer-{{ section.id }}-{{ forloop.index }}">{{ block.settings.answer }}</p>
+                <div class="el-contact__faq-meta">
+                  <span class="el-contact__faq-cta">
+                    <span class="el-contact__faq-cta-label--closed">{{ section.settings.faq_open_label }}</span>
+                    <span class="el-contact__faq-cta-label--open">{{ section.settings.faq_close_label }}</span>
+                    <span class="el-contact__faq-cta-icon" aria-hidden="true">
+                      <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
+                    </span>
+                  </span>
+                  {%- if block.settings.category != blank -%}
+                    <span class="el-contact__faq-category">{{ block.settings.category }}</span>
+                  {%- endif -%}
+                </div>
+              </button>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- if section.settings.faq_link_label != blank and section.settings.faq_link_url != blank -%}
+          <div class="el-contact__quick-footer">
+            <a class="el-contact__quick-link" href="{{ section.settings.faq_link_url }}">
+              {{ section.settings.faq_link_label }}
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ──── Main contact (form + channels) ──── {%- endcomment -%}
+  <div class="el-contact__main">
+    <div class="el-contact__main-grid">
+      <div class="el-contact__main-left">
+        {%- if section.settings.form_eyebrow != blank -%}
+          <div class="el-contact__form-eyebrow">{{ section.settings.form_eyebrow }}</div>
+        {%- endif -%}
+        {%- if section.settings.form_heading != blank -%}
+          <h2 class="el-contact__form-heading">{{ section.settings.form_heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.form_subline != blank -%}
+          <p class="el-contact__form-subline">{{ section.settings.form_subline }}</p>
+        {%- endif -%}
+
+        {%- assign contact_form_id = 'el-contact-form-' | append: section.id -%}
+        {%- form 'contact', id: contact_form_id, class: 'el-contact__form', novalidate: 'novalidate' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="el-contact__success" role="status" aria-live="polite">
+              {%- if section.settings.success_eyebrow != blank -%}
+                <div class="el-contact__success-eyebrow">{{ section.settings.success_eyebrow }}</div>
+              {%- endif -%}
+              {%- if section.settings.success_heading != blank -%}
+                <h3 class="el-contact__success-heading">{{ section.settings.success_heading }}</h3>
+              {%- endif -%}
+              {%- if section.settings.success_body != blank -%}
+                <p class="el-contact__success-body">{{ section.settings.success_body }}</p>
+              {%- endif -%}
+            </div>
+          {%- else -%}
+            {%- if form.errors -%}
+              <div class="el-contact__form-errors" role="alert">
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+
+            <div class="el-contact__field">
+              <label class="el-contact__field-label" for="el-contact-name-{{ section.id }}">
+                {{ section.settings.label_name }}
+                <span class="el-contact__field-required">({{ section.settings.required_suffix }})</span>
+              </label>
+              <input
+                type="text"
+                id="el-contact-name-{{ section.id }}"
+                name="contact[name]"
+                class="el-contact__input"
+                value="{{ prefill_name | escape }}"
+                placeholder="{{ section.settings.placeholder_name }}"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <div class="el-contact__field">
+              <label class="el-contact__field-label" for="el-contact-email-{{ section.id }}">
+                {{ section.settings.label_email }}
+                <span class="el-contact__field-required">({{ section.settings.required_suffix }})</span>
+              </label>
+              <input
+                type="email"
+                id="el-contact-email-{{ section.id }}"
+                name="contact[email]"
+                class="el-contact__input"
+                value="{{ prefill_email | escape }}"
+                placeholder="{{ section.settings.placeholder_email }}"
+                autocomplete="email"
+                spellcheck="false"
+                autocapitalize="off"
+                autocorrect="off"
+                required
+              >
+            </div>
+
+            <div class="el-contact__field">
+              <label class="el-contact__field-label" for="el-contact-subject-{{ section.id }}">{{ section.settings.label_subject }}</label>
+              <div class="el-contact__select-wrap">
+                <select
+                  id="el-contact-subject-{{ section.id }}"
+                  name="contact[subject]"
+                  class="el-contact__select"
+                  data-el-contact-subject
+                  data-order-triggers="{{ section.settings.order_field_triggers | escape }}"
+                >
+                  {%- assign subject_options = section.settings.subject_options | newline_to_br | split: '<br />' -%}
+                  {%- for raw in subject_options -%}
+                    {%- assign opt = raw | strip -%}
+                    {%- if opt != '' -%}
+                      <option value="{{ opt | escape }}" {% if prefill_subject == opt %}selected{% endif %}>{{ opt }}</option>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </select>
+                <span class="el-contact__select-caret" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="el-contact__order-wrap" data-el-contact-order-wrap>
+              <div class="el-contact__field">
+                <label class="el-contact__field-label" for="el-contact-order-{{ section.id }}">{{ section.settings.label_order }}</label>
+                <input
+                  type="text"
+                  id="el-contact-order-{{ section.id }}"
+                  name="contact[order_number]"
+                  class="el-contact__input"
+                  value="{{ form.order_number | default: '' | escape }}"
+                  placeholder="{{ section.settings.placeholder_order }}"
+                  data-el-contact-order-input
+                  aria-hidden="true"
+                  tabindex="-1"
+                >
+              </div>
+            </div>
+
+            <div class="el-contact__field">
+              <label class="el-contact__field-label" for="el-contact-message-{{ section.id }}">
+                {{ section.settings.label_message }}
+                <span class="el-contact__field-required">({{ section.settings.required_suffix }})</span>
+              </label>
+              <textarea
+                id="el-contact-message-{{ section.id }}"
+                name="contact[body]"
+                class="el-contact__textarea"
+                placeholder="{{ section.settings.placeholder_message }}"
+                required
+              >{{ prefill_body }}</textarea>
+            </div>
+
+            <button type="submit" class="el-contact__submit">
+              <span>{{ section.settings.submit_label }}</span>
+              <span class="el-contact__submit-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
+              </span>
+            </button>
+
+            {%- if section.settings.form_disclaimer != blank -%}
+              <div class="el-contact__form-disclaimer">{{ section.settings.form_disclaimer }}</div>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+      <aside class="el-contact__channels" aria-label="{{ section.settings.channels_eyebrow | default: 'Other contact channels' }}">
+        {%- if section.settings.channels_eyebrow != blank -%}
+          <div class="el-contact__channels-eyebrow">{{ section.settings.channels_eyebrow }}</div>
+        {%- endif -%}
+
+        {%- assign primary_email = section.settings.email_address | default: shop.email -%}
+        {%- if primary_email != blank -%}
+          <div class="el-contact__channel">
+            <span class="el-contact__channel-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="M3 5l7 6 7-6"/></svg>
+            </span>
+            <div class="el-contact__channel-label">{{ section.settings.email_label }}</div>
+            <div class="el-contact__channel-value-large"><a href="mailto:{{ primary_email }}">{{ primary_email }}</a></div>
+            {%- if section.settings.email_note != blank -%}
+              <div class="el-contact__channel-note">{{ section.settings.email_note }}</div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.mailing_address != blank -%}
+          <div class="el-contact__channel">
+            <span class="el-contact__channel-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18s6-6 6-11a6 6 0 1 0-12 0c0 5 6 11 6 11z"/><circle cx="10" cy="7" r="2.2"/></svg>
+            </span>
+            <div class="el-contact__channel-label">{{ section.settings.mailing_label }}</div>
+            <div class="el-contact__channel-value">{{ section.settings.mailing_address }}</div>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.press_email != blank -%}
+          <div class="el-contact__channel">
+            <span class="el-contact__channel-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8v4l9 4V4l-9 4z"/><path d="M12.5 7c1 .8 1 4.2 0 5"/></svg>
+            </span>
+            <div class="el-contact__channel-label">{{ section.settings.press_label }}</div>
+            <div class="el-contact__channel-value-large"><a href="mailto:{{ section.settings.press_email }}">{{ section.settings.press_email }}</a></div>
+            {%- if section.settings.press_note != blank -%}
+              <div class="el-contact__channel-note">{{ section.settings.press_note }}</div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.office_hours != blank -%}
+          <div class="el-contact__channel">
+            <span class="el-contact__channel-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4l3 2"/></svg>
+            </span>
+            <div class="el-contact__channel-label">{{ section.settings.office_hours_label }}</div>
+            <div class="el-contact__channel-value">{{ section.settings.office_hours }}</div>
+            {%- if section.settings.office_hours_note != blank -%}
+              <div class="el-contact__channel-note">{{ section.settings.office_hours_note }}</div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </aside>
+    </div>
+  </div>
+
+  {%- comment -%} ──── Resources ──── {%- endcomment -%}
+  {%- assign resource_blocks = section.blocks | where: 'type', 'resource' -%}
+  {%- if resource_blocks.size > 0 -%}
+    <div class="el-contact__resources">
+      <div class="el-contact__resources-inner">
+        <div class="el-contact__resources-header">
+          {%- if section.settings.resources_eyebrow != blank -%}
+            <div class="el-contact__resources-eyebrow">{{ section.settings.resources_eyebrow }}</div>
+          {%- endif -%}
+          {%- if section.settings.resources_heading != blank -%}
+            <h2 class="el-contact__resources-heading">{{ section.settings.resources_heading }}</h2>
+          {%- endif -%}
+        </div>
+
+        <div class="el-contact__resource-grid">
+          {%- for block in resource_blocks -%}
+            {%- assign res_url = block.settings.link_url | default: '#' -%}
+            <a class="el-contact__resource" href="{{ res_url }}" {{ block.shopify_attributes }}>
+              <span class="el-contact__resource-icon" aria-hidden="true">
+                {%- case block.settings.icon -%}
+                  {%- when 'users' -%}
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="4"/><path d="M3 23c0-4 3-7 7-7s7 3 7 7"/><path d="M18.5 6.5a3.5 3.5 0 0 1 0 7"/><path d="M19 17c3 1 5 3.5 5 6"/></svg>
+                  {%- when 'shield' -%}
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l9 3.5V14c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V6.5L14 3z"/><path d="M10 14l3 3 5-6"/></svg>
+                  {%- else -%}
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h7a3 3 0 0 1 3 3v15a2 2 0 0 0-2-2H5V5z"/><path d="M23 5h-7a3 3 0 0 0-3 3v15a2 2 0 0 1 2-2h8V5z"/></svg>
+                {%- endcase -%}
+              </span>
+              <div class="el-contact__resource-title">{{ block.settings.title }}</div>
+              <div class="el-contact__resource-body">{{ block.settings.body }}</div>
+              {%- if block.settings.link_text != blank -%}
+                <span class="el-contact__resource-link">
+                  {{ block.settings.link_text }}
+                  <span class="el-contact__resource-link-icon" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
+                  </span>
+                </span>
+              {%- endif -%}
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ──── Closer ──── {%- endcomment -%}
+  {%- if section.settings.closer_text != blank -%}
+    <div class="el-contact__closer">
+      <div class="el-contact__closer-inner">
+        <p class="el-contact__closer-text">{{ section.settings.closer_text }}</p>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('el-contact-{{ section.id }}');
+  if (!root) return;
+
+  /* ── FAQ accordion (single-open) ── */
+  var faqGrid = root.querySelector('[data-el-contact-faq-grid]');
+  if (faqGrid) {
+    var faqs = faqGrid.querySelectorAll('[data-el-contact-faq]');
+    faqs.forEach(function (card) {
+      var trigger = card.querySelector('[data-el-contact-faq-trigger]');
+      if (!trigger) return;
+      trigger.addEventListener('click', function () {
+        var isOpen = card.classList.contains('is-open');
+        faqs.forEach(function (other) {
+          other.classList.remove('is-open');
+          var t = other.querySelector('[data-el-contact-faq-trigger]');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          card.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
+  /* ── Conditional order field ── */
+  var subject = root.querySelector('[data-el-contact-subject]');
+  var orderWrap = root.querySelector('[data-el-contact-order-wrap]');
+  var orderInput = root.querySelector('[data-el-contact-order-input]');
+  if (subject && orderWrap && orderInput) {
+    var rawTriggers = (subject.getAttribute('data-order-triggers') || '').split(',');
+    var triggers = [];
+    rawTriggers.forEach(function (t) {
+      var v = (t || '').trim().toLowerCase();
+      if (v) triggers.push(v);
+    });
+    var sync = function () {
+      var current = (subject.value || '').trim().toLowerCase();
+      var match = triggers.indexOf(current) !== -1;
+      if (match) {
+        orderWrap.classList.add('is-open');
+        orderInput.removeAttribute('aria-hidden');
+        orderInput.removeAttribute('tabindex');
+      } else {
+        orderWrap.classList.remove('is-open');
+        orderInput.setAttribute('aria-hidden', 'true');
+        orderInput.setAttribute('tabindex', '-1');
+      }
+    };
+    subject.addEventListener('change', sync);
+    sync();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "EL Contact",
+  "tag": "section",
+  "class": "section-el-contact",
+  "max_blocks": 18,
+  "settings": [
+    { "type": "header", "content": "Breadcrumbs" },
+    { "type": "checkbox", "id": "show_breadcrumbs",        "label": "Show breadcrumbs", "default": true },
+    { "type": "text",     "id": "breadcrumb_home_label",   "label": "Home label",       "default": "Home" },
+    { "type": "text",     "id": "breadcrumb_fallback",     "label": "Current label fallback", "default": "Contact", "info": "Used only if the page has no title." },
+
+    { "type": "header", "content": "Hero" },
+    { "type": "text",     "id": "hero_eyebrow",       "label": "Eyebrow",            "default": "Get in touch." },
+    { "type": "text",     "id": "hero_heading_lead",  "label": "Heading — lead",     "default": "Talk to us." },
+    { "type": "text",     "id": "hero_heading_muted", "label": "Heading — muted line","default": "We answer.", "info": "Rendered on a new line in muted grey. Leave blank for a single-line heading." },
+    { "type": "textarea", "id": "hero_subline",       "label": "Subline",            "default": "We read every message. Real humans. No chatbots, no AI-generated replies. Most enquiries get answered the same working day." },
+    { "type": "text",     "id": "hero_promise",       "label": "Response promise",   "default": "Average response time: 4 working hours. Mon–Fri, 9am–6pm GMT." },
+
+    { "type": "header", "content": "Quick Answers (FAQ)", "info": "Add up to 12 FAQ blocks below. Hide the entire section by deleting all FAQ blocks." },
+    { "type": "text",     "id": "faq_eyebrow",     "label": "Eyebrow",     "default": "Before you write." },
+    { "type": "text",     "id": "faq_heading",     "label": "Heading",     "default": "These might answer it faster." },
+    { "type": "textarea", "id": "faq_subline",     "label": "Subline",     "default": "Quick answers to the questions we get most often." },
+    { "type": "text",     "id": "faq_open_label",  "label": "FAQ open label",  "default": "Read full answer" },
+    { "type": "text",     "id": "faq_close_label", "label": "FAQ close label", "default": "Hide answer" },
+    { "type": "text",     "id": "faq_link_label",  "label": "Footer link label", "default": "See all FAQs" },
+    { "type": "url",      "id": "faq_link_url",    "label": "Footer link URL" },
+
+    { "type": "header", "content": "Form — header" },
+    { "type": "text",     "id": "form_eyebrow",  "label": "Eyebrow", "default": "Send us a message." },
+    { "type": "text",     "id": "form_heading",  "label": "Heading", "default": "Write to us. We're listening." },
+    { "type": "textarea", "id": "form_subline",  "label": "Subline", "default": "Most messages get answered within 4 working hours. Complex questions might take 1 working day, never longer." },
+
+    { "type": "header", "content": "Form — labels" },
+    { "type": "text", "id": "label_name",     "label": "Name label",     "default": "Name" },
+    { "type": "text", "id": "label_email",    "label": "Email label",    "default": "Email" },
+    { "type": "text", "id": "label_subject",  "label": "Subject label",  "default": "Subject" },
+    { "type": "text", "id": "label_order",    "label": "Order number label", "default": "Order number" },
+    { "type": "text", "id": "label_message",  "label": "Message label",  "default": "Message" },
+    { "type": "text", "id": "required_suffix","label": "Required suffix","default": "required" },
+
+    { "type": "header", "content": "Form — placeholders" },
+    { "type": "text", "id": "placeholder_name",    "label": "Name placeholder",    "default": "Jane Doe" },
+    { "type": "text", "id": "placeholder_email",   "label": "Email placeholder",   "default": "jane@example.com" },
+    { "type": "text", "id": "placeholder_order",   "label": "Order placeholder",   "default": "#1234" },
+    { "type": "text", "id": "placeholder_message", "label": "Message placeholder", "default": "Tell us what's on your mind..." },
+
+    { "type": "header", "content": "Form — subject options", "info": "One option per line. The first option is selected by default." },
+    { "type": "textarea", "id": "subject_options", "label": "Subject options",
+      "default": "General enquiry\nOrder question\nSubscription help\nReturns\nPress / partnership\nOther" },
+    { "type": "text", "id": "order_field_triggers", "label": "Show order-number field for these subjects",
+      "default": "Order question, Returns",
+      "info": "Comma-separated. Match the subject option text exactly (case-insensitive)." },
+
+    { "type": "header", "content": "Form — submit" },
+    { "type": "text",     "id": "submit_label",     "label": "Submit label",     "default": "Send message" },
+    { "type": "textarea", "id": "form_disclaimer",  "label": "Disclaimer below button",
+      "default": "By sending, you agree we may use your email to reply. We don't subscribe you to anything. We don't share your data." },
+
+    { "type": "header", "content": "Form — success state" },
+    { "type": "text",     "id": "success_eyebrow", "label": "Success eyebrow", "default": "Message received." },
+    { "type": "text",     "id": "success_heading", "label": "Success heading", "default": "Thanks. We'll get back to you within 4 working hours." },
+    { "type": "textarea", "id": "success_body",    "label": "Success body",    "default": "If urgent, you can also reach us at the email below." },
+
+    { "type": "header", "content": "Channels (right rail)" },
+    { "type": "text", "id": "channels_eyebrow", "label": "Eyebrow", "default": "Or reach out directly." },
+
+    { "type": "text", "id": "email_label",   "label": "Email — label",   "default": "Email" },
+    { "type": "text", "id": "email_address", "label": "Email — address", "info": "Falls back to the shop's contact email when empty." },
+    { "type": "text", "id": "email_note",    "label": "Email — note",    "default": "Replied within 4 working hours." },
+
+    { "type": "text",     "id": "mailing_label",   "label": "Mailing address — label", "default": "Mailing address" },
+    { "type": "richtext", "id": "mailing_address", "label": "Mailing address — body",
+      "default": "<p>ETERNALITE Laboratories Ltd.<br>[Street Address]<br>[City, Postcode]<br>United Kingdom</p>",
+      "info": "Replace [Street Address] / [City, Postcode] with the real address before launch." },
+
+    { "type": "text", "id": "press_label", "label": "Press — label", "default": "Press & partnerships" },
+    { "type": "text", "id": "press_email", "label": "Press — email", "default": "press@eternalite.co.uk" },
+    { "type": "text", "id": "press_note",  "label": "Press — note",  "default": "For media enquiries and B2B partnerships." },
+
+    { "type": "text", "id": "office_hours_label", "label": "Office hours — label", "default": "Office hours" },
+    { "type": "text", "id": "office_hours",       "label": "Office hours — value", "default": "Monday – Friday, 9am – 6pm GMT" },
+    { "type": "text", "id": "office_hours_note",  "label": "Office hours — note",  "default": "Closed bank holidays. Online orders ship as usual." },
+
+    { "type": "header", "content": "Resources", "info": "Add up to 6 resource blocks below. Hide the entire section by deleting all resource blocks." },
+    { "type": "text", "id": "resources_eyebrow", "label": "Eyebrow", "default": "Other ways to learn." },
+    { "type": "text", "id": "resources_heading", "label": "Heading", "default": "Things that might help." },
+
+    { "type": "header", "content": "Closer" },
+    { "type": "text", "id": "closer_text", "label": "Closer text", "default": "Real humans. Real replies. Made in the United Kingdom." }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "limit": 12,
+      "settings": [
+        { "type": "text",     "id": "question", "label": "Question", "default": "Where's my order?" },
+        { "type": "textarea", "id": "answer",   "label": "Answer",   "default": "We ship within 24h Mon–Fri. UK orders arrive in 2–3 working days. International 5–9. You'll get a tracking link by email." },
+        { "type": "text",     "id": "category", "label": "Category label (optional)", "default": "Shipping" }
+      ]
+    },
+    {
+      "type": "resource",
+      "name": "Resource",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "book",   "label": "Book" },
+            { "value": "users",  "label": "Users" },
+            { "value": "shield", "label": "Shield" }
+          ],
+          "default": "book"
+        },
+        { "type": "text",     "id": "title",     "label": "Title",     "default": "Read the science." },
+        { "type": "textarea", "id": "body",      "label": "Body",      "default": "Mechanisms, dosing rationale, and clinical references behind every active ingredient." },
+        { "type": "text",     "id": "link_text", "label": "Link text", "default": "Visit" },
+        { "type": "url",      "id": "link_url",  "label": "Link URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Contact",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "Where's my order?",                "answer": "We ship within 24h Mon–Fri. UK orders arrive in 2–3 working days. International 5–9. You'll get a tracking link by email.",                                                "category": "Shipping" } },
+        { "type": "faq", "settings": { "question": "Can I cancel my subscription?",    "answer": "Yes — anytime, from your account, no fees, no calls. Skip a delivery, pause for a month, or cancel entirely. Self-service.",                                            "category": "Subscription" } },
+        { "type": "faq", "settings": { "question": "I want to return my order.",       "answer": "30-day promise on first orders. Email us with your order number — we send a prepaid return label within 24h.",                                                          "category": "Returns" } },
+        { "type": "faq", "settings": { "question": "Is it safe with my medication?",   "answer": "In most cases, yes — but we recommend checking with your GP if you take prescription medication, particularly SSRIs or blood thinners.",                                "category": "Product" } },
+        { "type": "faq", "settings": { "question": "When will I notice a difference?", "answer": "Calm focus and softer caffeine edge in the first few days. Steadier energy + better sleep settle over 3–4 weeks of consistent use.",                                    "category": "Product" } },
+        { "type": "faq", "settings": { "question": "Is it suitable for vegans?",       "answer": "Yes — capsule is plant-based. KSM-66 is extracted using milk as a solvent but contains no dairy in the final product.",                                                  "category": "Product" } },
+        { "type": "resource", "settings": { "icon": "book",   "title": "Read the science.",            "body": "Mechanisms, dosing rationale, and clinical references behind every active ingredient.",                          "link_text": "Visit" } },
+        { "type": "resource", "settings": { "icon": "users",  "title": "Customer stories.",            "body": "How members are using Cognitive Reserve in their daily ritual.",                                                  "link_text": "Visit" } },
+        { "type": "resource", "settings": { "icon": "shield", "title": "Certificates of analysis.",    "body": "Lab results from independent batch testing — heavy metals, microbial load, active content.",                     "link_text": "Visit" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

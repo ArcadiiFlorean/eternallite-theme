@@ -1,0 +1,718 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "el-home-hero": {
+      "type": "el-home-hero",
+      "settings": {
+        "show_section": true,
+        "padding_top": 120,
+        "padding_bottom": 80,
+        "eyebrow": "New · N° 001 Flagship",
+        "use_product_title": true,
+        "title_override": "",
+        "tagline": "Your daily edge.",
+        "tagline_muted": "Built for the always-on professional.",
+        "hero_product": "cognitive-reserve",
+        "price_display": "",
+        "price_prefix": "From",
+        "subscribe_discount_percent": 5,
+        "subscribe_link": "",
+        "primary_cta_label": "Add to Bag",
+        "primary_cta_behavior": "form",
+        "secondary_cta_label": "Watch the film",
+        "secondary_cta_link": "/products/cognitive-reserve",
+        "video_desktop_url": "",
+        "video_mobile_url": "",
+        "enable_video": true,
+        "overlay_opacity": 0,
+        "show_overlay_text": true,
+        "overlay_statement": "Outperform yourself.",
+        "hero_image_ratio": "21/9",
+        "hero_image_alt": ""
+      }
+    },
+    "el-home-pillars": {
+      "type": "el-home-pillars",
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "number": "01",
+            "title": "Focus",
+            "tagline": "Without overstimulation.",
+            "description": "Calm, directed attention through long meetings and longer afternoons."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "number": "02",
+            "title": "Energy",
+            "tagline": "Without stimulants.",
+            "description": "Sustained mental energy from B-vitamins and adaptogens — no caffeine, no crash."
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "number": "03",
+            "title": "Gut",
+            "tagline": "For the gut-brain axis.",
+            "description": "Probiotic and amino-acid support for the gut barrier — the seat of how we feel."
+          }
+        },
+        "p4": {
+          "type": "pillar",
+          "settings": {
+            "number": "04",
+            "title": "Sleep",
+            "tagline": "Without sedation.",
+            "description": "Saffron and ashwagandha for sleep quality and a clearer, softer morning."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "show_section": true,
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "section_bg": "white",
+        "eyebrow": "What it's for.",
+        "title_lead": "Four things it does quietly,",
+        "title_muted": "all day.",
+        "intro_paragraph": "Focus, energy, gut and sleep — addressed as one connected system, because that's how they live in the body.",
+        "show_disclaimer": true,
+        "disclaimer": "EFSA-approved claims: Vitamin B12 contributes to the reduction of tiredness and fatigue. Zinc and Vitamin B12 contribute to normal cognitive function."
+      }
+    },
+    "el-home-day": {
+      "type": "el-home-day",
+      "blocks": {
+        "d1": {
+          "type": "moment",
+          "settings": {
+            "time": "07:12",
+            "label": "Morning",
+            "description": "With coffee. One glass of water, two capsules.",
+            "image_url": "https://cdn.shopify.com/s/files/1/1016/4984/2508/files/morning.png?v=1777122303"
+          }
+        },
+        "d2": {
+          "type": "moment",
+          "settings": {
+            "time": "09:45",
+            "label": "Commute",
+            "description": "The quiet focus begins to settle.",
+            "image_url": "https://cdn.shopify.com/s/files/1/1016/4984/2508/files/train.png?v=1777122305",
+            "image_label_text": "Commute — train commute",
+            "image_note": "Commuter on train, bottle visible in bag."
+          }
+        },
+        "d3": {
+          "type": "moment",
+          "settings": {
+            "time": "14:30",
+            "label": "At work",
+            "description": "No 4 p.m. decline. No crash, no jitter.",
+            "image": "shopify://shop_images/taking-notes-and-working-on-laptop.jpg",
+            "image_url": "",
+            "image_label_text": "At work — desk work",
+            "image_note": "Bottle on desk next to laptop — focused workspace."
+          }
+        },
+        "d4": {
+          "type": "moment",
+          "settings": {
+            "time": "22:10",
+            "label": "Wind-down",
+            "description": "A calmer evening. A deeper night.",
+            "image_url": "",
+            "image_label_text": "Wind-down — evening wind-down",
+            "image_note": "Bedside scene, warm lamp, winding down."
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2",
+        "d3",
+        "d4"
+      ],
+      "settings": {
+        "show_section": true,
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "section_bg": "white",
+        "eyebrow": "A day with Cognitive Reserve.",
+        "title_lead": "Made to be taken every day,",
+        "title_muted": "for life."
+      }
+    },
+    "el-home-ingredients": {
+      "type": "el-home-ingredients",
+      "blocks": {
+        "i1": {
+          "type": "ingredient",
+          "settings": {
+            "pillar": "sleep",
+            "brand": "Safr'Inside®",
+            "name": "Saffron Extract",
+            "description": "Patented cold-extracted saffron, concentrated to preserve the actives that support restful sleep and a steadier mood.",
+            "role": "Mood & sleep quality",
+            "dose": "30 mg",
+            "is_patented": false,
+            "image": "shopify://shop_images/01.png",
+            "image_label_override": "Safr'Inside® — hero photography"
+          }
+        },
+        "i2": {
+          "type": "ingredient",
+          "settings": {
+            "pillar": "energy",
+            "brand": "EnXtra®",
+            "name": "Alpinia Galanga",
+            "description": "A clinically-studied root extract shown to support alert attention for up to five hours — no caffeine involved.",
+            "role": "Non-stimulant mental energy",
+            "dose": "300 mg",
+            "is_patented": false,
+            "image": "shopify://shop_images/02.png",
+            "image_label_override": "EnXtra® — hero photography"
+          }
+        },
+        "i3": {
+          "type": "ingredient",
+          "settings": {
+            "pillar": "sleep",
+            "brand": "KSM-66®",
+            "name": "Ashwagandha",
+            "description": "The most rigorously-studied ashwagandha on the market. Full-spectrum, standardised, and dosed as in trials.",
+            "role": "Stress regulation & sleep",
+            "dose": "300 mg",
+            "is_patented": false,
+            "image": "shopify://shop_images/03.png",
+            "image_label_override": "KSM-66® — hero photography"
+          }
+        },
+        "i4": {
+          "type": "ingredient",
+          "settings": {
+            "pillar": "gut",
+            "brand": "BC30®",
+            "name": "Bacillus Coagulans",
+            "description": "A spore-forming probiotic strain that survives stomach acid and colonises the gut without refrigeration.",
+            "role": "Gut microbiome",
+            "dose": "1B CFU",
+            "is_patented": false,
+            "image": "shopify://shop_images/05.png",
+            "image_label_override": "BC30® — hero photography"
+          }
+        },
+        "i5": {
+          "type": "ingredient",
+          "settings": {
+            "pillar": "focus",
+            "brand": "",
+            "name": "L-Theanine",
+            "description": "An amino acid from green tea, paired beautifully with the day's caffeine. Softens the edge without dulling it.",
+            "role": "Calm focus",
+            "dose": "200 mg",
+            "is_patented": false,
+            "image": "shopify://shop_images/04.png",
+            "image_label_override": "L-Theanine — hero photography"
+          }
+        },
+        "i6": {
+          "type": "ingredient",
+          "settings": {
+            "pillar": "gut",
+            "brand": "",
+            "name": "L-Glutamine",
+            "description": "The principal fuel for enterocytes — the cells that quietly maintain the gut lining, day in, day out.",
+            "role": "Gut barrier integrity",
+            "dose": "200 mg",
+            "is_patented": false,
+            "image": "shopify://shop_images/BWCLo.jpg",
+            "image_label_override": "L-Glutamine — hero photography"
+          }
+        },
+        "i7": {
+          "type": "ingredient",
+          "settings": {
+            "pillar": "energy",
+            "brand": "",
+            "name": "Vitamin B12",
+            "description": "Methylcobalamin — the bioidentical form. Contributes to the reduction of tiredness and fatigue (EFSA).",
+            "role": "Energy & cognition",
+            "dose": "25 mcg",
+            "is_patented": false,
+            "image_label_override": "Vitamin B12 — hero photography"
+          }
+        },
+        "i8": {
+          "type": "ingredient",
+          "settings": {
+            "pillar": "energy",
+            "brand": "",
+            "name": "Vitamin C",
+            "description": "Calcium ascorbate — a gentler, non-acidic form. Contributes to normal energy-yielding metabolism (EFSA).",
+            "role": "Antioxidant & energy",
+            "dose": "150 mg",
+            "is_patented": false,
+            "image": "shopify://shop_images/PixVerse_Image_Effect_prompt_Editorial_product_1.jpg",
+            "image_label_override": "Vitamin C — hero photography"
+          }
+        },
+        "i9": {
+          "type": "ingredient",
+          "settings": {
+            "pillar": "focus",
+            "brand": "",
+            "name": "Zinc",
+            "description": "Zinc bisglycinate — a highly-absorbed chelated form. Contributes to normal cognitive function (EFSA).",
+            "role": "Cognitive function",
+            "dose": "10 mg",
+            "is_patented": false,
+            "image_label_override": "Zinc — hero photography"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7",
+        "i8",
+        "i9"
+      ],
+      "settings": {
+        "show_section": true,
+        "padding_top": 120,
+        "padding_bottom": 120,
+        "section_bg": "surface",
+        "eyebrow": "Inside the capsule.",
+        "title_lead": "Nine actives.",
+        "title_muted": "Four of them patented.",
+        "intro_paragraph": "Every milligram is disclosed. Each ingredient is dosed as in its pivotal clinical trial — not scattered through a proprietary blend.",
+        "footer_note": "Patented ingredient names are registered trademarks of their respective holders, used under licence. No stimulants, no fillers, no titanium dioxide.",
+        "footer_link_label": "Download full specification",
+        "footer_link_url": ""
+      }
+    },
+    "el-home-object": {
+      "type": "el-home-object",
+      "blocks": {
+        "f1": {
+          "type": "feature",
+          "settings": {
+            "text": "Pharmaceutical-grade borosilicate glass"
+          }
+        },
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "text": "Matte soft-touch lid, tool-free close"
+          }
+        },
+        "f3": {
+          "type": "feature",
+          "settings": {
+            "text": "Cruelty-free ink, recycled-paper label"
+          }
+        },
+        "f4": {
+          "type": "feature",
+          "settings": {
+            "text": "Refill programme from bottle two onwards"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "show_section": true,
+        "padding_top": 140,
+        "padding_bottom": 140,
+        "section_bg": "white",
+        "media_position": "right",
+        "eyebrow": "The object.",
+        "title_lead": "A bottle you're",
+        "title_muted": "glad to leave out.",
+        "description": "Heavy-glass jar. Matte-black lid. Soft-touch label. Designed to live on your desk, not hide in a cabinet — because a daily ritual needs to stay in sight.",
+        "image": "shopify://shop_images/Untitled_design_-_2026-03-05T170947.422.png",
+        "image_url": "",
+        "image_label": "Product close-up — shallow DOF, hero angle",
+        "image_note": "Hero product photography. Glass bottle, matte lid. Natural light, soft shadow."
+      }
+    },
+    "el-home-approach": {
+      "type": "el-home-approach",
+      "blocks": {
+        "ph1": {
+          "type": "phase",
+          "settings": {
+            "label": "Day 1",
+            "title": "Absorbed, without friction.",
+            "description": "Chelated minerals, bioidentical B12, and a spore-forming probiotic pass through the stomach and into circulation intact."
+          }
+        },
+        "ph2": {
+          "type": "phase",
+          "settings": {
+            "label": "Week 2",
+            "title": "Stress response softens.",
+            "description": "KSM-66® ashwagandha has been consistently shown to reduce cortisol markers over a fortnight of consistent use."
+          }
+        },
+        "ph3": {
+          "type": "phase",
+          "settings": {
+            "label": "Week 4",
+            "title": "A new baseline settles.",
+            "description": "Saffron supports sleep quality; Alpinia galanga supports attention; the microbiome begins to rebalance."
+          }
+        }
+      },
+      "block_order": [
+        "ph1",
+        "ph2",
+        "ph3"
+      ],
+      "settings": {
+        "show_section": true,
+        "padding_top": 140,
+        "padding_bottom": 140,
+        "section_bg": "surface",
+        "eyebrow": "The approach.",
+        "title_lead": "One capsule.",
+        "title_muted": "Four systems. Designed to work together.",
+        "intro_paragraph": "Most supplements pick a lane. Cognitive Reserve treats focus, energy, gut and sleep as one connected system — because they are.",
+        "show_reviewer": true,
+        "reviewer_label": "Reviewed by",
+        "reviewer_name": "Dr. Clara Whitmore",
+        "reviewer_credentials": "MRCP, PhD Neuroscience · King's College London · Formulation reviewer since 2024",
+        "reviewer_quote": "\"A rare formulation that respects both dosage and restraint. The right choice for a patient who wants one considered supplement, not a cabinet of them.\""
+      }
+    },
+    "in-use": {
+      "type": "el-home-in-use",
+      "blocks": {
+        "scene_1": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/organized-workspace.jpg",
+            "format": "landscape",
+            "tone": "cream",
+            "title": "Bottle on desk",
+            "subtitle": "laptop, notebook, coffee",
+            "caption": "Editorial workspace shot. Natural light.",
+            "alt_text": ""
+          }
+        },
+        "scene_2": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/hiker-climbing-mountains.jpg",
+            "format": "square",
+            "tone": "cream",
+            "title": "In the travel bag",
+            "subtitle": "in transit",
+            "caption": "Bottle tucked into a leather weekend bag.",
+            "alt_text": ""
+          }
+        },
+        "scene_3": {
+          "type": "scene",
+          "settings": {
+            "format": "square",
+            "tone": "cream",
+            "title": "On the bedside",
+            "subtitle": "wind-down",
+            "caption": "Warm lamp, book, bottle on bedside.",
+            "alt_text": ""
+          }
+        },
+        "scene_4": {
+          "type": "scene",
+          "settings": {
+            "format": "landscape",
+            "tone": "cream",
+            "title": "With the morning ritual",
+            "subtitle": "",
+            "caption": "Pouring water, capsules in hand, counter-top scene.",
+            "alt_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "scene_1",
+        "scene_2",
+        "scene_3",
+        "scene_4"
+      ],
+      "settings": {
+        "show_section": true,
+        "section_bg": "surface",
+        "padding_top": 200,
+        "padding_bottom": 200,
+        "eyebrow": "In the wild.",
+        "heading": "Where it lives.",
+        "heading_size": 80
+      }
+    },
+    "ritual": {
+      "type": "el-home-ritual",
+      "settings": {
+        "ritual_product": "cognitive-reserve",
+        "subscribe_discount_percent": 5,
+        "show_section": true,
+        "section_bg": "white",
+        "padding_top": 220,
+        "padding_bottom": 220,
+        "eyebrow": "A ritual, not a quick fix.",
+        "heading_lead": "Take it every morning.",
+        "heading_muted": "For life.",
+        "heading_size": 72,
+        "heading_max": 560,
+        "body_paragraph": "Supplementation isn't pharmacology; it's compounding. The difference is cumulative, which is why Cognitive Reserve is priced and designed to be taken every day, indefinitely.",
+        "body_max": 540,
+        "image_alt": "",
+        "image_format": "portrait",
+        "image_tone": "cream",
+        "image_rounded": 24,
+        "placeholder_label": "A daily ritual, captured",
+        "placeholder_note": "Overhead hand + capsules + water glass, shot from above.",
+        "plan_one_label": "One-time",
+        "plan_one_sub": "30-day supply",
+        "plan_sub_badge": "BEST VALUE",
+        "plan_sub_label": "Subscribe",
+        "plan_sub_price_suffix": "/mo",
+        "cta_label": "Start Your Daily Ritual",
+        "cta_link_onetime": "",
+        "cta_link_subscribe": "",
+        "cta_link": ""
+      }
+    },
+    "testimonials": {
+      "type": "el-home-testimonials",
+      "blocks": {
+        "tm_1": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/model-with-leather-jacket-over-shoulders.jpg",
+            "image_alt": "",
+            "placeholder_label": "Elena M. — editorial portrait",
+            "placeholder_note": "Natural-light portrait of a professional, 30s–50s.",
+            "tone": "light",
+            "quote_text": "The clarity I felt in the first fortnight has stayed. I take fewer unhelpful decisions before lunch.",
+            "author_name": "Elena M.",
+            "author_where": "Portfolio Manager · London"
+          }
+        },
+        "tm_2": {
+          "type": "testimonial",
+          "settings": {
+            "image_alt": "",
+            "placeholder_label": "Dr. Hadi S. — editorial portrait",
+            "placeholder_note": "Natural-light portrait of a professional, 30s–50s.",
+            "tone": "light",
+            "quote_text": "I'm a sceptical customer. I read the certificates of analysis. These are, rarely, the real thing.",
+            "author_name": "Dr. Hadi S.",
+            "author_where": "Biochemist · Oxford"
+          }
+        },
+        "tm_3": {
+          "type": "testimonial",
+          "settings": {
+            "image_alt": "",
+            "placeholder_label": "Nina T. — editorial portrait",
+            "placeholder_note": "Natural-light portrait of a professional, 30s–50s.",
+            "tone": "light",
+            "quote_text": "A single bottle has quietly replaced three. It sits by my desk and I reach for it without thinking.",
+            "author_name": "Nina T.",
+            "author_where": "Novelist · Bath"
+          }
+        }
+      },
+      "block_order": [
+        "tm_1",
+        "tm_2",
+        "tm_3"
+      ],
+      "settings": {
+        "show_section": true,
+        "section_bg": "surface",
+        "card_bg_color": "#ffffff",
+        "padding_top": 200,
+        "padding_bottom": 200,
+        "grid_gap": 24,
+        "eyebrow": "Members.",
+        "heading_text": "What keeps it on their shelf.",
+        "heading_size": 80,
+        "heading_max": 900
+      }
+    },
+    "faq": {
+      "type": "el-home-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What exactly is in it?",
+            "answer": "<p>Nine clinically-studied ingredients, including patented extracts of saffron (Safr'Inside®), Alpinia galanga (EnXtra®), ashwagandha (KSM-66®) and a probiotic strain (BC30®), plus L-theanine, L-glutamine, B12, C and Zinc in their most bioavailable forms. No stimulants, no fillers, no colourings.</p>",
+            "default_open": true
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will it keep me up at night?",
+            "answer": "<p>No — it's stimulant-free. Many members take both capsules with breakfast; others split them morning and evening. The saffron and ashwagandha components are more often associated with better sleep than with wakefulness.</p>",
+            "default_open": false
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How quickly will I notice a difference?",
+            "answer": "<p>Calm focus and a softer edge to caffeine can be felt in the first few days. The deeper outcomes — steadier energy, better sleep, gut recalibration — tend to settle over three to four weeks of consistent use.</p>",
+            "default_open": false
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I take it with my medication?",
+            "answer": "<p>In most cases, yes. If you take prescription medication — particularly SSRIs, blood thinners or thyroid medication — please consult your GP before starting, as with any supplement.</p>",
+            "default_open": false
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is it suitable for vegans?",
+            "answer": "<p>The capsule is plant-based (pullulan, from fermented tapioca) and all nine actives are vegan-compatible. KSM-66® is extracted using milk as a solvent but contains no dairy in the final product.</p>",
+            "default_open": false
+          }
+        },
+        "faq_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How is it tested?",
+            "answer": "<p>Every batch is independently assayed for heavy metals, microbial load and active content. Certificates of analysis are published by batch number.</p>",
+            "default_open": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6"
+      ],
+      "settings": {
+        "show_section": true,
+        "section_bg": "white",
+        "divider_color": "#d2d2d7",
+        "padding_top": 200,
+        "padding_bottom": 200,
+        "container_max": 960,
+        "eyebrow": "Questions.",
+        "heading_text": "Answered, plainly.",
+        "heading_size": 80,
+        "single_open": true,
+        "answer_max_open": 600
+      }
+    },
+    "cta_final": {
+      "type": "el-home-cta",
+      "blocks": {
+        "trust_1": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Free UK delivery",
+            "show_check": true
+          }
+        },
+        "trust_2": {
+          "type": "trust_item",
+          "settings": {
+            "text": "30-day returns",
+            "show_check": true
+          }
+        },
+        "trust_3": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Cancel anytime",
+            "show_check": true
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3"
+      ],
+      "settings": {
+        "show_section": true,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "card_height": 680,
+        "card_radius": 28,
+        "card_bg_tone": "cream",
+        "card_padding": 40,
+        "cta_product": "cognitive-reserve",
+        "subscribe_discount_percent": 5,
+        "heading_lead": "Start your",
+        "heading_muted": "daily ritual.",
+        "heading_size": 112,
+        "description": "60 capsules. 30-day supply. Free UK delivery. Cancel any time.",
+        "description_max_width": 620,
+        "description_color": "#3c3c41",
+        "primary_cta_label": "Start Your Daily Ritual",
+        "primary_cta_link": "",
+        "secondary_cta_link": "",
+        "image_alt": "",
+        "placeholder_label": "Final hero — product + lifestyle, advertised energy",
+        "placeholder_note": "Bold product-forward landscape. Hero scale.",
+        "overlay_tint": "#ffffff",
+        "overlay_tint_opacity": 0
+      }
+    }
+  },
+  "order": [
+    "el-home-hero",
+    "el-home-pillars",
+    "el-home-day",
+    "el-home-ingredients",
+    "el-home-object",
+    "el-home-approach",
+    "in-use",
+    "ritual",
+    "testimonials",
+    "faq",
+    "cta_final"
+  ]
+}

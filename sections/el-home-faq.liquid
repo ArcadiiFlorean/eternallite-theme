@@ -1,0 +1,387 @@
+{%- if section.settings.show_section -%}
+
+<style>
+.el-home-faq {
+  /* v3 design tokens — scoped to el-home-* family */
+  --el-home-bg: #ffffff;
+  --el-home-surface: #f5f5f7;
+  --el-home-cream: #ece8df;
+  --el-home-text: #1d1d1f;
+  --el-home-text-muted: #6e6e73;
+  --el-home-divider: #d2d2d7;
+  --el-home-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --el-home-gutter: 40px;
+
+  color: var(--el-home-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-home-faq--bg-white   { background: var(--el-home-bg); }
+.el-home-faq--bg-surface { background: var(--el-home-surface); }
+.el-home-faq--bg-cream   { background: var(--el-home-cream); }
+
+.el-home-faq,
+.el-home-faq__eyebrow,
+.el-home-faq__title,
+.el-home-faq__question,
+.el-home-faq__answer-inner {
+  font-family: var(--el-home-font);
+  font-style: normal;
+}
+
+.el-home-faq *,
+.el-home-faq *::before,
+.el-home-faq *::after { box-sizing: border-box; }
+
+/* ---- Shell + intro ---- */
+.el-home-faq__shell {
+  max-width: var(--el-home-faq-shell-max, 960px);
+  margin: 0 auto;
+  padding: 0 var(--el-home-gutter);
+}
+
+.el-home-faq__intro {
+  text-align: center;
+  margin: 0 0 64px;
+}
+
+.el-home-faq__eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--el-home-text-muted);
+}
+
+.el-home-faq__title {
+  margin: 16px auto 0;
+  font-size: var(--el-home-faq-title-size, 80px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--el-home-text);
+}
+
+/* ---- List ---- */
+.el-home-faq__list { margin: 0; padding: 0; }
+
+.el-home-faq__item {
+  border-top: 1px solid var(--el-home-divider);
+}
+
+.el-home-faq__last-divider {
+  border-top: 1px solid var(--el-home-divider);
+}
+
+/* ---- Trigger ---- */
+.el-home-faq__trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--el-home-text);
+  padding: 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--el-home-font);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.el-home-faq__trigger:focus-visible {
+  outline: 2px solid var(--el-home-text);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.el-home-faq__question {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--el-home-text);
+  line-height: 1.3;
+}
+
+.el-home-faq__plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--el-home-divider);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+  color: var(--el-home-text);
+}
+
+.el-home-faq__plus svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+/* ---- Answer ---- */
+.el-home-faq__answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.el-home-faq__answer-inner {
+  padding-bottom: 28px;
+}
+
+.el-home-faq__answer-inner > * {
+  margin: 0;
+  color: var(--el-home-text-muted);
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 760px;
+}
+
+.el-home-faq__answer-inner > * + * { margin-top: 14px; }
+
+.el-home-faq__answer-inner a {
+  color: var(--el-home-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.el-home-faq__answer-inner strong { font-weight: 600; color: var(--el-home-text); }
+
+/* ---- JS-active state (accordion behaviour) ---- */
+.el-home-faq--js-active .el-home-faq__trigger[aria-expanded="true"] + .el-home-faq__answer {
+  max-height: var(--el-home-faq-answer-max, 600px);
+}
+
+.el-home-faq--js-active .el-home-faq__trigger[aria-expanded="true"] .el-home-faq__plus {
+  transform: rotate(45deg);
+}
+
+/* ---- No-JS fallback: all answers visible, no pointer cursor ---- */
+.el-home-faq:not(.el-home-faq--js-active) .el-home-faq__answer { max-height: none; }
+.el-home-faq:not(.el-home-faq--js-active) .el-home-faq__trigger { cursor: default; }
+.el-home-faq:not(.el-home-faq--js-active) .el-home-faq__plus { display: none; }
+
+/* ---- Responsive ---- */
+@media screen and (max-width: 1100px) {
+  .el-home-faq { --el-home-gutter: 30px; }
+  .el-home-faq__title { font-size: clamp(56px, 8vw, 72px) !important; }
+  .el-home-faq__question { font-size: 20px; }
+}
+
+@media screen and (max-width: 900px) {
+  .el-home-faq { padding-top: 120px !important; padding-bottom: 120px !important; }
+  .el-home-faq__intro { margin-bottom: 48px; }
+  .el-home-faq__title { font-size: clamp(40px, 8vw, 56px) !important; }
+  .el-home-faq__question { font-size: 18px; }
+  .el-home-faq__answer-inner > * { font-size: 16px; }
+  .el-home-faq__trigger { padding: 24px 0; gap: 16px; }
+}
+
+@media screen and (max-width: 600px) {
+  .el-home-faq { --el-home-gutter: 20px; padding-top: 80px !important; padding-bottom: 80px !important; }
+  .el-home-faq__intro { margin-bottom: 40px; }
+  .el-home-faq__title { font-size: clamp(32px, 10vw, 44px) !important; }
+  .el-home-faq__question { font-size: 17px; }
+  .el-home-faq__answer-inner { padding-bottom: 22px; }
+  .el-home-faq__answer-inner > * { font-size: 15px; line-height: 1.6; }
+  .el-home-faq__trigger { padding: 22px 0; }
+}
+</style>
+
+<section
+  class="el-home-faq el-home-faq--bg-{{ section.settings.section_bg }}"
+  data-section-id="{{ section.id }}"
+  data-single-open="{{ section.settings.single_open }}"
+  aria-labelledby="el-home-faq-title-{{ section.id }}"
+  style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; --el-home-faq-title-size: {{ section.settings.heading_size }}px; --el-home-faq-shell-max: {{ section.settings.container_max }}px; --el-home-faq-answer-max: {{ section.settings.answer_max_open }}px; --el-home-divider: {{ section.settings.divider_color }};"
+>
+  <div class="el-home-faq__shell">
+
+    <header class="el-home-faq__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="el-home-faq__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading_text != blank -%}
+        <h2 class="el-home-faq__title" id="el-home-faq-title-{{ section.id }}">{{ section.settings.heading_text | escape }}</h2>
+      {%- endif -%}
+    </header>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="el-home-faq__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'faq_item' -%}
+            {%- liquid
+              assign is_open = block.settings.default_open
+              if is_open
+                assign aria_expanded = 'true'
+              else
+                assign aria_expanded = 'false'
+              endif
+              assign question_id = 'el-home-faq-q-' | append: section.id | append: '-' | append: block.id
+              assign answer_id   = 'el-home-faq-a-' | append: section.id | append: '-' | append: block.id
+            -%}
+
+            <div class="el-home-faq__item" role="listitem" {{ block.shopify_attributes }}>
+              <button
+                type="button"
+                class="el-home-faq__trigger"
+                id="{{ question_id }}"
+                aria-expanded="{{ aria_expanded }}"
+                aria-controls="{{ answer_id }}"
+              >
+                <span class="el-home-faq__question">{{ block.settings.question | escape }}</span>
+                <span class="el-home-faq__plus" aria-hidden="true">
+                  <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M7 2v10M2 7h10"/>
+                  </svg>
+                </span>
+              </button>
+              <div
+                class="el-home-faq__answer"
+                id="{{ answer_id }}"
+                role="region"
+                aria-labelledby="{{ question_id }}"
+              >
+                <div class="el-home-faq__answer-inner">{{ block.settings.answer }}</div>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        <div class="el-home-faq__last-divider" aria-hidden="true"></div>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<script>
+(function () {
+  var section = document.querySelector('.el-home-faq[data-section-id="{{ section.id }}"]');
+  if (!section) return;
+
+  var singleOpen = section.dataset.singleOpen === 'true';
+  var triggers = section.querySelectorAll('.el-home-faq__trigger');
+
+  triggers.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      if (singleOpen) {
+        triggers.forEach(function (other) {
+          if (other !== btn) other.setAttribute('aria-expanded', 'false');
+        });
+      }
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+    });
+  });
+
+  section.classList.add('el-home-faq--js-active');
+})();
+</script>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Home FAQ",
+  "tag": "section",
+  "class": "section-el-home-faq",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_section", "label": "Show section", "default": true },
+    {
+      "type": "select",
+      "id": "section_bg",
+      "label": "Section background",
+      "options": [
+        { "value": "white",   "label": "White" },
+        { "value": "surface", "label": "Surface (soft grey)" },
+        { "value": "cream",   "label": "Cream" }
+      ],
+      "default": "white"
+    },
+    { "type": "color", "id": "divider_color", "label": "Divider color", "default": "#d2d2d7" },
+    { "type": "range", "id": "padding_top",    "label": "Padding top",    "min": 80,  "max": 280,  "step": 4,  "unit": "px", "default": 200 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 80,  "max": 280,  "step": 4,  "unit": "px", "default": 200 },
+    { "type": "range", "id": "container_max",  "label": "Container max-width", "min": 480, "max": 1200, "step": 20, "unit": "px", "default": 960 },
+
+    { "type": "header", "content": "Intro" },
+    { "type": "text",  "id": "eyebrow",      "label": "Eyebrow", "default": "Questions." },
+    { "type": "text",  "id": "heading_text", "label": "Heading", "default": "Answered, plainly." },
+    { "type": "range", "id": "heading_size", "label": "Heading size", "min": 48, "max": 96, "step": 2, "unit": "px", "default": 80 },
+
+    { "type": "header", "content": "Behavior" },
+    { "type": "checkbox", "id": "single_open", "label": "Single-open accordion (close others when opening one)", "default": true },
+    { "type": "range", "id": "answer_max_open", "label": "Answer max-height when open", "min": 200, "max": 1200, "step": 20, "unit": "px", "default": 600, "info": "Limits the smooth expand animation. Increase if long answers get clipped." }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "limit": 12,
+      "settings": [
+        { "type": "text",     "id": "question",     "label": "Question" },
+        { "type": "richtext", "id": "answer",       "label": "Answer (rich text — supports <strong>, <em>, links)" },
+        { "type": "checkbox", "id": "default_open", "label": "Open by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What exactly is in it?",
+            "answer": "<p>Nine clinically-studied ingredients, including patented extracts of saffron (Safr'Inside®), Alpinia galanga (EnXtra®), ashwagandha (KSM-66®) and a probiotic strain (BC30®), plus L-theanine, L-glutamine, B12, C and Zinc in their most bioavailable forms. No stimulants, no fillers, no colourings.</p>",
+            "default_open": true
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will it keep me up at night?",
+            "answer": "<p>No — it's stimulant-free. Many members take both capsules with breakfast; others split them morning and evening. The saffron and ashwagandha components are more often associated with better sleep than with wakefulness.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How quickly will I notice a difference?",
+            "answer": "<p>Calm focus and a softer edge to caffeine can be felt in the first few days. The deeper outcomes — steadier energy, better sleep, gut recalibration — tend to settle over three to four weeks of consistent use.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I take it with my medication?",
+            "answer": "<p>In most cases, yes. If you take prescription medication — particularly SSRIs, blood thinners or thyroid medication — please consult your GP before starting, as with any supplement.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is it suitable for vegans?",
+            "answer": "<p>The capsule is plant-based (pullulan, from fermented tapioca) and all nine actives are vegan-compatible. KSM-66® is extracted using milk as a solvent but contains no dairy in the final product.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How is it tested?",
+            "answer": "<p>Every batch is independently assayed for heavy metals, microbial load and active content. Certificates of analysis are published by batch number.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

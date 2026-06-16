@@ -1,0 +1,467 @@
+<!-- ETERNALITE NEWSLETTER + CONTACT BAR — PREMIUM REDESIGN -->
+<style>
+/* ========== NEWSLETTER ========== */
+.el-newsletter {
+  position: relative;
+  padding: 120px 40px;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
+.el-newsletter__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.el-newsletter__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.el-newsletter__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.5);
+  z-index: 2;
+}
+
+.el-newsletter__content {
+  position: relative;
+  z-index: 10;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.el-newsletter__title {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 400;
+  font-style: italic;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  margin: 0 0 18px 0;
+  font-family: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  line-height: 1.15;
+}
+
+.el-newsletter__subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 500px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+}
+
+.el-newsletter__form {
+  display: flex;
+  gap: 0;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.el-newsletter__input {
+  flex: 1;
+  padding: 18px 22px;
+  background: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-right: none;
+  color: #1a1a1a;
+  font-size: 14px;
+  outline: none;
+  border-radius: 0;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.el-newsletter__input::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.el-newsletter__input:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  border-right: 1px solid #d4af37;
+}
+
+.el-newsletter__btn {
+  padding: 18px 38px;
+  background: #d4af37;
+  color: #1a1a1a;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all 0.4s ease;
+}
+
+.el-newsletter__btn:hover {
+  background: #ffffff;
+  color: #1a1a1a;
+  transform: translateY(-2px);
+}
+
+/* ========== SEPARATOR ========== */
+.el-newsletter__separator {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+  border: none;
+  margin: 0;
+}
+
+/* ========== CONTACT BAR ========== */
+.el-contact-bar {
+  background: #0a0a0a;
+  padding: 40px 60px;
+}
+
+.el-contact-bar__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.el-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.3s ease;
+}
+
+.el-contact-item--link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.el-contact-item__icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.el-contact-item__icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: #d4af37;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.el-contact-item:hover .el-contact-item__icon {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.el-contact-item__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.el-contact-item__title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+.el-contact-item__detail {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+}
+
+/* ========== RESPONSIVE ========== */
+@media screen and (max-width: 900px) {
+  .el-newsletter {
+    padding: 100px 30px;
+  }
+
+  .el-contact-bar {
+    padding: 40px 30px;
+  }
+
+  .el-contact-bar__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .el-newsletter {
+    padding: 80px 20px;
+  }
+
+  .el-newsletter__form {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .el-newsletter__input {
+    border-right: 1px solid rgba(212, 175, 55, 0.2);
+  }
+
+  .el-newsletter__input:focus {
+    border-right: 1px solid #d4af37;
+  }
+
+  .el-newsletter__btn {
+    width: 100%;
+  }
+
+  .el-contact-bar {
+    padding: 30px 20px;
+  }
+
+  .el-contact-bar__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .el-contact-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .el-contact-item__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .el-contact-item__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .el-contact-item__text {
+    align-items: center;
+  }
+}
+</style>
+
+<!-- NEWSLETTER -->
+<section class="el-newsletter">
+  <div class="el-newsletter__bg">
+    {%- if section.settings.bg_image != blank -%}
+      <img class="el-newsletter__bg-img" src="{{ section.settings.bg_image | image_url: width: 1600 }}" alt="" loading="lazy">
+    {%- else -%}
+      <img class="el-newsletter__bg-img" src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1600&q=80" alt="" loading="lazy">
+    {%- endif -%}
+  </div>
+  <div class="el-newsletter__overlay"></div>
+
+  <div class="el-newsletter__content">
+    <h2 class="el-newsletter__title">{{ section.settings.title }}</h2>
+    <p class="el-newsletter__subtitle">{{ section.settings.subtitle }}</p>
+
+    <form class="el-newsletter__form" action="/contact#contact_form" method="post">
+      <input type="hidden" name="form_type" value="customer">
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input type="email" name="contact[email]" class="el-newsletter__input" placeholder="{{ section.settings.placeholder }}" required>
+      <button type="submit" class="el-newsletter__btn">{{ section.settings.button_text }}</button>
+    </form>
+  </div>
+</section>
+
+{%- if section.settings.show_contact_bar -%}
+  <hr class="el-newsletter__separator">
+
+  <!-- CONTACT BAR -->
+  <section class="el-contact-bar">
+    <div class="el-contact-bar__grid">
+
+      {%- if section.settings.contact1_detail != blank -%}
+        <div class="el-contact-item">
+          <div class="el-contact-item__icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div class="el-contact-item__text">
+            <p class="el-contact-item__title">{{ section.settings.contact1_title }}</p>
+            <p class="el-contact-item__detail">{{ section.settings.contact1_detail }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.contact2_detail != blank -%}
+        {%- if section.settings.contact2_link != blank -%}
+          <a class="el-contact-item el-contact-item--link" href="{{ section.settings.contact2_link }}">
+        {%- else -%}
+          <div class="el-contact-item">
+        {%- endif -%}
+          <div class="el-contact-item__icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="el-contact-item__text">
+            <p class="el-contact-item__title">{{ section.settings.contact2_title }}</p>
+            <p class="el-contact-item__detail">{{ section.settings.contact2_detail }}</p>
+          </div>
+        {%- if section.settings.contact2_link != blank -%}
+          </a>
+        {%- else -%}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if section.settings.contact3_detail != blank -%}
+        {%- if section.settings.contact3_link != blank -%}
+          <a class="el-contact-item el-contact-item--link" href="{{ section.settings.contact3_link }}">
+        {%- else -%}
+          <div class="el-contact-item">
+        {%- endif -%}
+          <div class="el-contact-item__icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="el-contact-item__text">
+            <p class="el-contact-item__title">{{ section.settings.contact3_title }}</p>
+            <p class="el-contact-item__detail">{{ section.settings.contact3_detail }}</p>
+          </div>
+        {%- if section.settings.contact3_link != blank -%}
+          </a>
+        {%- else -%}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if section.settings.contact4_detail != blank -%}
+        <div class="el-contact-item">
+          <div class="el-contact-item__icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="el-contact-item__text">
+            <p class="el-contact-item__title">{{ section.settings.contact4_title }}</p>
+            <p class="el-contact-item__detail">{{ section.settings.contact4_detail }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Newsletter",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Subscribe To Get 10% Off"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Get the latest deals and offers right to your inbox."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input Placeholder",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "header",
+      "content": "Contact Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact_bar",
+      "label": "Show Contact Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "contact1_title",
+      "label": "Contact 1 — Title",
+      "default": "Customer Service"
+    },
+    {
+      "type": "text",
+      "id": "contact1_detail",
+      "label": "Contact 1 — Info (leave empty to hide)",
+      "default": "Mon-Sat, 9am-6pm GMT"
+    },
+    {
+      "type": "text",
+      "id": "contact2_title",
+      "label": "Contact 2 — Title",
+      "default": "Call Us"
+    },
+    {
+      "type": "text",
+      "id": "contact2_detail",
+      "label": "Contact 2 — Info (leave empty to hide)"
+    },
+    {
+      "type": "text",
+      "id": "contact2_link",
+      "label": "Contact 2 — Link (e.g. tel:+442012345678)"
+    },
+    {
+      "type": "text",
+      "id": "contact3_title",
+      "label": "Contact 3 — Title",
+      "default": "Get in Touch"
+    },
+    {
+      "type": "text",
+      "id": "contact3_detail",
+      "label": "Contact 3 — Info (leave empty to hide)",
+      "default": "hello@eternalite.co.uk"
+    },
+    {
+      "type": "text",
+      "id": "contact3_link",
+      "label": "Contact 3 — Link",
+      "default": "mailto:hello@eternalite.co.uk"
+    },
+    {
+      "type": "text",
+      "id": "contact4_title",
+      "label": "Contact 4 — Title",
+      "default": "Address"
+    },
+    {
+      "type": "text",
+      "id": "contact4_detail",
+      "label": "Contact 4 — Info (leave empty to hide)",
+      "default": "London, United Kingdom"
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Newsletter"
+    }
+  ]
+}
+{% endschema %}

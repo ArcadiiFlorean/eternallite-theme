@@ -1,0 +1,410 @@
+{%- if section.settings.show_section -%}
+
+<style>
+.el-home-object {
+  /* v3 design tokens — scoped to el-home-* family */
+  --el-home-bg: #ffffff;
+  --el-home-surface: #f5f5f7;
+  --el-home-cream: #ece8df;
+  --el-home-text: #1d1d1f;
+  --el-home-text-muted: #6e6e73;
+  --el-home-text-subtle: #86868b;
+  --el-home-accent: #c9a961;
+  --el-home-border: #e8e8ea;
+  --el-home-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --el-home-max-width: 1440px;
+  --el-home-gutter: 40px;
+
+  color: var(--el-home-text);
+  padding-top: var(--el-home-object-pad-top, 140px);
+  padding-bottom: var(--el-home-object-pad-bottom, 140px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-home-object--bg-white   { background: var(--el-home-bg); }
+.el-home-object--bg-surface { background: var(--el-home-surface); }
+
+.el-home-object,
+.el-home-object__title,
+.el-home-object__eyebrow,
+.el-home-object__description,
+.el-home-object__feature-text,
+.el-home-object__placeholder-eyebrow,
+.el-home-object__placeholder-label,
+.el-home-object__placeholder-note,
+.el-home-object__placeholder-format {
+  font-family: var(--el-home-font);
+  font-style: normal;
+}
+
+.el-home-object *,
+.el-home-object *::before,
+.el-home-object *::after { box-sizing: border-box; }
+
+/* ---- Wrapper + grid ---- */
+.el-home-object__wrapper {
+  max-width: var(--el-home-max-width);
+  margin: 0 auto;
+  padding: 0 var(--el-home-gutter);
+}
+
+.el-home-object__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.el-home-object--media-left .el-home-object__content { order: 2; }
+.el-home-object--media-left .el-home-object__media   { order: 1; }
+
+/* ---- Content ---- */
+.el-home-object__content { min-width: 0; }
+
+.el-home-object__eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--el-home-accent);
+}
+
+.el-home-object__title {
+  margin: 16px 0 0;
+  font-size: clamp(48px, 6vw, 80px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--el-home-text);
+}
+
+.el-home-object__title-muted { color: var(--el-home-text-muted); }
+
+.el-home-object__description {
+  margin: 28px 0 0;
+  max-width: 480px;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--el-home-text-muted);
+}
+
+/* ---- Features list ---- */
+.el-home-object__features {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+}
+
+.el-home-object__feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--el-home-border);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--el-home-text);
+}
+
+.el-home-object__feature:first-child {
+  border-top: 1px solid var(--el-home-border);
+}
+
+.el-home-object__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--el-home-accent);
+}
+
+.el-home-object__check svg { display: block; width: 14px; height: 14px; }
+
+.el-home-object__feature-text { line-height: 1.4; }
+
+/* ---- Media ---- */
+.el-home-object__media { min-width: 0; }
+
+.el-home-object__image-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--el-home-cream);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.el-home-object__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Placeholder (cream) ---- */
+.el-home-object__placeholder {
+  position: absolute;
+  inset: 0;
+  background: var(--el-home-cream);
+  color: var(--el-home-text);
+}
+
+.el-home-object__placeholder-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(29, 29, 31, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 29, 31, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.el-home-object__placeholder-tick {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0.6;
+}
+.el-home-object__placeholder-tick--tl { top: 20px; left: 20px;
+  border-top: 1px solid var(--el-home-text-muted);
+  border-left: 1px solid var(--el-home-text-muted); }
+.el-home-object__placeholder-tick--tr { top: 20px; right: 20px;
+  border-top: 1px solid var(--el-home-text-muted);
+  border-right: 1px solid var(--el-home-text-muted); }
+.el-home-object__placeholder-tick--bl { bottom: 20px; left: 20px;
+  border-bottom: 1px solid var(--el-home-text-muted);
+  border-left: 1px solid var(--el-home-text-muted); }
+.el-home-object__placeholder-tick--br { bottom: 20px; right: 20px;
+  border-bottom: 1px solid var(--el-home-text-muted);
+  border-right: 1px solid var(--el-home-text-muted); }
+
+.el-home-object__placeholder-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 0 24px;
+  width: 100%;
+}
+
+.el-home-object__placeholder-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--el-home-text-muted);
+  margin-bottom: 14px;
+}
+
+.el-home-object__placeholder-label {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--el-home-text);
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.25;
+}
+
+.el-home-object__placeholder-note {
+  font-size: 13px;
+  color: var(--el-home-text-muted);
+  margin: 12px auto 0;
+  max-width: 460px;
+  line-height: 1.5;
+}
+
+.el-home-object__placeholder-format {
+  position: absolute;
+  left: 20px;
+  bottom: 14px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--el-home-text-muted);
+}
+
+/* ---- Responsive ---- */
+/* Tablet 900-1100 */
+@media screen and (max-width: 1100px) {
+  .el-home-object { --el-home-gutter: 30px; }
+  .el-home-object__grid { gap: 50px; }
+}
+
+/* Mobile 600-900 — stack, image FIRST */
+@media screen and (max-width: 900px) {
+  .el-home-object { padding-top: 100px; padding-bottom: 100px; }
+  .el-home-object__grid { grid-template-columns: 1fr; gap: 40px; }
+  .el-home-object__content { order: 2; }
+  .el-home-object__media   { order: 1; }
+  .el-home-object--media-left .el-home-object__content { order: 2; }
+  .el-home-object--media-left .el-home-object__media   { order: 1; }
+  .el-home-object__title { font-size: clamp(36px, 8vw, 56px); }
+  .el-home-object__placeholder-label { font-size: 18px; }
+}
+
+/* Mobile small <600 */
+@media screen and (max-width: 600px) {
+  .el-home-object { --el-home-gutter: 20px; padding-top: 80px; padding-bottom: 80px; }
+  .el-home-object__grid { gap: 32px; }
+  .el-home-object__title { font-size: clamp(30px, 9vw, 44px); }
+  .el-home-object__description { font-size: 15px; margin-top: 20px; }
+  .el-home-object__features { margin-top: 24px; }
+  .el-home-object__feature { font-size: 14px; padding: 14px 0; }
+}
+</style>
+
+<section
+  class="el-home-object el-home-object--bg-{{ section.settings.section_bg }} el-home-object--media-{{ section.settings.media_position }}"
+  aria-labelledby="el-home-object-title-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  style="--el-home-object-pad-top: {{ section.settings.padding_top }}px; --el-home-object-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="el-home-object__wrapper">
+    <div class="el-home-object__grid">
+
+      <div class="el-home-object__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="el-home-object__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        <h2 class="el-home-object__title" id="el-home-object-title-{{ section.id }}">
+          <span class="el-home-object__title-lead">{{ section.settings.title_lead | escape }}</span>
+          <span class="el-home-object__title-muted">{{ section.settings.title_muted | escape }}</span>
+        </h2>
+
+        {%- if section.settings.description != blank -%}
+          <p class="el-home-object__description">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="el-home-object__features">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'feature' and block.settings.text != blank -%}
+                <li class="el-home-object__feature" {{ block.shopify_attributes }}>
+                  <span class="el-home-object__check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5L6 10.5 L11 4"/></svg>
+                  </span>
+                  <span class="el-home-object__feature-text">{{ block.settings.text | escape }}</span>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="el-home-object__media">
+        <div class="el-home-object__image-frame">
+          {%- if section.settings.image_url != blank -%}
+            <img
+              class="el-home-object__image"
+              src="{{ section.settings.image_url }}"
+              alt="{{ section.settings.image_label | default: section.settings.title_lead | escape }}"
+              loading="lazy"
+            >
+          {%- elsif section.settings.image != blank -%}
+            <img
+              class="el-home-object__image"
+              src="{{ section.settings.image | image_url: width: 1200 }}"
+              srcset="{{ section.settings.image | image_url: width: 400 }} 400w, {{ section.settings.image | image_url: width: 800 }} 800w, {{ section.settings.image | image_url: width: 1200 }} 1200w, {{ section.settings.image | image_url: width: 1600 }} 1600w"
+              sizes="(max-width: 900px) 100vw, 50vw"
+              alt="{{ section.settings.image_label | default: section.settings.title_lead | escape }}"
+              width="{{ section.settings.image.width }}"
+              height="{{ section.settings.image.height }}"
+              loading="lazy"
+            >
+          {%- else -%}
+            <div class="el-home-object__placeholder" aria-label="Image placeholder: {{ section.settings.image_label | escape }}">
+              <div class="el-home-object__placeholder-grid" aria-hidden="true"></div>
+              <span class="el-home-object__placeholder-tick el-home-object__placeholder-tick--tl" aria-hidden="true"></span>
+              <span class="el-home-object__placeholder-tick el-home-object__placeholder-tick--tr" aria-hidden="true"></span>
+              <span class="el-home-object__placeholder-tick el-home-object__placeholder-tick--bl" aria-hidden="true"></span>
+              <span class="el-home-object__placeholder-tick el-home-object__placeholder-tick--br" aria-hidden="true"></span>
+              <div class="el-home-object__placeholder-center">
+                <div class="el-home-object__placeholder-eyebrow">Image placeholder</div>
+                {%- if section.settings.image_label != blank -%}
+                  <div class="el-home-object__placeholder-label">{{ section.settings.image_label | escape }}</div>
+                {%- endif -%}
+                {%- if section.settings.image_note != blank -%}
+                  <div class="el-home-object__placeholder-note">{{ section.settings.image_note | escape }}</div>
+                {%- endif -%}
+              </div>
+              <div class="el-home-object__placeholder-format" aria-hidden="true">[ Format · Portrait 4:5 ]</div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Home Object",
+  "tag": "section",
+  "class": "section-el-home-object",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_section", "label": "Show section", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 140 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 140 },
+    {
+      "type": "select",
+      "id": "section_bg",
+      "label": "Section background",
+      "options": [
+        { "value": "white",   "label": "White" },
+        { "value": "surface", "label": "Surface (soft grey)" }
+      ],
+      "default": "white"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Media position (desktop)",
+      "options": [
+        { "value": "right", "label": "Right" },
+        { "value": "left",  "label": "Left" }
+      ],
+      "default": "right"
+    },
+
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The object." },
+    { "type": "text", "id": "title_lead", "label": "Title — lead", "default": "A bottle you're" },
+    { "type": "text", "id": "title_muted", "label": "Title — muted", "default": " glad to leave out." },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Heavy-glass jar. Matte-black lid. Soft-touch label. Designed to live on your desk, not hide in a cabinet — because a daily ritual needs to stay in sight." },
+
+    { "type": "header", "content": "Media" },
+    { "type": "image_picker", "id": "image", "label": "Image (portrait 4:5 recommended)" },
+    { "type": "url", "id": "image_url", "label": "Image URL (override image picker)", "info": "If set, takes priority over Image picker. Useful for Shopify CDN URLs." },
+    { "type": "text", "id": "image_label", "label": "Image label (placeholder)", "default": "Product close-up — shallow DOF, hero angle" },
+    { "type": "text", "id": "image_note", "label": "Image note (placeholder)", "default": "Hero product photography. Glass bottle, matte lid. Natural light, soft shadow." }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Feature text", "default": "Feature description" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Home Object",
+      "blocks": [
+        { "type": "feature", "settings": { "text": "Pharmaceutical-grade borosilicate glass" } },
+        { "type": "feature", "settings": { "text": "Matte soft-touch lid, tool-free close" } },
+        { "type": "feature", "settings": { "text": "Cruelty-free ink, recycled-paper label" } },
+        { "type": "feature", "settings": { "text": "Refill programme from bottle two onwards" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,480 @@
+{%- if section.settings.show_section -%}
+
+<style>
+.el-home-testimonials {
+  /* v3 design tokens — scoped to el-home-* family */
+  --el-home-bg: #ffffff;
+  --el-home-surface: #f5f5f7;
+  --el-home-cream: #ece8df;
+  --el-home-dark: #1d1d1f;
+  --el-home-text: #1d1d1f;
+  --el-home-text-muted: #6e6e73;
+  --el-home-text-on-dark: #f5f5f7;
+  --el-home-muted-on-dark: rgba(255, 255, 255, 0.5);
+  --el-home-line-light: rgba(29, 29, 31, 0.05);
+  --el-home-line-dark: rgba(255, 255, 255, 0.06);
+  --el-home-border: #e8e8ea;
+  --el-home-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --el-home-max-width: 1440px;
+  --el-home-gutter: 40px;
+
+  color: var(--el-home-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-home-testimonials--bg-white   { background: var(--el-home-bg); }
+.el-home-testimonials--bg-surface { background: var(--el-home-surface); }
+.el-home-testimonials--bg-cream   { background: var(--el-home-cream); }
+
+.el-home-testimonials,
+.el-home-testimonials__eyebrow,
+.el-home-testimonials__title,
+.el-home-testimonials__quote,
+.el-home-testimonials__author-name,
+.el-home-testimonials__author-where,
+.el-home-testimonials__placeholder-eyebrow,
+.el-home-testimonials__placeholder-label,
+.el-home-testimonials__placeholder-note,
+.el-home-testimonials__placeholder-format {
+  font-family: var(--el-home-font);
+  font-style: normal;
+}
+
+.el-home-testimonials *,
+.el-home-testimonials *::before,
+.el-home-testimonials *::after { box-sizing: border-box; }
+
+/* ---- Shell + intro ---- */
+.el-home-testimonials__shell {
+  max-width: var(--el-home-max-width);
+  margin: 0 auto;
+  padding: 0 var(--el-home-gutter);
+}
+
+.el-home-testimonials__intro {
+  text-align: center;
+  margin: 0 0 80px;
+}
+
+.el-home-testimonials__eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--el-home-text-muted);
+}
+
+.el-home-testimonials__title {
+  margin: 16px auto 0;
+  font-size: var(--el-home-testimonials-title-size, 80px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--el-home-text);
+  max-width: var(--el-home-testimonials-title-max, 900px);
+}
+
+/* ---- Grid ---- */
+.el-home-testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--el-home-testimonials-grid-gap, 24px);
+  align-items: stretch;
+}
+
+/* ---- Card ---- */
+.el-home-testimonials__card {
+  background: var(--el-home-testimonials-card-bg, #ffffff);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.el-home-testimonials__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.el-home-testimonials__media--cream { background: var(--el-home-cream); color: var(--el-home-text); }
+.el-home-testimonials__media--light { background: var(--el-home-surface); color: var(--el-home-text); }
+.el-home-testimonials__media--dark  { background: var(--el-home-dark); color: var(--el-home-text-on-dark); }
+
+.el-home-testimonials__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---- Placeholder — fidel Placeholder din pdp-chrome.jsx ---- */
+.el-home-testimonials__placeholder { position: absolute; inset: 0; }
+
+.el-home-testimonials__placeholder-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--el-home-line-light) 1px, transparent 1px),
+    linear-gradient(90deg, var(--el-home-line-light) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.el-home-testimonials__media--dark .el-home-testimonials__placeholder-grid {
+  background-image:
+    linear-gradient(var(--el-home-line-dark) 1px, transparent 1px),
+    linear-gradient(90deg, var(--el-home-line-dark) 1px, transparent 1px);
+}
+
+.el-home-testimonials__placeholder-tick {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0.6;
+}
+.el-home-testimonials__placeholder-tick--tl { top: 20px; left: 20px;
+  border-top: 1px solid var(--el-home-text-muted);
+  border-left: 1px solid var(--el-home-text-muted); }
+.el-home-testimonials__placeholder-tick--tr { top: 20px; right: 20px;
+  border-top: 1px solid var(--el-home-text-muted);
+  border-right: 1px solid var(--el-home-text-muted); }
+.el-home-testimonials__placeholder-tick--bl { bottom: 20px; left: 20px;
+  border-bottom: 1px solid var(--el-home-text-muted);
+  border-left: 1px solid var(--el-home-text-muted); }
+.el-home-testimonials__placeholder-tick--br { bottom: 20px; right: 20px;
+  border-bottom: 1px solid var(--el-home-text-muted);
+  border-right: 1px solid var(--el-home-text-muted); }
+
+.el-home-testimonials__media--dark .el-home-testimonials__placeholder-tick { border-color: var(--el-home-muted-on-dark); }
+
+.el-home-testimonials__placeholder-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+  padding: 0 24px;
+}
+
+.el-home-testimonials__placeholder-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--el-home-text-muted);
+  margin-bottom: 14px;
+}
+
+.el-home-testimonials__media--dark .el-home-testimonials__placeholder-eyebrow { color: var(--el-home-muted-on-dark); }
+
+.el-home-testimonials__placeholder-label {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.el-home-testimonials__placeholder-note {
+  font-size: 13px;
+  color: var(--el-home-text-muted);
+  margin: 12px auto 0;
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+.el-home-testimonials__media--dark .el-home-testimonials__placeholder-note { color: var(--el-home-muted-on-dark); }
+
+.el-home-testimonials__placeholder-format {
+  position: absolute;
+  left: 20px;
+  bottom: 14px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--el-home-text-muted);
+}
+
+.el-home-testimonials__media--dark .el-home-testimonials__placeholder-format { color: var(--el-home-muted-on-dark); }
+
+/* ---- Card body ---- */
+.el-home-testimonials__body {
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.el-home-testimonials__quote {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--el-home-text);
+}
+
+.el-home-testimonials__divider {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--el-home-border);
+}
+
+.el-home-testimonials__author-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--el-home-text);
+  margin: 0;
+}
+
+.el-home-testimonials__author-where {
+  font-size: 13px;
+  color: var(--el-home-text-muted);
+  margin: 4px 0 0;
+}
+
+/* ---- Responsive ---- */
+@media screen and (max-width: 1100px) {
+  .el-home-testimonials { --el-home-gutter: 30px; }
+  .el-home-testimonials__title { font-size: clamp(56px, 8vw, 72px) !important; }
+  .el-home-testimonials__grid { gap: 20px; }
+  .el-home-testimonials__body { padding: 28px 24px; }
+  .el-home-testimonials__quote { font-size: 18px; }
+}
+
+@media screen and (max-width: 900px) {
+  .el-home-testimonials { padding-top: 120px !important; padding-bottom: 120px !important; }
+  .el-home-testimonials__intro { margin-bottom: 56px; }
+  .el-home-testimonials__title { font-size: clamp(40px, 8vw, 56px) !important; }
+  .el-home-testimonials__grid { grid-template-columns: 1fr; gap: 16px; }
+  .el-home-testimonials__body { padding: 32px 28px; }
+  .el-home-testimonials__quote { font-size: 19px; }
+}
+
+@media screen and (max-width: 600px) {
+  .el-home-testimonials { --el-home-gutter: 20px; padding-top: 80px !important; padding-bottom: 80px !important; }
+  .el-home-testimonials__intro { margin-bottom: 40px; }
+  .el-home-testimonials__title { font-size: clamp(32px, 10vw, 44px) !important; }
+  .el-home-testimonials__body { padding: 24px 22px; }
+  .el-home-testimonials__quote { font-size: 17px; }
+  .el-home-testimonials__divider { margin-top: 24px; padding-top: 16px; }
+  .el-home-testimonials__placeholder-label { font-size: 16px; }
+  .el-home-testimonials__placeholder-note { font-size: 12px; max-width: 400px; }
+}
+</style>
+
+<section
+  class="el-home-testimonials el-home-testimonials--bg-{{ section.settings.section_bg }}"
+  data-section-id="{{ section.id }}"
+  aria-labelledby="el-home-testimonials-title-{{ section.id }}"
+  style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; --el-home-testimonials-title-size: {{ section.settings.heading_size }}px; --el-home-testimonials-title-max: {{ section.settings.heading_max }}px; --el-home-testimonials-grid-gap: {{ section.settings.grid_gap }}px; --el-home-testimonials-card-bg: {{ section.settings.card_bg_color }};"
+>
+  <div class="el-home-testimonials__shell">
+
+    <header class="el-home-testimonials__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="el-home-testimonials__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading_text != blank -%}
+        <h2 class="el-home-testimonials__title" id="el-home-testimonials-title-{{ section.id }}">{{ section.settings.heading_text | escape }}</h2>
+      {%- endif -%}
+    </header>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="el-home-testimonials__grid" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'testimonial' -%}
+            {%- liquid
+              assign tone = block.settings.tone | default: 'light'
+
+              assign placeholder_label = block.settings.placeholder_label
+              if placeholder_label == blank and block.settings.author_name != blank
+                assign placeholder_label = block.settings.author_name | append: ' — editorial portrait'
+              endif
+
+              assign alt_text = block.settings.image_alt
+              if alt_text == blank
+                assign alt_text = placeholder_label
+              endif
+              if alt_text == blank
+                assign alt_text = block.settings.author_name
+              endif
+              if alt_text == blank
+                assign alt_text = 'Editorial portrait'
+              endif
+            -%}
+
+            <article class="el-home-testimonials__card" role="listitem" {{ block.shopify_attributes }}>
+              <div class="el-home-testimonials__media el-home-testimonials__media--{{ tone }}">
+                {%- if block.settings.image != blank -%}
+                  <img
+                    class="el-home-testimonials__image"
+                    src="{{ block.settings.image | image_url: width: 1200 }}"
+                    srcset="{{ block.settings.image | image_url: width: 400 }} 400w, {{ block.settings.image | image_url: width: 600 }} 600w, {{ block.settings.image | image_url: width: 900 }} 900w, {{ block.settings.image | image_url: width: 1200 }} 1200w"
+                    sizes="(max-width: 900px) 100vw, 33vw"
+                    alt="{{ alt_text | escape }}"
+                    width="{{ block.settings.image.width }}"
+                    height="{{ block.settings.image.height }}"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                {%- else -%}
+                  <div class="el-home-testimonials__placeholder" aria-label="Image placeholder: {{ placeholder_label | escape }}">
+                    <div class="el-home-testimonials__placeholder-grid" aria-hidden="true"></div>
+                    <span class="el-home-testimonials__placeholder-tick el-home-testimonials__placeholder-tick--tl" aria-hidden="true"></span>
+                    <span class="el-home-testimonials__placeholder-tick el-home-testimonials__placeholder-tick--tr" aria-hidden="true"></span>
+                    <span class="el-home-testimonials__placeholder-tick el-home-testimonials__placeholder-tick--bl" aria-hidden="true"></span>
+                    <span class="el-home-testimonials__placeholder-tick el-home-testimonials__placeholder-tick--br" aria-hidden="true"></span>
+                    <div class="el-home-testimonials__placeholder-center">
+                      <div class="el-home-testimonials__placeholder-eyebrow">Image placeholder</div>
+                      {%- if placeholder_label != blank -%}
+                        <div class="el-home-testimonials__placeholder-label">{{ placeholder_label | escape }}</div>
+                      {%- endif -%}
+                      {%- if block.settings.placeholder_note != blank -%}
+                        <div class="el-home-testimonials__placeholder-note">{{ block.settings.placeholder_note | escape }}</div>
+                      {%- endif -%}
+                    </div>
+                    <div class="el-home-testimonials__placeholder-format" aria-hidden="true">[ Format · Portrait 4:5 ]</div>
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <div class="el-home-testimonials__body">
+                {%- if block.settings.quote_text != blank -%}
+                  <blockquote class="el-home-testimonials__quote">&ldquo;{{ block.settings.quote_text | escape }}&rdquo;</blockquote>
+                {%- endif -%}
+
+                {%- if block.settings.author_name != blank or block.settings.author_where != blank -%}
+                  <footer class="el-home-testimonials__divider">
+                    {%- if block.settings.author_name != blank -%}
+                      <p class="el-home-testimonials__author-name">{{ block.settings.author_name | escape }}</p>
+                    {%- endif -%}
+                    {%- if block.settings.author_where != blank -%}
+                      <p class="el-home-testimonials__author-where">{{ block.settings.author_where | escape }}</p>
+                    {%- endif -%}
+                  </footer>
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Home Testimonials",
+  "tag": "section",
+  "class": "section-el-home-testimonials",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_section", "label": "Show section", "default": true },
+    {
+      "type": "select",
+      "id": "section_bg",
+      "label": "Section background",
+      "options": [
+        { "value": "white",   "label": "White" },
+        { "value": "surface", "label": "Surface (soft grey)" },
+        { "value": "cream",   "label": "Cream" }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background color",
+      "default": "#ffffff"
+    },
+    { "type": "range", "id": "padding_top",    "label": "Padding top",    "min": 80, "max": 280, "step": 4,  "unit": "px", "default": 200 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 80, "max": 280, "step": 4,  "unit": "px", "default": 200 },
+    { "type": "range", "id": "grid_gap",       "label": "Grid gap",       "min": 8,  "max": 48,  "step": 2,  "unit": "px", "default": 24 },
+
+    { "type": "header", "content": "Intro" },
+    { "type": "text",  "id": "eyebrow",      "label": "Eyebrow",        "default": "Members." },
+    { "type": "text",  "id": "heading_text", "label": "Heading",        "default": "What keeps it on their shelf." },
+    { "type": "range", "id": "heading_size", "label": "Heading size",   "min": 48, "max": 96,   "step": 2,  "unit": "px", "default": 80 },
+    { "type": "range", "id": "heading_max",  "label": "Heading max-width", "min": 480, "max": 1100, "step": 10, "unit": "px", "default": 900 }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "limit": 6,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Portrait image (4:5 recommended)" },
+        { "type": "text", "id": "image_alt", "label": "Alt text (accessibility)", "info": "Falls back to placeholder label, then to author name." },
+        { "type": "text", "id": "placeholder_label", "label": "Placeholder label (shown if no image)", "default": "Author name — editorial portrait", "info": "If empty, derived from author name." },
+        { "type": "textarea", "id": "placeholder_note", "label": "Placeholder note (shown if no image)", "default": "Natural-light portrait of a professional, 30s–50s." },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Placeholder tone",
+          "options": [
+            { "value": "cream", "label": "Cream" },
+            { "value": "light", "label": "Light grey" },
+            { "value": "dark",  "label": "Dark" }
+          ],
+          "default": "light"
+        },
+        { "type": "textarea", "id": "quote_text", "label": "Quote (without quotation marks — added automatically)" },
+        { "type": "text", "id": "author_name", "label": "Author name" },
+        { "type": "text", "id": "author_where", "label": "Role · City" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "tone": "light",
+            "placeholder_label": "Elena M. — editorial portrait",
+            "placeholder_note": "Natural-light portrait of a professional, 30s–50s.",
+            "quote_text": "The clarity I felt in the first fortnight has stayed. I take fewer unhelpful decisions before lunch.",
+            "author_name": "Elena M.",
+            "author_where": "Portfolio Manager · London"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "tone": "light",
+            "placeholder_label": "Dr. Hadi S. — editorial portrait",
+            "placeholder_note": "Natural-light portrait of a professional, 30s–50s.",
+            "quote_text": "I'm a sceptical customer. I read the certificates of analysis. These are, rarely, the real thing.",
+            "author_name": "Dr. Hadi S.",
+            "author_where": "Biochemist · Oxford"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "tone": "light",
+            "placeholder_label": "Nina T. — editorial portrait",
+            "placeholder_note": "Natural-light portrait of a professional, 30s–50s.",
+            "quote_text": "A single bottle has quietly replaced three. It sits by my desk and I reach for it without thinking.",
+            "author_name": "Nina T.",
+            "author_where": "Novelist · Bath"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

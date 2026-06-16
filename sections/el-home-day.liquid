@@ -1,0 +1,388 @@
+{%- if section.settings.show_section -%}
+
+<style>
+.el-home-day {
+  /* v3 design tokens — scoped to el-home-* family */
+  --el-home-bg: #ffffff;
+  --el-home-surface: #f5f5f7;
+  --el-home-text: #1d1d1f;
+  --el-home-text-muted: #6e6e73;
+  --el-home-text-subtle: #86868b;
+  --el-home-accent: #c9a961;
+  --el-home-border: #e8e8ea;
+  --el-home-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --el-home-max-width: 1440px;
+  --el-home-gutter: 40px;
+  --el-home-day-gap: 24px;
+
+  color: var(--el-home-text);
+  padding-top: var(--el-home-day-pad-top, 100px);
+  padding-bottom: var(--el-home-day-pad-bottom, 100px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-home-day--bg-white   { background: var(--el-home-bg); }
+.el-home-day--bg-surface { background: var(--el-home-surface); }
+
+.el-home-day,
+.el-home-day__title,
+.el-home-day__eyebrow,
+.el-home-day__time,
+.el-home-day__label,
+.el-home-day__desc,
+.el-home-day__placeholder-eyebrow,
+.el-home-day__placeholder-label,
+.el-home-day__placeholder-note,
+.el-home-day__placeholder-format {
+  font-family: var(--el-home-font);
+  font-style: normal;
+}
+
+.el-home-day *,
+.el-home-day *::before,
+.el-home-day *::after { box-sizing: border-box; }
+
+/* ---- Intro ---- */
+.el-home-day__intro {
+  max-width: 900px;
+  margin: 0 auto 80px;
+  padding: 0 var(--el-home-gutter);
+  text-align: center;
+}
+
+.el-home-day__eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--el-home-accent);
+}
+
+.el-home-day__title {
+  margin: 16px 0 0;
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--el-home-text);
+}
+
+.el-home-day__title-muted { color: var(--el-home-text-muted); }
+
+/* ---- Grid ---- */
+.el-home-day__grid {
+  max-width: var(--el-home-max-width);
+  margin: 0 auto;
+  padding: 0 var(--el-home-gutter);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--el-home-day-gap);
+}
+
+.el-home-day__card {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Image frame ---- */
+.el-home-day__image-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--el-home-surface);
+}
+
+.el-home-day__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Placeholder (when image_picker is empty) ---- */
+.el-home-day__placeholder {
+  position: absolute;
+  inset: 0;
+  background: var(--el-home-surface);
+  color: var(--el-home-text);
+}
+
+.el-home-day--bg-surface .el-home-day__placeholder {
+  background: var(--el-home-bg);
+}
+
+.el-home-day__placeholder-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(29, 29, 31, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 29, 31, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.el-home-day__placeholder-tick {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0.6;
+}
+.el-home-day__placeholder-tick--tl { top: 20px; left: 20px;
+  border-top: 1px solid var(--el-home-text-muted);
+  border-left: 1px solid var(--el-home-text-muted); }
+.el-home-day__placeholder-tick--tr { top: 20px; right: 20px;
+  border-top: 1px solid var(--el-home-text-muted);
+  border-right: 1px solid var(--el-home-text-muted); }
+.el-home-day__placeholder-tick--bl { bottom: 20px; left: 20px;
+  border-bottom: 1px solid var(--el-home-text-muted);
+  border-left: 1px solid var(--el-home-text-muted); }
+.el-home-day__placeholder-tick--br { bottom: 20px; right: 20px;
+  border-bottom: 1px solid var(--el-home-text-muted);
+  border-right: 1px solid var(--el-home-text-muted); }
+
+.el-home-day__placeholder-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 0 16px;
+  width: 100%;
+}
+
+.el-home-day__placeholder-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--el-home-text-muted);
+  margin-bottom: 14px;
+}
+
+.el-home-day__placeholder-label {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--el-home-text);
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.25;
+}
+
+.el-home-day__placeholder-note {
+  font-size: 13px;
+  color: var(--el-home-text-muted);
+  margin: 12px auto 0;
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+.el-home-day__placeholder-format {
+  position: absolute;
+  left: 20px;
+  bottom: 14px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--el-home-text-muted);
+}
+
+/* ---- Card footer ---- */
+.el-home-day__card-footer {
+  margin-top: 24px;
+}
+
+.el-home-day__time-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.el-home-day__time {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-home-accent);
+}
+
+.el-home-day__label {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--el-home-text);
+}
+
+.el-home-day__desc {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--el-home-text-muted);
+}
+
+/* ---- Responsive ---- */
+/* Tablet 900-1100 */
+@media screen and (max-width: 1100px) {
+  .el-home-day { --el-home-gutter: 30px; --el-home-day-gap: 16px; }
+  .el-home-day__placeholder-label { font-size: 18px; }
+}
+
+/* Mobile 600-900 — 2x2 */
+@media screen and (max-width: 900px) {
+  .el-home-day__intro { margin-bottom: 60px; }
+  .el-home-day__grid { grid-template-columns: repeat(2, 1fr); }
+  .el-home-day__title { font-size: clamp(40px, 8vw, 64px); }
+}
+
+/* Mobile small <600 — 1 col */
+@media screen and (max-width: 600px) {
+  .el-home-day { --el-home-gutter: 20px; --el-home-day-gap: 12px; }
+  .el-home-day__intro { margin-bottom: 48px; }
+  .el-home-day__grid { grid-template-columns: 1fr; gap: 32px; }
+  .el-home-day__title { font-size: clamp(32px, 10vw, 52px); }
+  .el-home-day__label { font-size: 20px; }
+  .el-home-day__card-footer { margin-top: 20px; }
+}
+</style>
+
+<section
+  class="el-home-day el-home-day--bg-{{ section.settings.section_bg }}"
+  aria-labelledby="el-home-day-title-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  style="--el-home-day-pad-top: {{ section.settings.padding_top }}px; --el-home-day-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+
+  <div class="el-home-day__intro">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="el-home-day__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+
+    <h2 class="el-home-day__title" id="el-home-day-title-{{ section.id }}">
+      <span class="el-home-day__title-lead">{{ section.settings.title_lead | escape }}</span>
+      <span class="el-home-day__title-muted"> {{ section.settings.title_muted | escape }}</span>
+    </h2>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="el-home-day__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'moment' -%}
+          {%- assign img_alt = block.settings.image_label_text | default: block.settings.label -%}
+          <article class="el-home-day__card" role="listitem" {{ block.shopify_attributes }}>
+            <div class="el-home-day__image-frame">
+              {%- if block.settings.image_url != blank -%}
+                <img
+                  class="el-home-day__image"
+                  src="{{ block.settings.image_url }}"
+                  alt="{{ img_alt | escape }}"
+                  loading="lazy"
+                >
+              {%- elsif block.settings.image != blank -%}
+                <img
+                  class="el-home-day__image"
+                  src="{{ block.settings.image | image_url: width: 1200 }}"
+                  srcset="{{ block.settings.image | image_url: width: 400 }} 400w, {{ block.settings.image | image_url: width: 600 }} 600w, {{ block.settings.image | image_url: width: 900 }} 900w, {{ block.settings.image | image_url: width: 1200 }} 1200w"
+                  sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 25vw"
+                  alt="{{ img_alt | escape }}"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <div class="el-home-day__placeholder" aria-label="Image placeholder: {{ img_alt | escape }}">
+                  <div class="el-home-day__placeholder-grid" aria-hidden="true"></div>
+                  <span class="el-home-day__placeholder-tick el-home-day__placeholder-tick--tl" aria-hidden="true"></span>
+                  <span class="el-home-day__placeholder-tick el-home-day__placeholder-tick--tr" aria-hidden="true"></span>
+                  <span class="el-home-day__placeholder-tick el-home-day__placeholder-tick--bl" aria-hidden="true"></span>
+                  <span class="el-home-day__placeholder-tick el-home-day__placeholder-tick--br" aria-hidden="true"></span>
+                  <div class="el-home-day__placeholder-center">
+                    <div class="el-home-day__placeholder-eyebrow">Image placeholder</div>
+                    {%- if block.settings.image_label_text != blank -%}
+                      <div class="el-home-day__placeholder-label">{{ block.settings.image_label_text | escape }}</div>
+                    {%- endif -%}
+                    {%- if block.settings.image_note != blank -%}
+                      <div class="el-home-day__placeholder-note">{{ block.settings.image_note | escape }}</div>
+                    {%- endif -%}
+                  </div>
+                  <div class="el-home-day__placeholder-format" aria-hidden="true">[ Format · Portrait 4:5 ]</div>
+                </div>
+              {%- endif -%}
+            </div>
+
+            <div class="el-home-day__card-footer">
+              <div class="el-home-day__time-row">
+                <time class="el-home-day__time" datetime="{{ block.settings.time | escape }}">{{ block.settings.time | escape }}</time>
+                <span class="el-home-day__label">{{ block.settings.label | escape }}</span>
+              </div>
+              {%- if block.settings.description != blank -%}
+                <p class="el-home-day__desc">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+</section>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Home Day",
+  "tag": "section",
+  "class": "section-el-home-day",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_section", "label": "Show section", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 100 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 100 },
+    {
+      "type": "select",
+      "id": "section_bg",
+      "label": "Section background",
+      "options": [
+        { "value": "white",   "label": "White" },
+        { "value": "surface", "label": "Surface (soft grey)" }
+      ],
+      "default": "white"
+    },
+
+    { "type": "header", "content": "Intro" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "A day with Cognitive Reserve." },
+    { "type": "text", "id": "title_lead", "label": "Title — lead", "default": "Made to be taken every day," },
+    { "type": "text", "id": "title_muted", "label": "Title — muted", "default": "for life." }
+  ],
+  "blocks": [
+    {
+      "type": "moment",
+      "name": "Moment",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "time", "label": "Time (e.g. 07:12)", "default": "07:12" },
+        { "type": "text", "id": "label", "label": "Label (e.g. Morning)", "default": "Morning" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "With coffee. One glass of water, two capsules." },
+        { "type": "image_picker", "id": "image", "label": "Image (portrait 4:5 recommended)" },
+        { "type": "url", "id": "image_url", "label": "Image URL (override image picker)", "info": "If set, takes priority over Image picker. Useful for Shopify CDN URLs." },
+        { "type": "text", "id": "image_label_text", "label": "Placeholder label (shown if no image)", "default": "Morning — coffee & capsules" },
+        { "type": "text", "id": "image_note", "label": "Placeholder note (shown if no image)", "default": "Hand holding capsules over a coffee, soft morning light." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Home Day",
+      "blocks": [
+        { "type": "moment", "settings": { "time": "07:12", "label": "Morning",   "description": "With coffee. One glass of water, two capsules.", "image_label_text": "Morning — coffee & capsules",  "image_note": "Hand holding capsules over a coffee, soft morning light." } },
+        { "type": "moment", "settings": { "time": "09:45", "label": "Commute",   "description": "The quiet focus begins to settle.",               "image_label_text": "Commute — train commute",       "image_note": "Commuter on train, bottle visible in bag." } },
+        { "type": "moment", "settings": { "time": "14:30", "label": "At work",   "description": "No 4 p.m. decline. No crash, no jitter.",         "image_label_text": "At work — desk work",           "image_note": "Bottle on desk next to laptop — focused workspace." } },
+        { "type": "moment", "settings": { "time": "22:10", "label": "Wind-down", "description": "A calmer evening. A deeper night.",                "image_label_text": "Wind-down — evening wind-down", "image_note": "Bedside scene, warm lamp, winding down." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

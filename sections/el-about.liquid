@@ -1,0 +1,639 @@
+<style>
+.el-about {
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.el-about::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 700px;
+  background: radial-gradient(ellipse at top, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- HERO — Luxury Editorial ---- */
+.el-about__hero {
+  position: relative;
+  text-align: center;
+  padding: 120px 50px 80px 50px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.el-about__hero .el-deco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 20px;
+}
+.el-about__hero .el-deco-line {
+  height: 1px;
+  width: 60px;
+  background: #d4af37;
+  display: block;
+}
+.el-about__hero .el-deco-diamond {
+  width: 6px;
+  height: 6px;
+  background: #d4af37;
+  transform: rotate(45deg);
+  display: block;
+  flex-shrink: 0;
+}
+.el-about__hero .el-deco-dot {
+  width: 3px;
+  height: 3px;
+  background: rgba(212, 175, 55, 0.5);
+  border-radius: 50%;
+  display: block;
+  flex-shrink: 0;
+}
+
+.el-about__hero-label {
+  display: inline-block;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #d4af37;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.el-about__hero-title {
+  font-family: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(48px, 7vw, 80px);
+  font-weight: 400;
+  color: #0f1f18;
+  line-height: 1.05;
+  margin: 0 0 24px;
+}
+
+.el-about__hero-subtitle {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  color: #6b6b5e;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* ---- STORY ---- */
+.el-about__story-wrap {
+  background: #f8f8f8;
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.el-about__story {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 110px 50px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.el-about__story-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+}
+
+.el-about__story-image::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 80%;
+  height: 200%;
+  background: radial-gradient(ellipse, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.el-about__story-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+}
+
+.el-about__story-badge {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  background: #d4af37;
+  color: #1a1a1a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  z-index: 3;
+}
+
+.el-about__story-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #d4af37;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.el-about__story-title {
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 300;
+  color: #1a1a1a;
+  margin: 0 0 28px 0;
+  font-family: 'Times New Roman', Georgia, serif;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.el-about__story-text {
+  font-size: 16px;
+  line-height: 2;
+  color: #555555;
+  font-weight: 300;
+  margin: 0 0 22px 0;
+}
+
+.el-about__story-text:last-of-type { margin-bottom: 0; }
+
+.el-about__story-quote {
+  margin-top: 35px;
+  padding-left: 25px;
+  border-left: 2px solid #d4af37;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  color: #d4af37;
+  line-height: 1.6;
+}
+
+/* ---- VALUES ---- */
+.el-about__values {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 110px 50px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.el-about__values-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #d4af37;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.el-about__values-title {
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 300;
+  color: #1a1a1a;
+  margin: 0 0 22px 0;
+  font-family: 'Times New Roman', Georgia, serif;
+  line-height: 1.15;
+}
+
+.el-about__values-subtitle {
+  font-size: 16px;
+  color: #555555;
+  max-width: 650px;
+  margin: 0 auto 70px;
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+.el-about__values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.el-value {
+  position: relative;
+  padding: 60px 35px 50px 35px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  text-align: center;
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+}
+
+.el-value::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.el-value:hover {
+  background: #ffffff;
+  border-color: #0d5c3f;
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08), 0 0 40px rgba(13, 92, 63, 0.1);
+}
+
+.el-value:hover::before { opacity: 1; }
+
+.el-value__numeral {
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: #d4af37;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  margin-bottom: 30px;
+  display: block;
+  transition: color 0.4s ease;
+}
+
+.el-value__line-top {
+  width: 40px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.4);
+  margin: 0 auto 30px;
+  transition: width 0.5s ease, background 0.5s ease;
+}
+
+.el-value:hover .el-value__line-top {
+  width: 70px;
+  background: #0d5c3f;
+}
+
+.el-value__title {
+  font-size: 22px;
+  font-weight: 400;
+  color: #1a1a1a;
+  font-family: 'Times New Roman', Georgia, serif;
+  margin: 0 0 18px 0;
+  letter-spacing: 0.01em;
+  transition: color 0.3s ease;
+}
+
+.el-value:hover .el-value__title {
+  color: #0d5c3f;
+}
+
+.el-value__text {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #666666;
+  font-weight: 300;
+}
+
+/* ---- MISSION ---- */
+.el-about__mission {
+  position: relative;
+  padding: 130px 50px;
+  text-align: center;
+  background: #ffffff;
+  border-top: 1px solid #e5e5e5;
+  overflow: hidden;
+}
+
+.el-about__mission::before {
+  content: '"';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: clamp(300px, 40vw, 600px);
+  color: rgba(13, 92, 63, 0.07);
+  font-weight: 300;
+  line-height: 0.8;
+  pointer-events: none;
+}
+
+.el-about__mission-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.el-about__mission-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #d4af37;
+  text-transform: uppercase;
+  margin-bottom: 35px;
+  position: relative;
+}
+
+.el-about__mission-tag::before,
+.el-about__mission-tag::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+.el-about__mission-tag::before { right: calc(100% + 15px); }
+.el-about__mission-tag::after { left: calc(100% + 15px); }
+
+.el-about__mission-quote {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 300;
+  font-style: italic;
+  color: #1a1a1a;
+  font-family: 'Times New Roman', Georgia, serif;
+  line-height: 1.4;
+  margin: 0 0 45px 0;
+  letter-spacing: 0.005em;
+}
+
+.el-about__mission-quote span {
+  color: #d4af37;
+}
+
+.el-about__mission-author {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #888888;
+  text-transform: uppercase;
+  margin: 0 0 50px 0;
+}
+
+.el-about__mission-author::before {
+  content: '— ';
+  color: #d4af37;
+}
+
+.el-about__mission-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 45px;
+  background: #d4af37;
+  color: #1a1a1a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid #d4af37;
+  transition: all 0.4s ease;
+}
+
+.el-about__mission-cta:hover {
+  background: #0d5c3f;
+  border-color: #0d5c3f;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(13, 92, 63, 0.3);
+}
+
+@media screen and (max-width: 1100px) {
+  .el-about__values-grid { grid-template-columns: repeat(2, 1fr); }
+  .el-about__story { gap: 50px; padding: 80px 30px; }
+  .el-about__values { padding: 90px 30px; }
+}
+
+@media screen and (max-width: 900px) {
+  .el-about__hero { padding: 100px 30px 70px 30px; }
+  .el-about__story { grid-template-columns: 1fr; gap: 50px; }
+  .el-about__story-image { max-width: 500px; margin: 0 auto; aspect-ratio: 4/3; }
+  .el-about__mission { padding: 100px 30px; }
+}
+
+@media screen and (max-width: 600px) {
+  .el-about__hero { padding: 90px 20px 60px 20px; }
+  .el-about__hero-title { font-size: clamp(38px, 10vw, 56px); }
+  .el-about__story { padding: 60px 20px; gap: 40px; }
+  .el-about__values { padding: 70px 20px; }
+  .el-about__values-grid { grid-template-columns: 1fr; gap: 18px; }
+  .el-value { padding: 50px 30px 40px 30px; }
+  .el-value__numeral { font-size: 42px; }
+  .el-about__mission { padding: 80px 20px; }
+  .el-about__mission-quote { font-size: 22px; }
+  .el-about__mission-tag::before, .el-about__mission-tag::after { width: 25px; }
+}
+</style>
+
+<section class="el-about">
+  <!-- HERO -->
+  <div class="el-about__hero">
+    <div class="el-deco" aria-hidden="true">
+      <span class="el-deco-dot"></span>
+      <span class="el-deco-line"></span>
+      <span class="el-deco-diamond"></span>
+      <span class="el-deco-line"></span>
+      <span class="el-deco-dot"></span>
+    </div>
+    {%- if section.settings.label != blank -%}
+      <span class="el-about__hero-label">{{ section.settings.label }}</span>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h1 class="el-about__hero-title">{{ section.settings.title }}</h1>
+    {%- endif -%}
+    {%- if section.settings.subtitle != blank -%}
+      <p class="el-about__hero-subtitle">{{ section.settings.subtitle }}</p>
+    {%- endif -%}
+  </div>
+
+  <!-- STORY -->
+  <div class="el-about__story-wrap">
+    <div class="el-about__story">
+      <div class="el-about__story-image">
+        <span class="el-about__story-badge">Est. UK</span>
+        {%- if section.settings.story_image != blank -%}
+          <img src="{{ section.settings.story_image | image_url: width: 800 }}" alt="Eternallite">
+        {%- endif -%}
+      </div>
+
+      <div class="el-about__story-content">
+        <span class="el-about__story-tag">The Beginning</span>
+        <h2 class="el-about__story-title">{{ section.settings.story_title }}</h2>
+        <p class="el-about__story-text">{{ section.settings.story_text_1 }}</p>
+        <p class="el-about__story-text">{{ section.settings.story_text_2 }}</p>
+        <p class="el-about__story-quote">"{{ section.settings.story_quote }}"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <div class="el-about__values">
+    <span class="el-about__values-tag">What We Stand For</span>
+    <h2 class="el-about__values-title">{{ section.settings.values_title }}</h2>
+    <p class="el-about__values-subtitle">{{ section.settings.values_subtitle }}</p>
+
+    <div class="el-about__values-grid">
+      <div class="el-value">
+        <span class="el-value__numeral">I</span>
+        <div class="el-value__line-top"></div>
+        <h3 class="el-value__title">Science-Backed</h3>
+        <p class="el-value__text">Every ingredient is clinically researched and validated by peer-reviewed studies.</p>
+      </div>
+
+      <div class="el-value">
+        <span class="el-value__numeral">II</span>
+        <div class="el-value__line-top"></div>
+        <h3 class="el-value__title">Premium Quality</h3>
+        <p class="el-value__text">Sourced from trusted suppliers worldwide. No fillers, no compromises, no shortcuts.</p>
+      </div>
+
+      <div class="el-value">
+        <span class="el-value__numeral">III</span>
+        <div class="el-value__line-top"></div>
+        <h3 class="el-value__title">100% Vegan</h3>
+        <p class="el-value__text">Plant-based, cruelty-free formulas crafted with respect for body and planet.</p>
+      </div>
+
+      <div class="el-value">
+        <span class="el-value__numeral">IV</span>
+        <div class="el-value__line-top"></div>
+        <h3 class="el-value__title">Made in UK</h3>
+        <p class="el-value__text">Manufactured to the highest pharmaceutical standards in MHRA-registered facilities.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSION -->
+  <div class="el-about__mission">
+    <div class="el-about__mission-inner">
+      <span class="el-about__mission-tag">Our Mission</span>
+      <p class="el-about__mission-quote">We believe everyone deserves to <span>feel their best</span>, every single day.</p>
+      <p class="el-about__mission-author">The Eternallite Team</p>
+      <a href="{{ section.settings.mission_btn_link | default: '/collections/all' }}" class="el-about__mission-cta">{{ section.settings.mission_btn_text | default: 'Explore the Collection' }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EL About",
+  "tag": "section",
+  "class": "section-el-about",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "About Eternallite"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Our Story"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle (gold italic)",
+      "default": "Premium Wellness, Redefined"
+    },
+    {
+      "type": "header",
+      "content": "Story"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Story Image"
+    },
+    {
+      "type": "text",
+      "id": "story_title",
+      "label": "Story Title",
+      "default": "Wellness Without Compromise"
+    },
+    {
+      "type": "textarea",
+      "id": "story_text_1",
+      "label": "Story Paragraph 1",
+      "default": "ETERNALITE was founded with one mission: to create supplements that actually work. No fillers. No compromises. Just science-backed ingredients designed for daily clarity and long-term wellness."
+    },
+    {
+      "type": "textarea",
+      "id": "story_text_2",
+      "label": "Story Paragraph 2",
+      "default": "Born from a refusal to settle for the ordinary, we craft every formula with the same care a chemist gives to research and a chef gives to a signature dish. Because what you put in your body every day deserves nothing less."
+    },
+    {
+      "type": "text",
+      "id": "story_quote",
+      "label": "Story Quote",
+      "default": "Think Sharper. Feel Lighter. Perform Better."
+    },
+    {
+      "type": "header",
+      "content": "Values"
+    },
+    {
+      "type": "text",
+      "id": "values_title",
+      "label": "Values Title",
+      "default": "Built On Four Principles"
+    },
+    {
+      "type": "textarea",
+      "id": "values_subtitle",
+      "label": "Values Subtitle",
+      "default": "Four uncompromising principles that shape every formula we create — and every promise we make."
+    },
+    {
+      "type": "header",
+      "content": "Mission CTA"
+    },
+    {
+      "type": "text",
+      "id": "mission_btn_text",
+      "label": "Mission Button Text",
+      "default": "Explore the Collection"
+    },
+    {
+      "type": "url",
+      "id": "mission_btn_link",
+      "label": "Mission Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL About"
+    }
+  ]
+}
+{% endschema %}

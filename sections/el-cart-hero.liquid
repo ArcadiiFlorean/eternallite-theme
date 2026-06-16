@@ -1,0 +1,233 @@
+{%- liquid
+  assign is_empty = false
+  if cart.item_count == 0
+    assign is_empty = true
+  endif
+-%}
+
+<style>
+.el-cart-hero {
+  /* v3 design tokens */
+  --el-bg: #ffffff;
+  --el-text: #1d1d1f;
+  --el-text-muted: #6e6e73;
+  --el-accent: #c9a961;
+  --el-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  background: var(--el-bg);
+  color: var(--el-text);
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-cart-hero,
+.el-cart-hero__eyebrow,
+.el-cart-hero__title,
+.el-cart-hero__title-muted,
+.el-cart-hero__subline,
+.el-cart-hero__cta {
+  font-family: var(--el-font);
+  font-style: normal;
+}
+
+.el-cart-hero *,
+.el-cart-hero *::before,
+.el-cart-hero *::after { box-sizing: border-box; }
+
+.el-cart-hero__shell {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--el-cart-hero-pad-x, 40px);
+}
+
+.el-cart-hero__eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-accent);
+  letter-spacing: 0.05em;
+}
+
+.el-cart-hero__title {
+  margin: 18px 0 0;
+  font-size: var(--el-cart-hero-title-size, 80px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--el-text);
+}
+
+.el-cart-hero--empty .el-cart-hero__title {
+  font-size: var(--el-cart-hero-title-size-empty, 56px);
+  line-height: 1.05;
+}
+
+.el-cart-hero__title-muted { color: var(--el-text-muted); }
+
+.el-cart-hero__subline {
+  margin: 24px auto 0;
+  max-width: 540px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--el-text-muted);
+}
+
+/* ---- Empty CTA button ---- */
+.el-cart-hero__cta-wrap {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+.el-cart-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 999px;
+  background: var(--el-text);
+  color: var(--el-bg);
+  font-family: var(--el-font);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.el-cart-hero__cta:hover { background: #2a2a2e; }
+
+.el-cart-hero__cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.el-cart-hero__cta:hover .el-cart-hero__cta-arrow {
+  transform: translateX(2px);
+}
+
+.el-cart-hero__cta-arrow svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- Responsive ---- */
+@media screen and (max-width: 900px) {
+  .el-cart-hero { --el-cart-hero-pad-x: 24px; }
+  .el-cart-hero__title { font-size: clamp(48px, 9vw, 64px) !important; }
+  .el-cart-hero--empty .el-cart-hero__title { font-size: clamp(40px, 8vw, 52px) !important; }
+  .el-cart-hero__subline { font-size: 16px; }
+}
+
+@media screen and (max-width: 600px) {
+  .el-cart-hero { --el-cart-hero-pad-x: 20px; }
+  .el-cart-hero__title { font-size: clamp(36px, 11vw, 48px) !important; }
+  .el-cart-hero--empty .el-cart-hero__title { font-size: clamp(32px, 9vw, 40px) !important; }
+  .el-cart-hero__subline { font-size: 15px; margin-top: 20px; }
+  .el-cart-hero__cta-wrap { margin-top: 24px; }
+  .el-cart-hero__cta { height: 52px; padding: 0 24px; font-size: 14px; }
+}
+</style>
+
+<section
+  class="el-cart-hero{% if is_empty %} el-cart-hero--empty{% endif %}"
+  data-section-id="{{ section.id }}"
+  aria-labelledby="el-cart-hero-title-{{ section.id }}"
+  style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; --el-cart-hero-title-size: {{ section.settings.heading_size_filled }}px; --el-cart-hero-title-size-empty: {{ section.settings.heading_size_empty }}px;"
+>
+  <div class="el-cart-hero__shell">
+
+    {%- if is_empty -%}
+      {%- if section.settings.eyebrow_empty != blank -%}
+        <p class="el-cart-hero__eyebrow">{{ section.settings.eyebrow_empty | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading_empty != blank -%}
+        <h1 class="el-cart-hero__title" id="el-cart-hero-title-{{ section.id }}">{{ section.settings.heading_empty | escape }}</h1>
+      {%- endif -%}
+
+      {%- if section.settings.subline_empty != blank -%}
+        <p class="el-cart-hero__subline">{{ section.settings.subline_empty | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.empty_cta_label != blank -%}
+        <div class="el-cart-hero__cta-wrap">
+          <a
+            href="{{ section.settings.empty_cta_link | default: routes.all_products_collection_url }}"
+            class="el-cart-hero__cta"
+          >
+            {{ section.settings.empty_cta_label | escape }}
+            <span class="el-cart-hero__cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7h8M7 3l4 4-4 4"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      {%- endif -%}
+
+    {%- else -%}
+      {%- if section.settings.eyebrow_filled != blank -%}
+        <p class="el-cart-hero__eyebrow">{{ section.settings.eyebrow_filled | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading_lead_filled != blank or section.settings.heading_muted_filled != blank -%}
+        <h1 class="el-cart-hero__title" id="el-cart-hero-title-{{ section.id }}">
+          {%- if section.settings.heading_lead_filled != blank -%}
+            <span class="el-cart-hero__title-lead">{{ section.settings.heading_lead_filled | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading_muted_filled != blank -%}
+            <span class="el-cart-hero__title-muted"> {{ section.settings.heading_muted_filled | escape }}</span>
+          {%- endif -%}
+        </h1>
+      {%- endif -%}
+
+      {%- if section.settings.subline_filled != blank -%}
+        <p class="el-cart-hero__subline">{{ section.settings.subline_filled | escape }}</p>
+      {%- endif -%}
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EL Cart Hero",
+  "tag": "section",
+  "class": "section-el-cart-hero",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "padding_top",    "label": "Padding top",    "min": 40, "max": 200, "step": 4, "unit": "px", "default": 100 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 20, "max": 160, "step": 4, "unit": "px", "default": 60 },
+
+    { "type": "header", "content": "Filled state (cart has items)" },
+    { "type": "text", "id": "eyebrow_filled", "label": "Eyebrow", "default": "Your bag." },
+    { "type": "text", "id": "heading_lead_filled", "label": "Heading — lead", "default": "One ritual." },
+    { "type": "text", "id": "heading_muted_filled", "label": "Heading — muted (after lead)", "default": "in your bag." },
+    { "type": "range", "id": "heading_size_filled", "label": "Heading size", "min": 48, "max": 120, "step": 2, "unit": "px", "default": 80 },
+    { "type": "textarea", "id": "subline_filled", "label": "Subline", "default": "Reviewed. Restraint-dosed. Made to be taken every day, for life." },
+
+    { "type": "header", "content": "Empty state (cart is empty)" },
+    { "type": "text", "id": "eyebrow_empty", "label": "Eyebrow", "default": "Your bag is quiet." },
+    { "type": "text", "id": "heading_empty", "label": "Heading", "default": "Quiet, not empty." },
+    { "type": "range", "id": "heading_size_empty", "label": "Heading size", "min": 36, "max": 96, "step": 2, "unit": "px", "default": 56 },
+    { "type": "textarea", "id": "subline_empty", "label": "Subline", "default": "When you're ready, your daily ritual is one click away." },
+    { "type": "text", "id": "empty_cta_label", "label": "CTA button label", "default": "Discover Cognitive Reserve" },
+    { "type": "url",  "id": "empty_cta_link",  "label": "CTA button link", "info": "Defaults to /collections/all if empty." }
+  ],
+  "presets": [
+    {
+      "name": "EL Cart Hero",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,542 @@
+{%- if cart.item_count > 0 -%}
+
+<style>
+.el-cart-items {
+  /* v3 design tokens */
+  --el-bg: #ffffff;
+  --el-cream: #ece8df;
+  --el-text: #1d1d1f;
+  --el-text-muted: #6e6e73;
+  --el-border: #e8e8ea;
+  --el-accent: #c9a961;
+  --el-accent-deep: #8a7538;
+  --el-accent-soft-bg: rgba(201, 169, 97, 0.08);
+  --el-accent-soft-border: rgba(201, 169, 97, 0.55);
+  --el-line-light: rgba(29, 29, 31, 0.05);
+  --el-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  background: var(--el-bg);
+  color: var(--el-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-cart-items,
+.el-cart-items__eyebrow,
+.el-cart-items__title,
+.el-cart-items__badge,
+.el-cart-items__desc,
+.el-cart-items__price,
+.el-cart-items__price-compare,
+.el-cart-items__qty,
+.el-cart-items__remove,
+.el-cart-items__placeholder-eyebrow,
+.el-cart-items__placeholder-label,
+.el-cart-items__placeholder-format {
+  font-family: var(--el-font);
+  font-style: normal;
+}
+
+.el-cart-items *,
+.el-cart-items *::before,
+.el-cart-items *::after { box-sizing: border-box; }
+
+/* ---- Shell ---- */
+.el-cart-items__form {
+  margin: 0;
+  padding: 0;
+}
+
+.el-cart-items__shell {
+  max-width: var(--el-cart-items-max, 1100px);
+  margin: 0 auto;
+  padding: 0 var(--el-cart-items-pad-x, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---- Card ---- */
+.el-cart-items__card {
+  background: var(--el-bg);
+  border: 1px solid var(--el-border);
+  border-radius: var(--el-cart-items-card-radius, 24px);
+  padding: var(--el-cart-items-card-pad, 32px);
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  align-items: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* ---- Media (image / placeholder) ---- */
+.el-cart-items__media {
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background: var(--el-cream);
+}
+
+.el-cart-items__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.el-cart-items__placeholder { position: absolute; inset: 0; }
+
+.el-cart-items__placeholder-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--el-line-light) 1px, transparent 1px),
+    linear-gradient(90deg, var(--el-line-light) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.el-cart-items__placeholder-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+  padding: 0 16px;
+}
+
+.el-cart-items__placeholder-eyebrow {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--el-text-muted);
+  margin-bottom: 8px;
+}
+
+.el-cart-items__placeholder-label {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--el-text);
+}
+
+.el-cart-items__placeholder-format {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--el-text-muted);
+}
+
+/* ---- Body ---- */
+.el-cart-items__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.el-cart-items__eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--el-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.el-cart-items__title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.el-cart-items__title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--el-text);
+  line-height: 1.15;
+}
+
+.el-cart-items__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.el-cart-items__title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.el-cart-items__badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--el-accent-deep);
+  padding: 3px 9px;
+  border: 1px solid var(--el-accent-soft-border);
+  border-radius: 999px;
+  background: var(--el-accent-soft-bg);
+}
+
+.el-cart-items__desc {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--el-text-muted);
+  max-width: 400px;
+}
+
+/* ---- Bottom row ---- */
+.el-cart-items__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.el-cart-items__price-block { text-align: right; }
+
+.el-cart-items__price {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--el-text);
+  line-height: 1;
+}
+
+.el-cart-items__price-compare {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--el-text-muted);
+  text-decoration: line-through;
+}
+
+/* ---- Stepper ---- */
+.el-cart-items__stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 120px;
+  height: 40px;
+  border: 1px solid var(--el-border);
+  border-radius: 999px;
+  background: var(--el-bg);
+}
+
+.el-cart-items__stepper-btn {
+  width: 40px;
+  height: 38px;
+  border: none;
+  background: transparent;
+  color: var(--el-text);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--el-font);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.el-cart-items__stepper-btn:hover { color: var(--el-accent-deep); }
+
+.el-cart-items__qty {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--el-text);
+  min-width: 16px;
+  text-align: center;
+  border: none;
+  background: transparent;
+  -moz-appearance: textfield;
+  width: 32px;
+  padding: 0;
+  font-family: var(--el-font);
+}
+
+.el-cart-items__qty::-webkit-outer-spin-button,
+.el-cart-items__qty::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.el-cart-items__qty:focus { outline: none; }
+
+/* ---- Remove ---- */
+.el-cart-items__remove-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.el-cart-items__remove {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--el-text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.el-cart-items__remove:hover {
+  color: var(--el-text);
+  border-bottom-color: var(--el-text);
+  transform: scale(0.98);
+}
+
+/* ---- Removing animation (set by JS) ---- */
+.el-cart-items__card--removing {
+  opacity: 0;
+  transform: scale(0.98);
+  pointer-events: none;
+}
+
+/* ---- Responsive ---- */
+@media screen and (max-width: 900px) {
+  .el-cart-items { --el-cart-items-pad-x: 24px; --el-cart-items-card-pad: 24px; }
+  .el-cart-items__card { flex-direction: column; gap: 24px; align-items: stretch; }
+  .el-cart-items__media { width: 100%; height: auto; aspect-ratio: 1 / 1; max-width: 320px; margin: 0 auto; }
+  .el-cart-items__title { font-size: 24px; }
+  .el-cart-items__price { font-size: 22px; }
+}
+
+@media screen and (max-width: 600px) {
+  .el-cart-items { --el-cart-items-pad-x: 20px; --el-cart-items-card-pad: 20px; }
+  .el-cart-items__title { font-size: 22px; }
+  .el-cart-items__row { gap: 12px; }
+  .el-cart-items__price { font-size: 20px; }
+  .el-cart-items__media { max-width: 240px; }
+}
+</style>
+
+<section
+  class="el-cart-items"
+  data-section-id="{{ section.id }}"
+  style="padding: 0 0 {{ section.settings.padding_bottom }}px; --el-cart-items-max: {{ section.settings.container_max_width }}px; --el-cart-items-card-radius: {{ section.settings.card_radius }}px; --el-cart-items-card-pad: {{ section.settings.card_padding }}px;"
+>
+  <form
+    action="{{ routes.cart_url }}"
+    method="post"
+    novalidate
+    class="el-cart-items__form"
+    id="cart-form-{{ section.id }}"
+  >
+    <div class="el-cart-items__shell">
+      {%- for item in cart.items -%}
+        {%- liquid
+          assign is_subscribed = false
+          if item.selling_plan_allocation
+            assign is_subscribed = true
+          endif
+
+          assign placeholder_label = section.settings.placeholder_label
+          if placeholder_label == blank
+            assign placeholder_label = item.product.title
+          endif
+
+          assign desc_text = item.product.metafields.custom.cart_description
+          if desc_text == blank
+            assign desc_text = section.settings.description_fallback
+          endif
+        -%}
+
+        <article
+          class="el-cart-items__card"
+          data-line-key="{{ item.key }}"
+          data-line-index="{{ forloop.index }}"
+        >
+          <div class="el-cart-items__media">
+            {%- if item.image != blank -%}
+              <img
+                class="el-cart-items__image"
+                src="{{ item.image | image_url: width: 600 }}"
+                srcset="{{ item.image | image_url: width: 240 }} 240w, {{ item.image | image_url: width: 400 }} 400w, {{ item.image | image_url: width: 600 }} 600w"
+                sizes="(max-width: 600px) 240px, 200px"
+                alt="{{ item.product.title | escape }}"
+                width="{{ item.image.width }}"
+                height="{{ item.image.height }}"
+                loading="lazy"
+                decoding="async"
+              >
+            {%- else -%}
+              <div class="el-cart-items__placeholder" aria-label="Image placeholder: {{ placeholder_label | escape }}">
+                <div class="el-cart-items__placeholder-grid" aria-hidden="true"></div>
+                <div class="el-cart-items__placeholder-center">
+                  <div class="el-cart-items__placeholder-eyebrow">Image placeholder</div>
+                  <div class="el-cart-items__placeholder-label">{{ placeholder_label | escape }}</div>
+                </div>
+                <div class="el-cart-items__placeholder-format" aria-hidden="true">[ Format · Square 1:1 ]</div>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="el-cart-items__body">
+            <div class="el-cart-items__eyebrow">{{ section.settings.eyebrow_prefix | escape }} {{ item.product.title | escape }}</div>
+
+            <div class="el-cart-items__title-row">
+              <h3 class="el-cart-items__title"><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h3>
+              {%- if is_subscribed and section.settings.show_subscribed_badge -%}
+                <span class="el-cart-items__badge">{{ section.settings.subscribed_badge_label | escape }}</span>
+              {%- endif -%}
+            </div>
+
+            {%- if desc_text != blank -%}
+              <p class="el-cart-items__desc">{{ desc_text | escape }}</p>
+            {%- endif -%}
+
+            <div class="el-cart-items__row">
+              <div class="el-cart-items__stepper">
+                <button
+                  type="button"
+                  class="el-cart-items__stepper-btn"
+                  data-stepper="minus"
+                  aria-label="Decrease quantity"
+                >−</button>
+                <input
+                  type="number"
+                  class="el-cart-items__qty"
+                  name="updates[{{ item.key }}]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  max="9"
+                  data-line-qty
+                  aria-label="Quantity for {{ item.product.title | escape }}"
+                >
+                <button
+                  type="button"
+                  class="el-cart-items__stepper-btn"
+                  data-stepper="plus"
+                  aria-label="Increase quantity"
+                >+</button>
+              </div>
+
+              <div class="el-cart-items__price-block">
+                <div class="el-cart-items__price">{{ item.final_line_price | money }}</div>
+                {%- if is_subscribed and item.original_line_price > item.final_line_price -%}
+                  <span class="el-cart-items__price-compare">{{ item.original_line_price | money }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+
+            <div class="el-cart-items__remove-row">
+              <a
+                href="{{ item.url_to_remove }}"
+                class="el-cart-items__remove"
+                data-line-remove
+                aria-label="Remove {{ item.product.title | escape }} from cart"
+              >{{ section.settings.remove_label | escape }}</a>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </form>
+</section>
+
+<script>
+(function () {
+  var section = document.querySelector('.el-cart-items[data-section-id="{{ section.id }}"]');
+  if (!section) return;
+
+  function changeLine(key, qty) {
+    return fetch('{{ routes.cart_change_url }}.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ id: key, quantity: qty })
+    });
+  }
+
+  section.querySelectorAll('.el-cart-items__card').forEach(function (card) {
+    var key = card.dataset.lineKey;
+    var input = card.querySelector('[data-line-qty]');
+    var btnMinus = card.querySelector('[data-stepper="minus"]');
+    var btnPlus  = card.querySelector('[data-stepper="plus"]');
+    var removeLink = card.querySelector('[data-line-remove]');
+
+    function commit(qty) {
+      var value = Math.max(0, Math.min(9, parseInt(qty, 10) || 0));
+      input.value = value;
+      if (value === 0) {
+        card.classList.add('el-cart-items__card--removing');
+      }
+      changeLine(key, value).then(function () {
+        window.location.reload();
+      }).catch(function () {
+        window.location.reload();
+      });
+    }
+
+    if (btnMinus) btnMinus.addEventListener('click', function () {
+      var current = parseInt(input.value, 10) || 1;
+      commit(current - 1);
+    });
+
+    if (btnPlus) btnPlus.addEventListener('click', function () {
+      var current = parseInt(input.value, 10) || 1;
+      commit(current + 1);
+    });
+
+    if (input) input.addEventListener('change', function () {
+      commit(input.value);
+    });
+
+    if (removeLink) removeLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      card.classList.add('el-cart-items__card--removing');
+      commit(0);
+    });
+  });
+
+  section.classList.add('el-cart-items--js-active');
+})();
+</script>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Cart Items",
+  "tag": "section",
+  "class": "section-el-cart-items",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "padding_bottom",      "label": "Padding bottom",       "min": 20, "max": 200, "step": 4,  "unit": "px", "default": 60 },
+    { "type": "range", "id": "container_max_width", "label": "Container max-width",  "min": 720, "max": 1400, "step": 20, "unit": "px", "default": 1100 },
+    { "type": "range", "id": "card_radius",         "label": "Card corner radius",   "min": 0,  "max": 36,  "step": 2,  "unit": "px", "default": 24 },
+    { "type": "range", "id": "card_padding",        "label": "Card inner padding",   "min": 16, "max": 56,  "step": 4,  "unit": "px", "default": 32 },
+
+    { "type": "header", "content": "Item content" },
+    { "type": "text",     "id": "eyebrow_prefix",       "label": "Eyebrow prefix",       "default": "N° 001 Flagship ·" },
+    { "type": "textarea", "id": "description_fallback", "label": "Description fallback", "default": "60 capsules · 30-day supply · 9 actives, 4 patented.", "info": "Used when product has no metafield custom.cart_description." },
+    { "type": "text",     "id": "placeholder_label",    "label": "Placeholder label",    "default": "Cognitive Reserve — bottle", "info": "Shown if line item has no image. Falls back to product title." },
+    { "type": "text",     "id": "remove_label",         "label": "Remove link label",    "default": "Remove" },
+
+    { "type": "header", "content": "Subscription badge" },
+    { "type": "checkbox", "id": "show_subscribed_badge",   "label": "Show subscribed badge", "default": true },
+    { "type": "text",     "id": "subscribed_badge_label",  "label": "Subscribed badge text", "default": "Subscribed" }
+  ],
+  "presets": [
+    {
+      "name": "EL Cart Items",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

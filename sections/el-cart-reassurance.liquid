@@ -1,0 +1,103 @@
+{%- if section.settings.show_section -%}
+
+<style>
+.el-cart-reassurance {
+  /* v3 design tokens */
+  --el-bg: #ffffff;
+  --el-text: #1d1d1f;
+  --el-text-muted: #6e6e73;
+  --el-text-subtle: #86868b;
+  --el-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  background: var(--el-bg);
+  color: var(--el-text);
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-cart-reassurance,
+.el-cart-reassurance__top,
+.el-cart-reassurance__disclaimer {
+  font-family: var(--el-font);
+  font-style: normal;
+}
+
+.el-cart-reassurance *,
+.el-cart-reassurance *::before,
+.el-cart-reassurance *::after { box-sizing: border-box; }
+
+.el-cart-reassurance__shell {
+  max-width: var(--el-cart-reassurance-max, 700px);
+  margin: 0 auto;
+  padding: 0 var(--el-cart-reassurance-pad-x, 40px);
+}
+
+.el-cart-reassurance__top {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--el-text-muted);
+  letter-spacing: var(--el-cart-reassurance-top-ls, 0.04em);
+  line-height: 1.5;
+}
+
+.el-cart-reassurance__disclaimer {
+  margin: 24px auto 0;
+  font-size: 11px;
+  color: var(--el-text-subtle);
+  line-height: 1.6;
+  max-width: 100%;
+}
+
+@media screen and (max-width: 600px) {
+  .el-cart-reassurance { --el-cart-reassurance-pad-x: 24px; padding-top: 60px !important; padding-bottom: 60px !important; }
+  .el-cart-reassurance__top { font-size: 13px; }
+}
+</style>
+
+<section
+  class="el-cart-reassurance"
+  data-section-id="{{ section.id }}"
+  style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; --el-cart-reassurance-max: {{ section.settings.container_max_width }}px; --el-cart-reassurance-top-ls: {{ section.settings.top_text_letter_spacing | divided_by: 100.0 }}em;"
+>
+  <div class="el-cart-reassurance__shell">
+    {%- if section.settings.top_text != blank -%}
+      <p class="el-cart-reassurance__top">{{ section.settings.top_text | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.disclaimer_text != blank -%}
+      <p class="el-cart-reassurance__disclaimer">{{ section.settings.disclaimer_text | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Cart Reassurance",
+  "tag": "section",
+  "class": "section-el-cart-reassurance",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_section", "label": "Show section", "default": true },
+    { "type": "range", "id": "padding_top",        "label": "Padding top",        "min": 32, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom",     "label": "Padding bottom",     "min": 32, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "container_max_width", "label": "Container max-width", "min": 480, "max": 1100, "step": 20, "unit": "px", "default": 700 },
+
+    { "type": "header", "content": "Top text" },
+    { "type": "textarea", "id": "top_text",  "label": "Top text", "default": "Made in the UK · Tested batch by batch · Reviewed by Dr. Clara Whitmore, MRCP, PhD Neuroscience" },
+    { "type": "range",    "id": "top_text_letter_spacing", "label": "Top text letter-spacing", "min": 0, "max": 10, "step": 1, "unit": "‰", "default": 4, "info": "Per-mille of em (4 = 0.04em)." },
+
+    { "type": "header", "content": "Disclaimer" },
+    { "type": "textarea", "id": "disclaimer_text", "label": "Disclaimer", "default": "Food supplement. Not a substitute for a balanced diet and healthy lifestyle. Do not exceed the recommended daily dose." }
+  ],
+  "presets": [
+    {
+      "name": "EL Cart Reassurance",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

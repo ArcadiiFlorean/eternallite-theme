@@ -1,0 +1,138 @@
+<style>
+.el-page-breadcrumbs {
+  /* v3 design tokens — scoped */
+  --el-page-breadcrumbs-bg: #ffffff;
+  --el-page-breadcrumbs-text: #1d1d1f;
+  --el-page-breadcrumbs-text-muted: #6e6e73;
+  --el-page-breadcrumbs-separator: #c2c2c5;
+  --el-page-breadcrumbs-line: #f0f0f1;
+  --el-page-breadcrumbs-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  background: var(--el-page-breadcrumbs-bg);
+  border-bottom: 1px solid var(--el-page-breadcrumbs-line);
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  padding-left: {{ section.settings.padding_horizontal }}px;
+  padding-right: {{ section.settings.padding_horizontal }}px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-page-breadcrumbs *,
+.el-page-breadcrumbs *::before,
+.el-page-breadcrumbs *::after { box-sizing: border-box; }
+
+.el-page-breadcrumbs__nav {
+  max-width: {{ section.settings.container_max_width }}px;
+  margin: 0 auto;
+  font-family: var(--el-page-breadcrumbs-font);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--el-page-breadcrumbs-text-muted);
+}
+
+.el-page-breadcrumbs__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.el-page-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.el-page-breadcrumbs__link {
+  color: var(--el-page-breadcrumbs-text-muted);
+  text-decoration: none;
+  transition: color .15s ease;
+}
+
+.el-page-breadcrumbs__link:hover {
+  color: var(--el-page-breadcrumbs-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.el-page-breadcrumbs__separator {
+  color: var(--el-page-breadcrumbs-separator);
+  margin: 0 10px;
+  user-select: none;
+}
+
+.el-page-breadcrumbs__current {
+  color: var(--el-page-breadcrumbs-text);
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .el-page-breadcrumbs__nav { font-size: 12px; }
+  .el-page-breadcrumbs__separator { margin: 0 8px; }
+}
+</style>
+
+<nav class="el-page-breadcrumbs" aria-label="Breadcrumb">
+  <div class="el-page-breadcrumbs__nav">
+    <ol class="el-page-breadcrumbs__list">
+      <li class="el-page-breadcrumbs__item">
+        <a class="el-page-breadcrumbs__link" href="{{ routes.root_url }}">{{ section.settings.home_label }}</a>
+      </li>
+
+      {%- if section.settings.parent_label != blank -%}
+        <li class="el-page-breadcrumbs__item" aria-hidden="true">
+          <span class="el-page-breadcrumbs__separator">{{ section.settings.separator }}</span>
+        </li>
+        <li class="el-page-breadcrumbs__item">
+          {%- if section.settings.parent_url != blank -%}
+            <a class="el-page-breadcrumbs__link" href="{{ section.settings.parent_url }}">{{ section.settings.parent_label }}</a>
+          {%- else -%}
+            <span class="el-page-breadcrumbs__link">{{ section.settings.parent_label }}</span>
+          {%- endif -%}
+        </li>
+      {%- endif -%}
+
+      <li class="el-page-breadcrumbs__item" aria-hidden="true">
+        <span class="el-page-breadcrumbs__separator">{{ section.settings.separator }}</span>
+      </li>
+      <li class="el-page-breadcrumbs__item" aria-current="page">
+        <span class="el-page-breadcrumbs__current">
+          {%- if page.title != blank -%}
+            {{ page.title }}
+          {%- else -%}
+            {{ template.name | capitalize }}
+          {%- endif -%}
+        </span>
+      </li>
+    </ol>
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "EL Page Breadcrumbs",
+  "tag": "section",
+  "class": "section-el-page-breadcrumbs",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "padding_top",        "label": "Padding top",        "min": 0,  "max": 80,  "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom",     "label": "Padding bottom",     "min": 0,  "max": 80,  "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_horizontal", "label": "Padding horizontal", "min": 16, "max": 80,  "step": 2, "unit": "px", "default": 40 },
+    { "type": "range", "id": "container_max_width","label": "Container max width","min": 960,"max": 1600,"step": 20,"unit": "px","default": 1440 },
+
+    { "type": "header", "content": "Labels" },
+    { "type": "text", "id": "home_label",   "label": "Home label", "default": "Home" },
+    { "type": "text", "id": "separator",    "label": "Separator",  "default": "/" },
+
+    { "type": "header", "content": "Optional parent level" },
+    { "type": "text", "id": "parent_label", "label": "Parent label", "info": "Optional. If set, renders Home / parent / page.title." },
+    { "type": "url",  "id": "parent_url",   "label": "Parent URL" }
+  ],
+  "presets": [
+    { "name": "EL Page Breadcrumbs" }
+  ]
+}
+{% endschema %}

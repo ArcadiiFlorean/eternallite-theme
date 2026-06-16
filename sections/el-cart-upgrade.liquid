@@ -1,0 +1,376 @@
+{%- if cart.item_count > 0 -%}
+
+{%- liquid
+  assign is_subscribed = false
+  for item in cart.items
+    if item.selling_plan_allocation
+      assign is_subscribed = true
+      break
+    endif
+  endfor
+-%}
+
+<style>
+.el-cart-upgrade {
+  /* v3 design tokens */
+  --el-bg: #ffffff;
+  --el-strip-bg: #f5f5f7;
+  --el-text: #1d1d1f;
+  --el-text-muted: #6e6e73;
+  --el-border-soft: #d2d2d7;
+  --el-accent: #c9a961;
+  --el-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  margin-top: var(--el-cart-upgrade-mt, 80px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-cart-upgrade,
+.el-cart-upgrade__eyebrow,
+.el-cart-upgrade__title,
+.el-cart-upgrade__subline,
+.el-cart-upgrade__pill,
+.el-cart-upgrade__savings,
+.el-cart-upgrade__switch {
+  font-family: var(--el-font);
+  font-style: normal;
+}
+
+.el-cart-upgrade *,
+.el-cart-upgrade *::before,
+.el-cart-upgrade *::after { box-sizing: border-box; }
+
+/* ---- Strip (full bleed, no radius) ---- */
+.el-cart-upgrade__strip {
+  background: var(--el-cart-upgrade-bg, #f5f5f7);
+  padding: var(--el-cart-upgrade-pad-y, 48px) var(--el-cart-upgrade-pad-x, 40px);
+}
+
+.el-cart-upgrade__shell {
+  max-width: var(--el-cart-upgrade-max, 1100px);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ---- Left ---- */
+.el-cart-upgrade__left {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.el-cart-upgrade__eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-accent);
+  letter-spacing: -0.005em;
+}
+
+.el-cart-upgrade__title {
+  margin: 10px 0 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--el-text);
+}
+
+.el-cart-upgrade__subline {
+  margin: 12px 0 0;
+  max-width: 480px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--el-text-muted);
+}
+
+/* ---- Right ---- */
+.el-cart-upgrade__right {
+  flex: 1 1 360px;
+  max-width: 420px;
+  min-width: 0;
+}
+
+.el-cart-upgrade__pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.el-cart-upgrade__pill {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--el-border-soft);
+  background: var(--el-bg);
+  color: var(--el-text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-family: var(--el-font);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.el-cart-upgrade__pill:hover { border-color: var(--el-text); }
+
+.el-cart-upgrade__pill[aria-pressed="true"] {
+  background: var(--el-text);
+  color: var(--el-bg);
+  border-color: var(--el-text);
+}
+
+.el-cart-upgrade__savings {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--el-text-muted);
+}
+
+.el-cart-upgrade__switch {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--el-text);
+  background: transparent;
+  color: var(--el-text);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  font-family: var(--el-font);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.el-cart-upgrade__switch:hover {
+  background: var(--el-text);
+  color: var(--el-bg);
+}
+
+.el-cart-upgrade__switch svg { display: block; width: 12px; height: 12px; }
+.el-cart-upgrade__switch[disabled] { opacity: 0.5; cursor: wait; }
+
+/* ---- Responsive ---- */
+@media screen and (max-width: 900px) {
+  .el-cart-upgrade { margin-top: 60px; }
+  .el-cart-upgrade__strip { padding: 36px 24px; }
+  .el-cart-upgrade__shell { flex-direction: column; align-items: stretch; gap: 24px; }
+  .el-cart-upgrade__title { font-size: 26px; }
+}
+
+@media screen and (max-width: 600px) {
+  .el-cart-upgrade__strip { padding: 28px 20px; }
+  .el-cart-upgrade__title { font-size: 22px; }
+  .el-cart-upgrade__subline { font-size: 14px; }
+  .el-cart-upgrade__switch { width: 100%; justify-content: center; }
+}
+</style>
+
+<section
+  class="el-cart-upgrade{% if is_subscribed %} el-cart-upgrade--is-subscribed{% endif %}"
+  data-section-id="{{ section.id }}"
+  data-is-subscribed="{{ is_subscribed }}"
+  style="--el-cart-upgrade-mt: {{ section.settings.section_margin_top }}px; --el-cart-upgrade-bg: {{ section.settings.section_bg }}; --el-cart-upgrade-pad-y: {{ section.settings.padding_top }}px; --el-cart-upgrade-pad-x: 40px; --el-cart-upgrade-max: {{ section.settings.container_max_width }}px;"
+>
+  <div class="el-cart-upgrade__strip">
+    <div class="el-cart-upgrade__shell">
+
+      <div class="el-cart-upgrade__left">
+        {%- if is_subscribed -%}
+          {%- if section.settings.eyebrow_subscribed != blank -%}
+            <p class="el-cart-upgrade__eyebrow">{{ section.settings.eyebrow_subscribed | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading_subscribed != blank -%}
+            <h3 class="el-cart-upgrade__title">{{ section.settings.heading_subscribed | escape }}</h3>
+          {%- endif -%}
+          {%- if section.settings.subline_subscribed != blank -%}
+            <p class="el-cart-upgrade__subline">{{ section.settings.subline_subscribed | escape }}</p>
+          {%- endif -%}
+        {%- else -%}
+          {%- if section.settings.eyebrow_default != blank -%}
+            <p class="el-cart-upgrade__eyebrow">{{ section.settings.eyebrow_default | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading_default != blank -%}
+            <h3 class="el-cart-upgrade__title">{{ section.settings.heading_default | escape }}</h3>
+          {%- endif -%}
+          {%- if section.settings.subline_default != blank -%}
+            <p class="el-cart-upgrade__subline">{{ section.settings.subline_default | escape }}</p>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+
+      <div class="el-cart-upgrade__right">
+        {%- if section.blocks.size > 0 -%}
+          <div class="el-cart-upgrade__pills" role="group" aria-label="Delivery cadence">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'cadence_pill' -%}
+                {%- assign is_default = block.settings.is_default_selected -%}
+                <button
+                  type="button"
+                  class="el-cart-upgrade__pill"
+                  data-cadence-pill
+                  data-selling-plan-id="{{ block.settings.selling_plan_id | escape }}"
+                  data-cadence-label="{{ block.settings.label | escape }}"
+                  aria-pressed="{% if is_default %}true{% else %}false{% endif %}"
+                  {{ block.shopify_attributes }}
+                >{{ block.settings.label | escape }}</button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.savings_note != blank -%}
+          <p class="el-cart-upgrade__savings">{{ section.settings.savings_note | escape }}</p>
+        {%- endif -%}
+
+        {%- liquid
+          if is_subscribed
+            assign switch_label = section.settings.cta_to_onetime
+          else
+            assign switch_label = section.settings.cta_to_subscribe
+          endif
+        -%}
+        {%- if switch_label != blank -%}
+          <button
+            type="button"
+            class="el-cart-upgrade__switch"
+            data-cart-switch
+            aria-label="{{ switch_label | escape }}"
+          >
+            <span class="el-cart-upgrade__switch-label">{{ switch_label | escape }}</span>
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7h8M7 3l4 4-4 4"/>
+            </svg>
+          </button>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var section = document.querySelector('.el-cart-upgrade[data-section-id="{{ section.id }}"]');
+  if (!section) return;
+
+  var isSubscribed = section.dataset.isSubscribed === 'true';
+  var pills = section.querySelectorAll('[data-cadence-pill]');
+  var switchBtn = section.querySelector('[data-cart-switch]');
+
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      pills.forEach(function (other) { other.setAttribute('aria-pressed', 'false'); });
+      pill.setAttribute('aria-pressed', 'true');
+    });
+  });
+
+  function getSelectedPlanId() {
+    var active = section.querySelector('[data-cadence-pill][aria-pressed="true"]');
+    if (!active) return '';
+    return active.dataset.sellingPlanId || '';
+  }
+
+  function changeLine(key, qty, sellingPlanId) {
+    var body = { id: key, quantity: qty };
+    if (sellingPlanId) body.selling_plan = sellingPlanId;
+    else body.selling_plan = null;
+    return fetch('{{ routes.cart_change_url }}.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(body)
+    });
+  }
+
+  if (switchBtn) {
+    switchBtn.addEventListener('click', function () {
+      var targetPlanId = isSubscribed ? '' : getSelectedPlanId();
+      if (!isSubscribed && !targetPlanId) {
+        alert('Please pick a delivery cadence before switching to subscription.');
+        return;
+      }
+      switchBtn.setAttribute('disabled', 'disabled');
+
+      fetch('{{ routes.cart_url }}.js', { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (cart) {
+          var ops = (cart.items || []).map(function (item) {
+            return changeLine(item.key, item.quantity, targetPlanId);
+          });
+          return Promise.all(ops);
+        })
+        .then(function () { window.location.reload(); })
+        .catch(function () { window.location.reload(); });
+    });
+  }
+
+  section.classList.add('el-cart-upgrade--js-active');
+})();
+</script>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Cart Upgrade",
+  "tag": "section",
+  "class": "section-el-cart-upgrade",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "color", "id": "section_bg", "label": "Strip background", "default": "#f5f5f7" },
+    { "type": "range", "id": "section_margin_top", "label": "Section margin top", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_top",        "label": "Strip padding (vertical)", "min": 16, "max": 96, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom",     "label": "Strip padding bottom (matches top)", "min": 16, "max": 96, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "container_max_width", "label": "Container max-width", "min": 720, "max": 1400, "step": 20, "unit": "px", "default": 1100 },
+
+    { "type": "header", "content": "Default state (no subscription yet)" },
+    { "type": "text",     "id": "eyebrow_default", "label": "Eyebrow", "default": "Make it a ritual." },
+    { "type": "text",     "id": "heading_default", "label": "Heading", "default": "Subscribe & save 15%." },
+    { "type": "textarea", "id": "subline_default", "label": "Subline", "default": "£33.99 every 30 days · cancel or pause from your account · free UK delivery on every shipment." },
+    { "type": "text",     "id": "cta_to_subscribe", "label": "Switch button label (to subscribe)", "default": "Switch to subscription" },
+
+    { "type": "header", "content": "Subscribed state (cart already on subscription)" },
+    { "type": "text",     "id": "eyebrow_subscribed", "label": "Eyebrow", "default": "You're on subscription." },
+    { "type": "text",     "id": "heading_subscribed", "label": "Heading", "default": "You're on subscription." },
+    { "type": "textarea", "id": "subline_subscribed", "label": "Subline", "default": "£33.99 every 30 days · pause or cancel from your account · free UK delivery." },
+    { "type": "text",     "id": "cta_to_onetime",     "label": "Switch button label (to one-time)", "default": "Switch to one-time" },
+
+    { "type": "header", "content": "Savings note" },
+    { "type": "text", "id": "savings_note", "label": "Note below cadence pills", "default": "You'll save £6/mo on the delivery cadence you choose." }
+  ],
+  "blocks": [
+    {
+      "type": "cadence_pill",
+      "name": "Cadence pill",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Pill label", "default": "Monthly" },
+        { "type": "text", "id": "selling_plan_id", "label": "Shopify selling plan ID", "info": "Numeric selling-plan ID from Shopify. Leave empty to make this pill decorative only." },
+        { "type": "checkbox", "id": "is_default_selected", "label": "Selected by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Cart Upgrade",
+      "blocks": [
+        { "type": "cadence_pill", "settings": { "label": "Monthly",         "is_default_selected": true } },
+        { "type": "cadence_pill", "settings": { "label": "Every 6 weeks" } },
+        { "type": "cadence_pill", "settings": { "label": "Every 2 months" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

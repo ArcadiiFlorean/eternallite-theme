@@ -1,0 +1,43 @@
+{
+  "sections": {
+    "cart-hero": {
+      "type": "el-cart-hero",
+      "settings": {}
+    },
+    "cart-items": {
+      "type": "el-cart-items",
+      "settings": {}
+    },
+    "cart-upgrade": {
+      "type": "el-cart-upgrade",
+      "blocks": {
+        "cad_1": { "type": "cadence_pill", "settings": { "label": "Monthly",         "is_default_selected": true } },
+        "cad_2": { "type": "cadence_pill", "settings": { "label": "Every 6 weeks" } },
+        "cad_3": { "type": "cadence_pill", "settings": { "label": "Every 2 months" } }
+      },
+      "block_order": [ "cad_1", "cad_2", "cad_3" ],
+      "settings": {}
+    },
+    "cart-summary": {
+      "type": "el-cart-summary",
+      "blocks": {
+        "ship_1": { "type": "ship_item", "settings": { "icon": "truck",   "title": "Free UK delivery", "body": "Tracked. 1–2 working days." } },
+        "ship_2": { "type": "ship_item", "settings": { "icon": "shield",  "title": "30-day promise",   "body": "Returns, no questions, on first bottle." } },
+        "ship_3": { "type": "ship_item", "settings": { "icon": "compass", "title": "Cancel anytime",   "body": "No locks. No fees. Just consistency." } }
+      },
+      "block_order": [ "ship_1", "ship_2", "ship_3" ],
+      "settings": {}
+    },
+    "cart-reassurance": {
+      "type": "el-cart-reassurance",
+      "settings": {}
+    }
+  },
+  "order": [
+    "cart-hero",
+    "cart-items",
+    "cart-upgrade",
+    "cart-summary",
+    "cart-reassurance"
+  ]
+}

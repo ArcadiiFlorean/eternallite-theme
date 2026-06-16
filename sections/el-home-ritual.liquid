@@ -1,0 +1,668 @@
+{%- if section.settings.show_section -%}
+
+{%- liquid
+  assign ritual_product = section.settings.ritual_product
+  assign discount_percent = section.settings.subscribe_discount_percent | default: 5
+
+  if ritual_product != blank
+    assign onetime_price = ritual_product.price
+    assign discount_decimal = discount_percent | times: 0.01
+    assign subscribe_amount = onetime_price | times: discount_decimal
+    assign subscribe_price = onetime_price | minus: subscribe_amount
+  else
+    assign onetime_price = 3999
+    assign subscribe_price = 3399
+  endif
+-%}
+
+<style>
+.el-home-ritual {
+  /* v3 design tokens — scoped to el-home-* family */
+  --el-home-bg: #ffffff;
+  --el-home-surface: #f5f5f7;
+  --el-home-cream: #ece8df;
+  --el-home-dark: #1d1d1f;
+  --el-home-text: #1d1d1f;
+  --el-home-text-muted: #6e6e73;
+  --el-home-text-subtle: #86868b;
+  --el-home-accent: #c9a961;
+  --el-home-border: #e8e8ea;
+  --el-home-card-border: #d2d2d7;
+  --el-home-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --el-home-max-width: 1440px;
+  --el-home-gutter: 40px;
+
+  color: var(--el-home-text);
+  padding-top: var(--el-home-ritual-pad-top, 220px);
+  padding-bottom: var(--el-home-ritual-pad-bottom, 220px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-home-ritual--bg-white   { background: var(--el-home-bg); }
+.el-home-ritual--bg-surface { background: var(--el-home-surface); }
+.el-home-ritual--bg-cream   { background: var(--el-home-cream); }
+
+.el-home-ritual,
+.el-home-ritual__eyebrow,
+.el-home-ritual__title,
+.el-home-ritual__title-muted,
+.el-home-ritual__body,
+.el-home-ritual__plan-label,
+.el-home-ritual__plan-price,
+.el-home-ritual__plan-sub,
+.el-home-ritual__plan-suffix,
+.el-home-ritual__plan-badge,
+.el-home-ritual__cta,
+.el-home-ritual__placeholder-eyebrow,
+.el-home-ritual__placeholder-label,
+.el-home-ritual__placeholder-note,
+.el-home-ritual__placeholder-format {
+  font-family: var(--el-home-font);
+  font-style: normal;
+}
+
+.el-home-ritual *,
+.el-home-ritual *::before,
+.el-home-ritual *::after { box-sizing: border-box; }
+
+/* ---- Shell + grid ---- */
+.el-home-ritual__shell {
+  max-width: var(--el-home-max-width);
+  margin: 0 auto;
+  padding: 0 var(--el-home-gutter);
+}
+
+.el-home-ritual__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ---- Media frame ---- */
+.el-home-ritual__media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.el-home-ritual__media--cream { background: var(--el-home-cream); color: var(--el-home-text); }
+.el-home-ritual__media--light { background: var(--el-home-surface); color: var(--el-home-text); }
+.el-home-ritual__media--dark  { background: var(--el-home-dark); color: var(--el-home-bg); }
+
+.el-home-ritual__media--ratio-portrait  { aspect-ratio: 4 / 5; }
+.el-home-ritual__media--ratio-landscape { aspect-ratio: 16 / 9; }
+.el-home-ritual__media--ratio-square    { aspect-ratio: 1 / 1; }
+
+.el-home-ritual__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Placeholder (matches Placeholder from pdp-chrome.jsx) ---- */
+.el-home-ritual__placeholder {
+  position: absolute;
+  inset: 0;
+}
+
+.el-home-ritual__placeholder-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(29, 29, 31, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 29, 31, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.el-home-ritual__media--dark .el-home-ritual__placeholder-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+.el-home-ritual__placeholder-tick {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0.6;
+}
+.el-home-ritual__placeholder-tick--tl { top: 20px; left: 20px;
+  border-top: 1px solid var(--el-home-text-muted);
+  border-left: 1px solid var(--el-home-text-muted); }
+.el-home-ritual__placeholder-tick--tr { top: 20px; right: 20px;
+  border-top: 1px solid var(--el-home-text-muted);
+  border-right: 1px solid var(--el-home-text-muted); }
+.el-home-ritual__placeholder-tick--bl { bottom: 20px; left: 20px;
+  border-bottom: 1px solid var(--el-home-text-muted);
+  border-left: 1px solid var(--el-home-text-muted); }
+.el-home-ritual__placeholder-tick--br { bottom: 20px; right: 20px;
+  border-bottom: 1px solid var(--el-home-text-muted);
+  border-right: 1px solid var(--el-home-text-muted); }
+
+.el-home-ritual__media--dark .el-home-ritual__placeholder-tick { border-color: rgba(255, 255, 255, 0.5); }
+
+.el-home-ritual__placeholder-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 0 16px;
+  width: 100%;
+}
+
+.el-home-ritual__placeholder-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--el-home-text-muted);
+  margin-bottom: 14px;
+}
+
+.el-home-ritual__placeholder-label {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.25;
+}
+
+.el-home-ritual__placeholder-note {
+  font-size: 13px;
+  color: var(--el-home-text-muted);
+  margin: 12px auto 0;
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+.el-home-ritual__placeholder-format {
+  position: absolute;
+  left: 20px;
+  bottom: 14px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--el-home-text-muted);
+}
+
+/* ---- Content column ---- */
+.el-home-ritual__content { min-width: 0; }
+
+.el-home-ritual__eyebrow {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--el-home-text-muted);
+}
+
+.el-home-ritual__title {
+  margin: 0;
+  font-size: var(--el-home-ritual-title-size, 72px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: var(--el-home-ritual-title-max, 560px);
+  color: var(--el-home-text);
+}
+
+.el-home-ritual__title-muted { color: var(--el-home-text-muted); }
+
+.el-home-ritual__body {
+  margin: 32px 0 0;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--el-home-text-muted);
+  max-width: var(--el-home-ritual-body-max, 540px);
+}
+
+/* ---- Plan card ---- */
+.el-home-ritual__plans {
+  margin-top: 40px;
+  border: 1px solid var(--el-home-border);
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 520px;
+  background: var(--el-home-bg);
+}
+
+.el-home-ritual__plans-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.el-home-ritual__plan {
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+  user-select: none;
+  background: var(--el-home-bg);
+  color: var(--el-home-text);
+  border: 1px solid var(--el-home-border);
+  border-radius: 16px;
+  padding: 32px 24px;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.el-home-ritual__plan:hover {
+  border-color: var(--el-home-text);
+}
+
+.el-home-ritual__plan:focus-visible {
+  outline: 2px solid var(--el-home-accent);
+  outline-offset: 2px;
+}
+
+.el-home-ritual__plan.is-active {
+  background: var(--el-home-dark);
+  color: var(--el-home-bg);
+  border-color: var(--el-home-dark);
+}
+
+.el-home-ritual__plan-badge {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--el-home-accent);
+  letter-spacing: 0.14em;
+}
+
+.el-home-ritual__plan-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--el-home-text-muted);
+  transition: color 0.2s ease;
+}
+
+.el-home-ritual__plan.is-active .el-home-ritual__plan-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+
+.el-home-ritual__plan-price {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 6px;
+  line-height: 1;
+}
+
+.el-home-ritual__plan-suffix {
+  font-size: 14px;
+  font-weight: 500;
+  margin-left: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.el-home-ritual__plan.is-active .el-home-ritual__plan-suffix {
+  opacity: 0.6;
+}
+
+.el-home-ritual__plan-sub {
+  font-size: 12px;
+  color: var(--el-home-text-muted);
+  margin-top: 4px;
+  transition: color 0.2s ease;
+}
+
+.el-home-ritual__plan.is-active .el-home-ritual__plan-sub {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---- CTA ---- */
+.el-home-ritual__cta-wrap { margin-top: 20px; }
+
+.el-home-ritual__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 60px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 999px;
+  background: var(--el-home-dark);
+  color: var(--el-home-bg);
+  font-family: var(--el-home-font);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.el-home-ritual__cta:hover { background: #2a2a2e; }
+
+/* ---- Responsive ---- */
+@media screen and (max-width: 1100px) {
+  .el-home-ritual { --el-home-gutter: 30px; }
+  .el-home-ritual__grid { gap: 60px; }
+  .el-home-ritual__title { font-size: clamp(48px, 6vw, 64px) !important; }
+}
+
+@media screen and (max-width: 900px) {
+  .el-home-ritual__grid { grid-template-columns: 1fr; gap: 48px; }
+  .el-home-ritual__title { font-size: clamp(40px, 8vw, 56px) !important; max-width: none !important; }
+  .el-home-ritual__body { font-size: 17px; }
+  .el-home-ritual__plans { max-width: none; }
+}
+
+@media screen and (max-width: 600px) {
+  .el-home-ritual { --el-home-gutter: 20px; }
+  .el-home-ritual__grid { gap: 40px; }
+  .el-home-ritual__title { font-size: clamp(32px, 10vw, 44px) !important; }
+  .el-home-ritual__body { margin-top: 24px; font-size: 16px; }
+  .el-home-ritual__plans-grid { grid-template-columns: 1fr; }
+  .el-home-ritual__plan-price { font-size: 24px; }
+  .el-home-ritual__cta { height: 56px; font-size: 15px; }
+}
+</style>
+
+<section
+  class="el-home-ritual el-home-ritual--bg-{{ section.settings.section_bg }}"
+  aria-labelledby="el-home-ritual-title-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  style="--el-home-ritual-pad-top: {{ section.settings.padding_top }}px; --el-home-ritual-pad-bottom: {{ section.settings.padding_bottom }}px; --el-home-ritual-title-size: {{ section.settings.heading_size }}px; --el-home-ritual-title-max: {{ section.settings.heading_max }}px; --el-home-ritual-body-max: {{ section.settings.body_max }}px;"
+>
+  <div class="el-home-ritual__shell">
+    <div class="el-home-ritual__grid">
+
+      {%- liquid
+        assign img_alt = section.settings.image_alt
+        if img_alt == blank
+          assign img_alt = section.settings.placeholder_label
+        endif
+      -%}
+
+      <div
+        class="el-home-ritual__media el-home-ritual__media--{{ section.settings.image_tone }} el-home-ritual__media--ratio-{{ section.settings.image_format }}"
+        style="border-radius: {{ section.settings.image_rounded }}px;"
+      >
+        {%- if section.settings.image != blank -%}
+          <img
+            class="el-home-ritual__image"
+            src="{{ section.settings.image | image_url: width: 1600 }}"
+            srcset="{{ section.settings.image | image_url: width: 600 }} 600w, {{ section.settings.image | image_url: width: 900 }} 900w, {{ section.settings.image | image_url: width: 1200 }} 1200w, {{ section.settings.image | image_url: width: 1600 }} 1600w"
+            sizes="(max-width: 900px) 100vw, 50vw"
+            alt="{{ img_alt | escape }}"
+            width="{{ section.settings.image.width }}"
+            height="{{ section.settings.image.height }}"
+            loading="lazy"
+            decoding="async"
+          >
+        {%- else -%}
+          <div class="el-home-ritual__placeholder" aria-label="Image placeholder: {{ section.settings.placeholder_label | escape }}">
+            <div class="el-home-ritual__placeholder-grid" aria-hidden="true"></div>
+            <span class="el-home-ritual__placeholder-tick el-home-ritual__placeholder-tick--tl" aria-hidden="true"></span>
+            <span class="el-home-ritual__placeholder-tick el-home-ritual__placeholder-tick--tr" aria-hidden="true"></span>
+            <span class="el-home-ritual__placeholder-tick el-home-ritual__placeholder-tick--bl" aria-hidden="true"></span>
+            <span class="el-home-ritual__placeholder-tick el-home-ritual__placeholder-tick--br" aria-hidden="true"></span>
+            <div class="el-home-ritual__placeholder-center">
+              <div class="el-home-ritual__placeholder-eyebrow">Image placeholder</div>
+              {%- if section.settings.placeholder_label != blank -%}
+                <div class="el-home-ritual__placeholder-label">{{ section.settings.placeholder_label | escape }}</div>
+              {%- endif -%}
+              {%- if section.settings.placeholder_note != blank -%}
+                <div class="el-home-ritual__placeholder-note">{{ section.settings.placeholder_note | escape }}</div>
+              {%- endif -%}
+            </div>
+            <div class="el-home-ritual__placeholder-format" aria-hidden="true">
+              [ Format ·
+              {%- case section.settings.image_format -%}
+                {%- when 'portrait' -%} Portrait 4:5
+                {%- when 'landscape' -%} Landscape 16:9
+                {%- when 'square' -%} Square 1:1
+              {%- endcase -%}
+              ]
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="el-home-ritual__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="el-home-ritual__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading_lead != blank or section.settings.heading_muted != blank -%}
+          <h2 class="el-home-ritual__title" id="el-home-ritual-title-{{ section.id }}">
+            {%- if section.settings.heading_lead != blank -%}
+              <span class="el-home-ritual__title-lead">{{ section.settings.heading_lead | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.heading_muted != blank -%}
+              <span class="el-home-ritual__title-muted"> {{ section.settings.heading_muted | escape }}</span>
+            {%- endif -%}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.body_paragraph != blank -%}
+          <p class="el-home-ritual__body">{{ section.settings.body_paragraph | escape }}</p>
+        {%- endif -%}
+
+        <div class="el-home-ritual__plans">
+          <div class="el-home-ritual__plans-grid" role="radiogroup" aria-label="Purchase plan">
+
+            <div
+              class="el-home-ritual__plan el-home-ritual__plan--onetime"
+              role="radio"
+              aria-checked="false"
+              tabindex="0"
+              data-el-ritual-plan="onetime"
+            >
+              {%- if section.settings.plan_one_label != blank -%}
+                <div class="el-home-ritual__plan-label">{{ section.settings.plan_one_label | escape }}</div>
+              {%- endif -%}
+              {%- if ritual_product -%}
+                <div class="el-home-ritual__plan-price">{{ onetime_price | money }}</div>
+              {%- else -%}
+                <div class="el-home-ritual__plan-price">£39.99</div>
+                {%- comment -%} Default fallback. Set product in Theme Customize. {%- endcomment -%}
+              {%- endif -%}
+              {%- if section.settings.plan_one_sub != blank -%}
+                <div class="el-home-ritual__plan-sub">{{ section.settings.plan_one_sub | escape }}</div>
+              {%- endif -%}
+            </div>
+
+            <div
+              class="el-home-ritual__plan el-home-ritual__plan--subscribe is-active"
+              role="radio"
+              aria-checked="true"
+              tabindex="0"
+              data-el-ritual-plan="subscribe"
+            >
+              {%- if section.settings.plan_sub_badge != blank -%}
+                <div class="el-home-ritual__plan-badge">{{ section.settings.plan_sub_badge | escape }}</div>
+              {%- endif -%}
+              {%- if section.settings.plan_sub_label != blank -%}
+                <div class="el-home-ritual__plan-label">{{ section.settings.plan_sub_label | escape }}</div>
+              {%- endif -%}
+              {%- if ritual_product -%}
+                <div class="el-home-ritual__plan-price">
+                  {{ subscribe_price | money }}
+                  {%- if section.settings.plan_sub_price_suffix != blank -%}
+                    <span class="el-home-ritual__plan-suffix">{{ section.settings.plan_sub_price_suffix | escape }}</span>
+                  {%- endif -%}
+                </div>
+              {%- else -%}
+                <div class="el-home-ritual__plan-price">£33.99<span class="el-home-ritual__plan-suffix">/mo</span></div>
+                {%- comment -%} Default fallback. Set product in Theme Customize. {%- endcomment -%}
+              {%- endif -%}
+              <div class="el-home-ritual__plan-sub">Save {{ discount_percent }}% · pause or cancel any time</div>
+            </div>
+
+          </div>
+
+          {%- if section.settings.cta_label != blank -%}
+            {%- liquid
+              assign onetime_href   = section.settings.cta_link_onetime   | default: section.settings.cta_link
+              assign subscribe_href = section.settings.cta_link_subscribe | default: section.settings.cta_link
+              assign initial_href   = subscribe_href | default: onetime_href
+            -%}
+            <div class="el-home-ritual__cta-wrap">
+              {%- if initial_href != blank -%}
+                <a
+                  href="{{ initial_href }}"
+                  class="el-home-ritual__cta"
+                  data-el-ritual-cta
+                  data-href-onetime="{{ onetime_href }}"
+                  data-href-subscribe="{{ subscribe_href }}"
+                >{{ section.settings.cta_label | escape }}</a>
+              {%- else -%}
+                <button
+                  type="button"
+                  class="el-home-ritual__cta"
+                  data-el-ritual-cta
+                  data-href-onetime=""
+                  data-href-subscribe=""
+                >{{ section.settings.cta_label | escape }}</button>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- endif -%}
+
+<script>
+(function() {
+  var sections = document.querySelectorAll('[data-section-id]');
+  sections.forEach(function(section) {
+    var grid = section.querySelector('.el-home-ritual__plans-grid');
+    if (!grid) return;
+
+    var cards = grid.querySelectorAll('[data-el-ritual-plan]');
+    var cta = section.querySelector('[data-el-ritual-cta]');
+
+    function setActive(plan) {
+      cards.forEach(function(card) {
+        var isThis = card.getAttribute('data-el-ritual-plan') === plan;
+        card.classList.toggle('is-active', isThis);
+        card.setAttribute('aria-checked', isThis ? 'true' : 'false');
+      });
+      if (cta) {
+        var newHref = cta.getAttribute('data-href-' + plan);
+        if (newHref) cta.setAttribute('href', newHref);
+      }
+    }
+
+    cards.forEach(function(card) {
+      card.addEventListener('click', function() {
+        setActive(card.getAttribute('data-el-ritual-plan'));
+      });
+      card.addEventListener('keydown', function(e) {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          setActive(card.getAttribute('data-el-ritual-plan'));
+        }
+      });
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "EL Home Ritual",
+  "tag": "section",
+  "class": "section-el-home-ritual",
+  "settings": [
+    { "type": "header", "content": "Product" },
+    { "type": "product", "id": "ritual_product", "label": "Product", "info": "Select the product whose price will be displayed in the One-time and Subscribe options." },
+    { "type": "range", "id": "subscribe_discount_percent", "label": "Subscribe & Save discount", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 5, "info": "Discount percentage shown on the Subscribe option. For visual display only — actual cart subscription discount is controlled by your subscription app's selling plan." },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_section", "label": "Show section", "default": true },
+    {
+      "type": "select",
+      "id": "section_bg",
+      "label": "Section background",
+      "options": [
+        { "value": "white",   "label": "White" },
+        { "value": "surface", "label": "Surface (soft grey)" },
+        { "value": "cream",   "label": "Cream" }
+      ],
+      "default": "white"
+    },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 80, "max": 280, "step": 4, "unit": "px", "default": 220 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 80, "max": 280, "step": 4, "unit": "px", "default": 220 },
+
+    { "type": "header", "content": "Intro" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "A ritual, not a quick fix." },
+    { "type": "text", "id": "heading_lead", "label": "Heading — lead", "default": "Take it every morning." },
+    { "type": "text", "id": "heading_muted", "label": "Heading — muted", "default": "For life." },
+    { "type": "range", "id": "heading_size", "label": "Heading size", "min": 48, "max": 96, "step": 2, "unit": "px", "default": 72 },
+    { "type": "range", "id": "heading_max", "label": "Heading max-width", "min": 320, "max": 720, "step": 10, "unit": "px", "default": 560 },
+
+    { "type": "header", "content": "Body paragraph" },
+    { "type": "textarea", "id": "body_paragraph", "label": "Paragraph", "default": "Supplementation isn't pharmacology; it's compounding. The difference is cumulative, which is why Cognitive Reserve is priced and designed to be taken every day, indefinitely." },
+    { "type": "range", "id": "body_max", "label": "Paragraph max-width", "min": 320, "max": 720, "step": 10, "unit": "px", "default": 540 },
+
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Image (portrait 4:5 recommended)" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "info": "Falls back to placeholder label if empty." },
+    {
+      "type": "select",
+      "id": "image_format",
+      "label": "Image aspect ratio",
+      "options": [
+        { "value": "portrait",  "label": "Portrait 4:5" },
+        { "value": "landscape", "label": "Landscape 16:9" },
+        { "value": "square",    "label": "Square 1:1" }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "select",
+      "id": "image_tone",
+      "label": "Placeholder / frame tone",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "light", "label": "Light grey" },
+        { "value": "dark",  "label": "Dark" }
+      ],
+      "default": "cream"
+    },
+    { "type": "range", "id": "image_rounded", "label": "Image corner radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 24 },
+    { "type": "text", "id": "placeholder_label", "label": "Placeholder label (shown if no image)", "default": "A daily ritual, captured" },
+    { "type": "textarea", "id": "placeholder_note", "label": "Placeholder note (shown if no image)", "default": "Overhead hand + capsules + water glass, shot from above." },
+
+    { "type": "header", "content": "Plan — One-time" },
+    { "type": "text", "id": "plan_one_label", "label": "Label", "default": "One-time" },
+    { "type": "text", "id": "plan_one_sub",   "label": "Subtext", "default": "30-day supply" },
+
+    { "type": "header", "content": "Plan — Subscribe" },
+    { "type": "text", "id": "plan_sub_badge", "label": "Badge", "default": "BEST VALUE" },
+    { "type": "text", "id": "plan_sub_label", "label": "Label", "default": "Subscribe" },
+    { "type": "text", "id": "plan_sub_price_suffix", "label": "Price suffix", "default": "/mo" },
+
+    { "type": "header", "content": "CTA" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Start Your Daily Ritual" },
+    { "type": "url", "id": "cta_link_onetime",   "label": "CTA link — One-time selection",  "info": "Link when user selects One-time. Default: product page." },
+    { "type": "url", "id": "cta_link_subscribe", "label": "CTA link — Subscribe selection", "info": "Link when user selects Subscribe. Use product URL with ?selling_plan=X param when subscription app is installed later." },
+    { "type": "url", "id": "cta_link", "label": "Button link (legacy / fallback)", "info": "DEPRECATED. Used only as fallback if both per-plan CTA links above are empty. Will be removed in a future version." }
+  ],
+  "presets": [
+    {
+      "name": "EL Home Ritual",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

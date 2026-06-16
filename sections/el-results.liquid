@@ -1,0 +1,635 @@
+<!-- ETERNALITE RESULTS SECTION - FIXED MOBILE -->
+<style>
+/* ========== RESULTS SECTION ========== */
+.el-results {
+  padding: 100px 80px;
+  background: #ffffff;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.el-results__header {
+  text-align: left;
+  margin-bottom: 50px;
+  max-width: 800px;
+}
+
+.el-results__title {
+  font-size: clamp(32px, 4.5vw, 48px);
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0 0 25px 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.el-results__title span {
+  color: #0d5c3f;
+}
+
+.el-results__subtitle {
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: #1a1a1a;
+  margin: 0 0 10px 0;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.el-results__description {
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: #666666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ========== GRID - 4 COLUMNS ========== */
+.el-results__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+/* ========== RESULT CARD ========== */
+.el-result-card {
+  transition: transform 0.4s ease;
+}
+
+.el-result-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ========== BEFORE/AFTER IMAGE ========== */
+.el-result-card__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.el-result-card__before,
+.el-result-card__after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.el-result-card__before img,
+.el-result-card__after img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.el-result-card__after {
+  clip-path: inset(0 0 0 50%);
+  transition: clip-path 0.1s ease;
+}
+
+.el-result-card__divider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background: #ffffff;
+  transform: translateX(-50%);
+  z-index: 10;
+  transition: left 0.1s ease;
+}
+
+.el-result-card__handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  z-index: 11;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+  transition: left 0.1s ease, transform 0.2s ease;
+  cursor: grab;
+  touch-action: none;
+}
+
+.el-result-card__handle:active {
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.el-result-card__handle svg {
+  width: 6px;
+  height: 12px;
+  fill: none;
+  stroke: #1a1a1a;
+  stroke-width: 2;
+}
+
+/* ========== LABELS ========== */
+.el-result-card__labels {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, transparent 100%);
+  z-index: 5;
+}
+
+.el-result-card__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+/* ========== CONTENT ========== */
+.el-result-card__content {
+  padding: 20px 0;
+}
+
+.el-result-card__title {
+  font-size: 18px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0 0 12px 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.el-result-card__quote {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ========== PLACEHOLDER ========== */
+.el-result-card__placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a3d2e, #14261a);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.el-result-card__placeholder svg {
+  width: 28px;
+  height: 28px;
+  stroke: rgba(212, 175, 55, 0.3);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.el-result-card__placeholder span {
+  color: rgba(201, 168, 76, 0.3);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ========== RESPONSIVE ========== */
+@media screen and (max-width: 1400px) {
+  .el-results {
+    padding: 100px 60px;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .el-results {
+    padding: 80px 50px;
+  }
+
+  .el-results__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .el-results {
+    padding: 60px 25px;
+  }
+
+  .el-results__grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+
+  .el-result-card__handle {
+    width: 55px;
+    height: 55px;
+  }
+
+  .el-result-card__handle svg {
+    width: 7px;
+    height: 14px;
+  }
+}
+</style>
+
+<section class="el-results">
+
+  <!-- Header -->
+  <div class="el-results__header">
+    <h2 class="el-results__title">{{ section.settings.title_1 }} <span>{{ section.settings.title_2 }}</span></h2>
+    <p class="el-results__subtitle">{{ section.settings.subtitle }}</p>
+    <p class="el-results__description">{{ section.settings.description }}</p>
+  </div>
+
+  <!-- Grid 4 Columns -->
+  <div class="el-results__grid">
+
+    <!-- Card 1 -->
+    <div class="el-result-card">
+      <div class="el-result-card__image">
+        <div class="el-result-card__before">
+          {%- if section.settings.card1_before != blank -%}
+            {{ section.settings.card1_before | image_url: width: 600 | image_tag: alt: section.settings.card1_title }}
+          {%- else -%}
+            <div class="el-result-card__placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Upload image</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="el-result-card__after">
+          {%- if section.settings.card1_after != blank -%}
+            {{ section.settings.card1_after | image_url: width: 600 | image_tag: alt: section.settings.card1_title }}
+          {%- else -%}
+            <div class="el-result-card__placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Upload image</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="el-result-card__divider"></div>
+        <div class="el-result-card__handle">
+          <svg viewBox="0 0 8 14"><path d="M7 1L1 7l6 6"/></svg>
+          <svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg>
+        </div>
+        <div class="el-result-card__labels">
+          <span class="el-result-card__label">{{ section.settings.label_before }}</span>
+          <span class="el-result-card__label">{{ section.settings.label_after }}</span>
+        </div>
+      </div>
+      <div class="el-result-card__content">
+        <h3 class="el-result-card__title">{{ section.settings.card1_title }}</h3>
+        <p class="el-result-card__quote">"{{ section.settings.card1_quote }}"</p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="el-result-card">
+      <div class="el-result-card__image">
+        <div class="el-result-card__before">
+          {%- if section.settings.card2_before != blank -%}
+            {{ section.settings.card2_before | image_url: width: 600 | image_tag: alt: section.settings.card2_title }}
+          {%- else -%}
+            <div class="el-result-card__placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Upload image</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="el-result-card__after">
+          {%- if section.settings.card2_after != blank -%}
+            {{ section.settings.card2_after | image_url: width: 600 | image_tag: alt: section.settings.card2_title }}
+          {%- else -%}
+            <div class="el-result-card__placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Upload image</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="el-result-card__divider"></div>
+        <div class="el-result-card__handle">
+          <svg viewBox="0 0 8 14"><path d="M7 1L1 7l6 6"/></svg>
+          <svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg>
+        </div>
+        <div class="el-result-card__labels">
+          <span class="el-result-card__label">{{ section.settings.label_before }}</span>
+          <span class="el-result-card__label">{{ section.settings.label_after }}</span>
+        </div>
+      </div>
+      <div class="el-result-card__content">
+        <h3 class="el-result-card__title">{{ section.settings.card2_title }}</h3>
+        <p class="el-result-card__quote">"{{ section.settings.card2_quote }}"</p>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="el-result-card">
+      <div class="el-result-card__image">
+        <div class="el-result-card__before">
+          {%- if section.settings.card3_before != blank -%}
+            {{ section.settings.card3_before | image_url: width: 600 | image_tag: alt: section.settings.card3_title }}
+          {%- else -%}
+            <div class="el-result-card__placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Upload image</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="el-result-card__after">
+          {%- if section.settings.card3_after != blank -%}
+            {{ section.settings.card3_after | image_url: width: 600 | image_tag: alt: section.settings.card3_title }}
+          {%- else -%}
+            <div class="el-result-card__placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Upload image</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="el-result-card__divider"></div>
+        <div class="el-result-card__handle">
+          <svg viewBox="0 0 8 14"><path d="M7 1L1 7l6 6"/></svg>
+          <svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg>
+        </div>
+        <div class="el-result-card__labels">
+          <span class="el-result-card__label">{{ section.settings.label_before }}</span>
+          <span class="el-result-card__label">{{ section.settings.label_after }}</span>
+        </div>
+      </div>
+      <div class="el-result-card__content">
+        <h3 class="el-result-card__title">{{ section.settings.card3_title }}</h3>
+        <p class="el-result-card__quote">"{{ section.settings.card3_quote }}"</p>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="el-result-card">
+      <div class="el-result-card__image">
+        <div class="el-result-card__before">
+          {%- if section.settings.card4_before != blank -%}
+            {{ section.settings.card4_before | image_url: width: 600 | image_tag: alt: section.settings.card4_title }}
+          {%- else -%}
+            <div class="el-result-card__placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Upload image</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="el-result-card__after">
+          {%- if section.settings.card4_after != blank -%}
+            {{ section.settings.card4_after | image_url: width: 600 | image_tag: alt: section.settings.card4_title }}
+          {%- else -%}
+            <div class="el-result-card__placeholder">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Upload image</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="el-result-card__divider"></div>
+        <div class="el-result-card__handle">
+          <svg viewBox="0 0 8 14"><path d="M7 1L1 7l6 6"/></svg>
+          <svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg>
+        </div>
+        <div class="el-result-card__labels">
+          <span class="el-result-card__label">{{ section.settings.label_before }}</span>
+          <span class="el-result-card__label">{{ section.settings.label_after }}</span>
+        </div>
+      </div>
+      <div class="el-result-card__content">
+        <h3 class="el-result-card__title">{{ section.settings.card4_title }}</h3>
+        <p class="el-result-card__quote">"{{ section.settings.card4_quote }}"</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+document.querySelectorAll('.el-result-card__image').forEach(container => {
+  const handle = container.querySelector('.el-result-card__handle');
+  const divider = container.querySelector('.el-result-card__divider');
+  const afterImg = container.querySelector('.el-result-card__after');
+
+  let isDragging = false;
+  const isMobile = 'ontouchstart' in window;
+
+  const updatePosition = (x) => {
+    const rect = container.getBoundingClientRect();
+    let position = ((x - rect.left) / rect.width) * 100;
+    position = Math.max(10, Math.min(90, position));
+
+    handle.style.left = position + '%';
+    divider.style.left = position + '%';
+    afterImg.style.clipPath = `inset(0 0 0 ${position}%)`;
+  };
+
+  if (!isMobile) {
+    container.style.cursor = 'grab';
+
+    container.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      container.style.cursor = 'grabbing';
+      updatePosition(e.clientX);
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (isDragging) updatePosition(e.clientX);
+    });
+
+    document.addEventListener('mouseup', () => {
+      isDragging = false;
+      container.style.cursor = 'grab';
+    });
+  }
+
+  handle.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    e.stopPropagation();
+  }, { passive: true });
+
+  handle.addEventListener('touchmove', (e) => {
+    if (isDragging) {
+      updatePosition(e.touches[0].clientX);
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, { passive: false });
+
+  handle.addEventListener('touchend', () => {
+    isDragging = false;
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "EL Results",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Title Part 1",
+      "default": "Your Wellness."
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Title Part 2 (Green)",
+      "default": "Transformed."
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "ETERNALITE's premium formula is trusted by thousands. Backed by science."
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "One powerful supplement. Zero fillers. Zero compromises."
+    },
+    {
+      "type": "text",
+      "id": "tab_1",
+      "label": "Tab 1",
+      "default": "Sleep & Relaxation"
+    },
+    {
+      "type": "text",
+      "id": "tab_2",
+      "label": "Tab 2",
+      "default": "Energy & Focus"
+    },
+    {
+      "type": "text",
+      "id": "label_before",
+      "label": "Before Label",
+      "default": "Week 1"
+    },
+    {
+      "type": "text",
+      "id": "label_after",
+      "label": "After Label",
+      "default": "Week 4"
+    },
+    {
+      "type": "header",
+      "content": "Card 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "card1_before",
+      "label": "Card 1 Before Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "card1_after",
+      "label": "Card 1 After Image"
+    },
+    {
+      "type": "text",
+      "id": "card1_title",
+      "label": "Card 1 Title",
+      "default": "Better sleep quality"
+    },
+    {
+      "type": "textarea",
+      "id": "card1_quote",
+      "label": "Card 1 Quote",
+      "default": "I finally sleep through the night. No more waking up at 3am."
+    },
+    {
+      "type": "header",
+      "content": "Card 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "card2_before",
+      "label": "Card 2 Before Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "card2_after",
+      "label": "Card 2 After Image"
+    },
+    {
+      "type": "text",
+      "id": "card2_title",
+      "label": "Card 2 Title",
+      "default": "Reduced anxiety"
+    },
+    {
+      "type": "textarea",
+      "id": "card2_quote",
+      "label": "Card 2 Quote",
+      "default": "My anxiety levels have dropped dramatically. I feel calmer."
+    },
+    {
+      "type": "header",
+      "content": "Card 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "card3_before",
+      "label": "Card 3 Before Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "card3_after",
+      "label": "Card 3 After Image"
+    },
+    {
+      "type": "text",
+      "id": "card3_title",
+      "label": "Card 3 Title",
+      "default": "More daily energy"
+    },
+    {
+      "type": "textarea",
+      "id": "card3_quote",
+      "label": "Card 3 Quote",
+      "default": "The afternoon slump is gone. Consistent energy all day."
+    },
+    {
+      "type": "header",
+      "content": "Card 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "card4_before",
+      "label": "Card 4 Before Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "card4_after",
+      "label": "Card 4 After Image"
+    },
+    {
+      "type": "text",
+      "id": "card4_title",
+      "label": "Card 4 Title",
+      "default": "Faster recovery"
+    },
+    {
+      "type": "textarea",
+      "id": "card4_quote",
+      "label": "Card 4 Quote",
+      "default": "My leg cramps are gone. Recovery after workouts is faster."
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Results"
+    }
+  ]
+}
+{% endschema %}

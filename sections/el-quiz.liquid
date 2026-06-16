@@ -1,0 +1,1057 @@
+<style>
+  /* ========== BASE ========== */
+  body:has(.el-quiz-page) { background: #ffffff; }
+
+  .el-quiz-page {
+    background: #ffffff;
+    min-height: 100vh;
+    font-family: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #0f1f18;
+    padding-bottom: 120px;
+  }
+
+  .el-quiz-page * { box-sizing: border-box; }
+
+  /* ========== DECO ELEMENT ========== */
+  .el-quiz-page .el-deco {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto 20px;
+  }
+  .el-quiz-page .el-deco-line { height: 1px; width: 60px; background: #d4af37; display: block; }
+  .el-quiz-page .el-deco-diamond { width: 6px; height: 6px; background: #d4af37; transform: rotate(45deg); display: block; flex-shrink: 0; }
+  .el-quiz-page .el-deco-dot { width: 3px; height: 3px; background: rgba(212, 175, 55, 0.5); border-radius: 50%; display: block; flex-shrink: 0; }
+
+  /* ========== CLOSE BUTTON ========== */
+  .el-quiz-close-btn {
+    position: fixed;
+    top: 100px;
+    right: 32px;
+    z-index: 99999;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #6b6b5e;
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    transition: color 0.2s ease;
+  }
+
+  .el-quiz-close-btn:hover {
+    color: #0f1f18;
+  }
+
+  /* ========== INTRO ========== */
+  .el-quiz-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .el-quiz-intro-left {
+    background: #ffffff;
+    padding: 0 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh;
+  }
+
+  .el-quiz-intro-left .el-deco {
+    justify-content: flex-start;
+    margin: 0 0 24px;
+  }
+
+  .el-quiz-intro-left .el-quiz-eyebrow {
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    margin: 0 0 24px;
+  }
+
+  .el-quiz-intro-heading {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(48px, 5vw, 72px);
+    color: #0f1f18;
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0 0 24px;
+  }
+
+  .el-quiz-intro-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: #6b6b5e;
+    line-height: 1.8;
+    max-width: 360px;
+    margin: 0 0 48px;
+  }
+
+  .el-quiz-start-btn {
+    background: #0f1f18;
+    color: #f5f0e8;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    padding: 18px 48px;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .el-quiz-start-btn:hover {
+    background: #d4af37;
+    color: #0f1f18;
+  }
+
+  .el-quiz-exit-link {
+    display: block;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #6b6b5e;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-top: 16px;
+    transition: color 0.2s ease;
+  }
+
+  .el-quiz-exit-link:hover {
+    color: #0f1f18;
+  }
+
+  .el-quiz-intro-right {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .el-quiz-intro-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ========== HIDE SITE HEADER ON QUIZ PAGE ========== */
+  body:has(.el-quiz-intro) .shopify-section-group-header-group,
+  body:has(.el-quiz-page) .shopify-section-group-header-group {
+    display: none !important;
+  }
+
+  /* ========== LOCK BODY SCROLL DURING INTRO ========== */
+  body:has(.el-quiz-intro:not([style*="display: none"])) {
+    overflow: hidden;
+  }
+
+  /* ========== HIDE SITE HEADER + FOOTER ON QUIZ PAGE ========== */
+  body:has(.el-quiz-page) .shopify-section-header,
+  body:has(.el-quiz-page) #shopify-section-header,
+  body:has(.el-quiz-page) .shopify-section-header-group,
+  body:has(.el-quiz-page) #shopify-section-footer,
+  body:has(.el-quiz-page) .shopify-section-footer,
+  body:has(.el-quiz-page) .shopify-section-group-footer-group,
+  body:has(.el-quiz-page) .el-header,
+  body:has(.el-quiz-page) header.el-header,
+  body:has(.el-quiz-page) .el-footer,
+  body:has(.el-quiz-page) .el-mobile-menu {
+    display: none !important;
+  }
+
+  /* ========== TOP BAR ========== */
+  .el-quiz-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9998;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .el-quiz-topbar-step {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #0f1f18;
+    text-transform: none;
+    letter-spacing: 0.05em;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .el-quiz-finish-later {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #6b6b5e;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-left: auto;
+  }
+
+  .el-quiz-finish-later:hover { color: #0f1f18; }
+
+  /* ========== PROGRESS ========== */
+  .el-quiz-progress-wrap {
+    position: fixed;
+    top: 49px;
+    left: 0;
+    right: 0;
+    z-index: 9997;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 40px;
+  }
+
+  .el-quiz-progress-track {
+    flex: 1;
+    height: 2px;
+    background: rgba(212, 175, 55, 0.2);
+  }
+
+  .el-quiz-progress-bar {
+    height: 2px;
+    background: #d4af37;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .el-quiz-step-counter {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: #6b6b5e;
+    letter-spacing: 0.1em;
+    min-width: 30px;
+  }
+
+  /* Hide standalone close button while top bar is visible */
+  body:has(#elTopBar:not([style*="display: none"])) .el-quiz-close-btn {
+    display: none;
+  }
+
+  /* ========== QUIZ CONTAINER ========== */
+  .el-quiz-container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 120px 20px 60px !important;
+    background: #ffffff;
+    min-height: calc(100vh - 60px);
+  }
+
+  .el-quiz-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #6b6b5e;
+    padding: 0;
+    margin-bottom: 40px;
+    transition: color 0.2s ease;
+  }
+
+  .el-quiz-back:hover { color: #0f1f18; }
+
+  .el-quiz-back[hidden] { visibility: hidden; }
+
+  /* ========== STEP-WRAP ========== */
+  .el-quiz-step-wrap {
+    display: none;
+  }
+
+  .el-quiz-step-wrap.active {
+    display: block;
+    animation: elQuizFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes elQuizFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== QUESTION HEADING ========== */
+  .el-quiz-q {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(32px, 4vw, 48px);
+    color: #0f1f18;
+    font-weight: 400;
+    margin: 0 0 32px;
+    text-align: left;
+    line-height: 1.2;
+  }
+
+  /* ========== TEXT INPUT ========== */
+  .el-quiz-fields {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .el-quiz-input {
+    width: 100%;
+    max-width: 600px;
+    padding: 16px 20px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    background: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #0f1f18;
+    outline: none;
+    border-radius: 0;
+    box-sizing: border-box;
+    display: block;
+    transition: border-color 0.2s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  .el-quiz-input:focus { border-color: #d4af37; }
+  .el-quiz-input::placeholder { color: #a8a89c; }
+
+  /* ========== OPTIONS GRID ========== */
+  .el-quiz-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .el-quiz-options--stack {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+
+  .el-quiz-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #ffffff;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    padding: 18px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #0f1f18;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 0;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  .el-quiz-option:hover {
+    border-color: #d4af37;
+    background: #fffdf7;
+  }
+
+  .el-quiz-option.selected {
+    border: 1.5px solid #d4af37;
+    background: #fffdf7;
+  }
+
+  .el-quiz-radio {
+    width: 18px;
+    height: 18px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+
+  .el-quiz-option.selected .el-quiz-radio {
+    border-color: #d4af37;
+    background: #d4af37;
+  }
+
+  .el-quiz-option.selected .el-quiz-radio::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    background: #ffffff;
+    border-radius: 50%;
+  }
+
+  /* ========== NEXT BUTTON ========== */
+  .el-quiz-next-wrap {
+    margin-top: 48px;
+  }
+
+  .el-quiz-next {
+    width: 100%;
+    max-width: 600px;
+    padding: 18px 20px;
+    background: #0f1f18;
+    color: #f5f0e8;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin-top: 12px;
+  }
+
+  .el-quiz-next:hover:not(:disabled) {
+    background: #d4af37;
+    color: #0f1f18;
+  }
+
+  .el-quiz-next:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* ========== EMAIL STEP ========== */
+  .el-quiz-email-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 20px 0 0;
+  }
+
+  .el-quiz-email-heading {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(28px, 4vw, 38px);
+    color: #0f1f18;
+    font-weight: 500;
+    margin: 0 0 16px;
+    line-height: 1.2;
+  }
+
+  .el-quiz-email-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #6b6b5e;
+    margin: 0 0 32px;
+    line-height: 1.7;
+  }
+
+  .el-quiz-email-field { margin-bottom: 18px; }
+
+  .el-quiz-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 18px 0 28px;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #6b6b5e;
+    line-height: 1.5;
+  }
+
+  .el-quiz-consent input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: #d4af37;
+    margin-top: 2px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .el-quiz-skip {
+    display: inline-block;
+    background: transparent;
+    border: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #6b6b5e;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 12px 0;
+    margin-top: 14px;
+    transition: color 0.2s ease;
+  }
+
+  .el-quiz-skip:hover { color: #0f1f18; }
+
+  /* ========== RESULT ========== */
+  .el-quiz-result-wrap {
+    background: #ffffff;
+    padding: 80px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    margin: 40px -40px 0;
+  }
+
+  .el-quiz-result-eyebrow {
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    margin: 0 0 16px;
+  }
+
+  .el-quiz-result-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(48px, 6vw, 64px);
+    color: #0f1f18;
+    font-weight: 400;
+    margin: 0 0 8px;
+    line-height: 1.05;
+  }
+
+  .el-quiz-result-line {
+    width: 40px;
+    height: 1px;
+    background: #d4af37;
+    margin: 24px auto;
+    display: block;
+  }
+
+  .el-quiz-result-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: #6b6b5e;
+    max-width: 520px;
+    margin: 0 auto 8px;
+    line-height: 1.8;
+  }
+
+  .el-quiz-result-meta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #6b6b5e;
+    letter-spacing: 0.1em;
+    margin: 24px 0 32px;
+  }
+
+  .el-quiz-cta {
+    display: inline-block;
+    background: #0f1f18;
+    color: #f5f0e8;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 20px 56px;
+    text-decoration: none;
+    border: 0;
+    border-radius: 0;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .el-quiz-cta:hover { background: #d4af37; color: #0f1f18; }
+
+  .el-quiz-result-note {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: #6b6b5e;
+    letter-spacing: 0.1em;
+    margin: 16px 0 0;
+    text-transform: uppercase;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    .el-quiz-options { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .el-quiz-intro {
+      grid-template-columns: 1fr;
+      grid-template-rows: 45vh 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .el-quiz-intro-right {
+      height: 45vh;
+      order: -1;
+    }
+    .el-quiz-intro-left {
+      height: auto;
+      padding: 32px 28px;
+      justify-content: flex-start;
+      overflow-y: auto;
+    }
+    .el-quiz-intro-heading {
+      font-size: 36px !important;
+      margin-bottom: 16px;
+    }
+    .el-quiz-intro-sub {
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    .el-quiz-exit-link {
+      margin-top: 12px;
+      font-size: 11px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .el-quiz-close-btn { top: 16px; right: 16px; padding: 6px 12px; font-size: 11px; }
+    .el-quiz-intro-left { padding: 50px 24px; }
+    .el-quiz-progress-wrap { padding: 14px 20px; gap: 12px; }
+    .el-quiz-container { padding: 40px 20px; }
+    .el-quiz-options { grid-template-columns: 1fr; }
+    .el-quiz-q { margin-bottom: 28px; }
+    .el-quiz-result-wrap { padding: 60px 24px; margin: 30px -20px 0; }
+  }
+</style>
+
+<div class="el-quiz-page">
+
+  <a href="/" class="el-quiz-close-btn" aria-label="Close quiz">Close &#10005;</a>
+
+  <div class="el-quiz-topbar" id="elTopBar" style="display:none;">
+    <span class="el-quiz-topbar-step" id="elTopBarStep">Question 1</span>
+    <a href="/" class="el-quiz-finish-later">Finish later &#10005;</a>
+  </div>
+
+  <div class="el-quiz-intro" id="elIntro">
+    <div class="el-quiz-intro-left">
+      <div class="el-deco" aria-hidden="true">
+        <span class="el-deco-dot"></span>
+        <span class="el-deco-line"></span>
+        <span class="el-deco-diamond"></span>
+        <span class="el-deco-line"></span>
+        <span class="el-deco-dot"></span>
+      </div>
+      <p class="el-quiz-eyebrow">Personalised For You</p>
+      <h1 class="el-quiz-intro-heading">Discover<br>Cognitive Reserve</h1>
+      <p class="el-quiz-intro-sub">Find the formula built for your mind, energy and daily rhythm. Takes 2 minutes.</p>
+      <button type="button" class="el-quiz-start-btn" id="elStartBtn">Start &rarr;</button>
+      <a href="/" class="el-quiz-exit-link">No thanks, take me back</a>
+    </div>
+    <div class="el-quiz-intro-right">
+      {%- if section.settings.quiz_hero_image -%}
+        <img
+          src="{{ section.settings.quiz_hero_image | image_url: width: 1600 }}"
+          alt="{{ section.settings.quiz_hero_image.alt | default: 'Quiz' }}"
+          width="{{ section.settings.quiz_hero_image.width }}"
+          height="{{ section.settings.quiz_hero_image.height }}"
+          loading="lazy"
+        >
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="el-quiz-progress-wrap" id="elProgressWrap" style="display:none;">
+    <div class="el-quiz-progress-track">
+      <div class="el-quiz-progress-bar" id="elProgressBar" style="width:0%"></div>
+    </div>
+    <span class="el-quiz-step-counter" id="elStepCount">0%</span>
+  </div>
+
+  <div class="el-quiz-container" id="elQuizContainer" style="display:none;">
+
+    <button type="button" class="el-quiz-back" id="elBack" hidden>&larr; Go back</button>
+
+    <div class="el-quiz-step-wrap active" data-step="0" data-kind="text" data-key="name">
+      <h2 class="el-quiz-q">What&rsquo;s your name?</h2>
+      <div class="el-quiz-fields">
+        <input type="text" id="elName" placeholder="First name" class="el-quiz-input" autocomplete="given-name">
+        <button type="button" class="el-quiz-next" data-next disabled>Next Question</button>
+      </div>
+    </div>
+
+    <div class="el-quiz-step-wrap" data-step="1" data-kind="options" data-key="age">
+      <h2 class="el-quiz-q">What age bracket do you fall into?</h2>
+      <div class="el-quiz-options">
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>20-29</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>30-39</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>40-49</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>50-59</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>60-69</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>70+</div>
+      </div>
+      <div class="el-quiz-next-wrap">
+        <button type="button" class="el-quiz-next" data-next disabled>Next Question</button>
+      </div>
+    </div>
+
+    <div class="el-quiz-step-wrap" data-step="2" data-kind="options" data-key="goal">
+      <h2 class="el-quiz-q">What is your main goal?</h2>
+      <div class="el-quiz-options el-quiz-options--stack">
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>Sharper Focus &amp; Mental Clarity</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>More Energy Through the Day</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>Better Sleep &amp; Recovery</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>Overall Daily Wellbeing</div>
+      </div>
+      <div class="el-quiz-next-wrap">
+        <button type="button" class="el-quiz-next" data-next disabled>Next Question</button>
+      </div>
+    </div>
+
+    <div class="el-quiz-step-wrap" data-step="3" data-kind="options" data-key="energy">
+      <h2 class="el-quiz-q">How are your energy levels?</h2>
+      <div class="el-quiz-options el-quiz-options--stack">
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>I crash every afternoon</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>I feel foggy every morning</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>I struggle to wind down at night</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>Generally inconsistent all day</div>
+      </div>
+      <div class="el-quiz-next-wrap">
+        <button type="button" class="el-quiz-next" data-next disabled>Next Question</button>
+      </div>
+    </div>
+
+    <div class="el-quiz-step-wrap" data-step="4" data-kind="options" data-key="daily">
+      <h2 class="el-quiz-q">What affects you most?</h2>
+      <div class="el-quiz-options el-quiz-options--stack">
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>Stress &amp; mental fatigue</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>Lack of concentration</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>Poor sleep quality</div>
+        <div class="el-quiz-option"><span class="el-quiz-radio"></span>Low motivation &amp; drive</div>
+      </div>
+      <div class="el-quiz-next-wrap">
+        <button type="button" class="el-quiz-next" data-next disabled>Next Question</button>
+      </div>
+    </div>
+
+    <div class="el-quiz-step-wrap" data-step="5" data-kind="email" data-key="email">
+      <div class="el-quiz-email-wrap">
+        <h2 class="el-quiz-email-heading">How can we share your results with you?</h2>
+        <p class="el-quiz-email-sub">We&rsquo;ll only use email for relevant information and you can opt out at any time.</p>
+        <div class="el-quiz-email-field">
+          <input type="email" id="elEmail" placeholder="Email address" class="el-quiz-input" autocomplete="email">
+        </div>
+        <label class="el-quiz-consent">
+          <input type="checkbox" id="elConsent">
+          <span>I agree to receive marketing communications</span>
+        </label>
+        <button type="button" class="el-quiz-next" data-next disabled>Submit &amp; Get Results</button>
+        <button type="button" class="el-quiz-skip" data-skip>No thanks</button>
+      </div>
+    </div>
+
+    <div class="el-quiz-step-wrap" data-step="6" data-kind="result">
+      <div class="el-quiz-result-wrap">
+        <div class="el-deco">
+          <span class="el-deco-dot"></span>
+          <span class="el-deco-line"></span>
+          <span class="el-deco-diamond"></span>
+          <span class="el-deco-line"></span>
+          <span class="el-deco-dot"></span>
+        </div>
+        <p class="el-quiz-result-eyebrow">Your Result</p>
+        <h2 class="el-quiz-result-name">Cognitive Reserve</h2>
+        <span class="el-quiz-result-line"></span>
+        <p class="el-quiz-result-desc" id="elResultDesc">Based on your answers, Cognitive Reserve is your ideal daily formula &mdash; 6 science-backed ingredients working together.</p>
+        <p class="el-quiz-result-meta">60 capsules &middot; 30-day supply &middot; &pound;19.99</p>
+        <a href="/products/advanced-magnesium-glycinate" class="el-quiz-cta">Add to Cart &mdash; &pound;19.99</a>
+        <p class="el-quiz-result-note">Free UK Shipping &middot; 30-Day Returns &middot; Made in the UK</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function () {
+    var answers = { name: '', age: '', goal: '', energy: '', daily: '', email: '', consent: false };
+    var totalSteps = 6;
+    var questionSteps = 5;
+    var current = 0;
+
+    var goalCopy = {
+      'Sharper Focus & Mental Clarity': 'Your answers point to one thing &mdash; your mind needs sharper, cleaner fuel. Cognitive Reserve was formulated precisely for this.',
+      'More Energy Through the Day': 'Your answers reveal a pattern of energy depletion. Cognitive Reserve addresses the root causes &mdash; not just the symptoms.',
+      'Better Sleep & Recovery': 'Your answers show your body needs to truly rest and recover. Cognitive Reserve supports the full sleep cycle, naturally.',
+      'Overall Daily Wellbeing': 'Based on your answers, Cognitive Reserve is your ideal daily formula &mdash; 6 science-backed ingredients working together.'
+    };
+
+    var $ = function (sel, scope) { return (scope || document).querySelector(sel); };
+    var $$ = function (sel, scope) { return (scope || document).querySelectorAll(sel); };
+
+    var steps = $$('.el-quiz-step-wrap');
+    var progressBar = $('#elProgressBar');
+    var stepCounter = $('#elStepCount');
+    var backBtn = $('#elBack');
+    var nameInput = $('#elName');
+    var emailInput = $('#elEmail');
+
+    function isEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    }
+
+    function showStep(index) {
+      steps.forEach(function (s) { s.classList.remove('active'); });
+      var target = $('[data-step="' + index + '"]');
+      if (!target) return;
+      target.classList.add('active');
+      current = index;
+
+      var pct = Math.round((index / totalSteps) * 100);
+      progressBar.style.width = pct + '%';
+
+      var kind = target.getAttribute('data-kind');
+
+      if (stepCounter) {
+        stepCounter.textContent = pct + '%';
+      }
+
+      var topBarStep = document.getElementById('elTopBarStep');
+      if (topBarStep) {
+        if (kind === 'result') {
+          topBarStep.textContent = 'Complete';
+        } else if (kind === 'email') {
+          topBarStep.textContent = 'Final Step';
+        } else {
+          topBarStep.textContent = 'Question ' + (index + 1);
+        }
+      }
+
+      if (index === 0) {
+        backBtn.hidden = true;
+      } else {
+        backBtn.hidden = false;
+      }
+
+      if (kind === 'result') {
+        backBtn.hidden = true;
+        renderResult();
+      }
+
+      if (kind === 'text' && nameInput) {
+        setTimeout(function () { nameInput.focus(); }, 100);
+      }
+      if (kind === 'email' && emailInput) {
+        setTimeout(function () { emailInput.focus(); }, 100);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goForward() {
+      if (current < totalSteps) showStep(current + 1);
+    }
+
+    function goBack() {
+      if (current > 0) showStep(current - 1);
+    }
+
+    function renderResult() {
+      console.log('[Quiz] renderResult — final answers:', answers);
+      var desc = $('#elResultDesc');
+      if (!desc) return;
+      var copy = goalCopy[answers.goal];
+      if (!copy) {
+        copy = 'Based on your answers, Cognitive Reserve is your ideal daily formula &mdash; 6 science-backed ingredients working together.';
+      }
+      desc.innerHTML = copy;
+      saveData(answers.email);
+    }
+
+    function saveData(email) {
+      console.log('[Quiz] saveData called. Email:', email, 'Answers:', answers);
+
+      if (!email) {
+        console.log('[Quiz] Skipped — no email provided.');
+        return;
+      }
+
+      var note = 'Quiz: Discover Cognitive Reserve' +
+        ' | Name: ' + answers.name +
+        ' | Age: ' + answers.age +
+        ' | Goal: ' + answers.goal +
+        ' | Energy: ' + answers.energy +
+        ' | Daily: ' + answers.daily +
+        ' | Date: ' + new Date().toLocaleDateString('en-GB') +
+        ' | Result: Cognitive Reserve';
+
+      console.log('[Quiz] Note payload:', note);
+
+      var formData = new FormData();
+      formData.append('form_type', 'customer');
+      formData.append('utf8', '\u2713');
+      formData.append('contact[email]', email);
+      formData.append('contact[first_name]', answers.name);
+      formData.append('contact[tags]', 'quiz-lead, cognitive-reserve');
+      formData.append('contact[note]', note);
+
+      var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+      var endpoint = root + 'contact';
+      console.log('[Quiz] POST to:', endpoint);
+
+      fetch(endpoint, {
+        method: 'POST',
+        body: formData
+      })
+        .then(function (r) {
+          console.log('[Quiz] Saved. Status:', r.status);
+        })
+        .catch(function (e) {
+          console.log('[Quiz] Error:', e);
+        });
+    }
+
+    /* ---- Name input ---- */
+    if (nameInput) {
+      nameInput.addEventListener('input', function () {
+        var step = nameInput.closest('.el-quiz-step-wrap');
+        var btn = step.querySelector('[data-next]');
+        var valid = nameInput.value.trim().length > 1;
+        btn.disabled = !valid;
+        if (valid) answers.name = nameInput.value.trim();
+      });
+      nameInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          var step = nameInput.closest('.el-quiz-step-wrap');
+          var btn = step.querySelector('[data-next]');
+          if (!btn.disabled) btn.click();
+        }
+      });
+    }
+
+    /* ---- Email input ---- */
+    if (emailInput) {
+      emailInput.addEventListener('input', function () {
+        var step = emailInput.closest('.el-quiz-step-wrap');
+        var btn = step.querySelector('[data-next]');
+        btn.disabled = !isEmail(emailInput.value.trim());
+      });
+      emailInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          var step = emailInput.closest('.el-quiz-step-wrap');
+          var btn = step.querySelector('[data-next]');
+          if (!btn.disabled) btn.click();
+        }
+      });
+    }
+
+    /* ---- Option cards ---- */
+    $$('.el-quiz-step-wrap[data-kind="options"]').forEach(function (step) {
+      var key = step.getAttribute('data-key');
+      var opts = step.querySelectorAll('.el-quiz-option');
+      var btn = step.querySelector('[data-next]');
+      opts.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          opts.forEach(function (o) { o.classList.remove('selected'); });
+          opt.classList.add('selected');
+          answers[key] = opt.textContent.trim();
+          btn.disabled = false;
+        });
+      });
+    });
+
+    /* ---- Next buttons ---- */
+    $$('[data-next]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        var step = btn.closest('.el-quiz-step-wrap');
+        var kind = step.getAttribute('data-kind');
+        if (kind === 'text') {
+          answers.name = nameInput.value.trim();
+        } else if (kind === 'email') {
+          answers.email = emailInput.value.trim();
+          var consent = $('#elConsent');
+          answers.consent = consent ? consent.checked : false;
+        }
+        goForward();
+      });
+    });
+
+    /* ---- Skip email ---- */
+    $$('[data-skip]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        answers.email = '';
+        answers.consent = false;
+        goForward();
+      });
+    });
+
+    /* ---- Back ---- */
+    backBtn.addEventListener('click', goBack);
+
+    /* ---- Start button ---- */
+    var startBtn = $('#elStartBtn');
+    if (startBtn) {
+      startBtn.addEventListener('click', elStartQuiz);
+    }
+
+    function elStartQuiz() {
+      var intro = document.getElementById('elIntro');
+      var topBar = document.getElementById('elTopBar');
+      var progress = document.getElementById('elProgressWrap');
+      var container = document.getElementById('elQuizContainer');
+      if (intro) intro.style.display = 'none';
+      if (topBar) topBar.style.display = 'flex';
+      if (progress) progress.style.display = 'flex';
+      if (container) container.style.display = 'block';
+      showStep(0);
+    }
+
+    /* ---- Init ---- */
+    function init() {
+      var intro = document.getElementById('elIntro');
+      var topBar = document.getElementById('elTopBar');
+      var progress = document.getElementById('elProgressWrap');
+      var container = document.getElementById('elQuizContainer');
+      if (intro) intro.style.display = 'grid';
+      if (topBar) topBar.style.display = 'none';
+      if (progress) progress.style.display = 'none';
+      if (container) container.style.display = 'none';
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "EL Quiz",
+  "tag": "section",
+  "class": "section-el-quiz",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "quiz_hero_image",
+      "label": "Quiz hero image",
+      "info": "Recommended: 1600x900 (16:9), JPG or WebP, under 500KB"
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Quiz"
+    }
+  ]
+}
+{% endschema %}

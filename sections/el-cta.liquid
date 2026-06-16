@@ -1,0 +1,128 @@
+<!-- ETERNALLITE CTA SECTION -->
+<style>
+.el-cta {
+  position: relative;
+  padding: 120px 50px;
+  background-color: #14261a;
+  overflow: hidden;
+  text-align: center;
+}
+
+
+.el-cta__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.el-cta__tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d4af37;
+  margin-bottom: 24px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.el-cta__title {
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 20px;
+  font-family: 'Times New Roman', Georgia, serif;
+}
+
+.el-cta__desc {
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 40px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.el-cta__btn {
+  display: inline-block;
+  padding: 18px 52px;
+  background-color: #d4af37;
+  color: #000000;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+.el-cta__btn:hover {
+  background-color: #c4a030;
+}
+
+/* MOBILE */
+@media screen and (max-width: 768px) {
+  .el-cta {
+    padding: 80px 20px;
+  }
+
+  .el-cta__title {
+    font-size: 32px;
+  }
+}
+</style>
+
+<section class="el-cta">
+  <div class="el-cta__inner">
+    <p class="el-cta__tag">{{ section.settings.tag_text }}</p>
+    <h2 class="el-cta__title">{{ section.settings.title }}</h2>
+    <p class="el-cta__desc">{{ section.settings.description }}</p>
+    {% if section.settings.btn_text != blank %}
+      <a href="{{ section.settings.btn_link }}" class="el-cta__btn">{{ section.settings.btn_text }}</a>
+    {% endif %}
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "EL CTA",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag_text",
+      "label": "Tag",
+      "default": "YOUR DAILY RITUAL"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Fuel Your Health, Naturally"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Clean ingredients. Honest formulas. No shortcuts. Just science-backed wellness that works with your body, not against it."
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL CTA"
+    }
+  ]
+}
+{% endschema %}

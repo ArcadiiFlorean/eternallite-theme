@@ -1,0 +1,482 @@
+{%- liquid
+  assign cta_product = section.settings.cta_product
+  assign cta_discount_pct = section.settings.subscribe_discount_percent | default: 5
+  if cta_product != blank
+    assign onetime_price = cta_product.price
+    assign discount_decimal = cta_discount_pct | times: 0.01
+    assign subscribe_amount = onetime_price | times: discount_decimal
+    assign subscribe_price = onetime_price | minus: subscribe_amount
+  endif
+  assign cta_primary_link = section.settings.primary_cta_link
+  if cta_primary_link == blank and cta_product != blank
+    assign cta_primary_link = cta_product.url
+  endif
+  if cta_primary_link == blank
+    assign cta_primary_link = '/products/cognitive-reserve'
+  endif
+  assign cta_secondary_link = section.settings.secondary_cta_link
+  if cta_secondary_link == blank and cta_product != blank
+    assign cta_secondary_link = cta_product.url
+  endif
+  if cta_secondary_link == blank
+    assign cta_secondary_link = '/products/cognitive-reserve'
+  endif
+-%}
+
+{%- if section.settings.show_section -%}
+
+<style>
+.el-home-cta {
+  /* v3 design tokens — scoped to el-home-* family */
+  --el-home-bg: #ffffff;
+  --el-home-surface: #f5f5f7;
+  --el-home-cream: #ece8df;
+  --el-home-dark: #1d1d1f;
+  --el-home-text: #1d1d1f;
+  --el-home-text-muted: #6e6e73;
+  --el-home-text-on-dark: #f5f5f7;
+  --el-home-muted-on-dark: rgba(255, 255, 255, 0.5);
+  --el-home-line-light: rgba(29, 29, 31, 0.05);
+  --el-home-line-dark: rgba(255, 255, 255, 0.06);
+  --el-home-trust: #3c3c41;
+  --el-home-font: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  background: var(--el-home-bg);
+  color: var(--el-home-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-home-cta,
+.el-home-cta__title,
+.el-home-cta__title-muted,
+.el-home-cta__description,
+.el-home-cta__btn,
+.el-home-cta__trust,
+.el-home-cta__trust-item,
+.el-home-cta__placeholder-eyebrow,
+.el-home-cta__placeholder-label,
+.el-home-cta__placeholder-note,
+.el-home-cta__placeholder-format {
+  font-family: var(--el-home-font);
+  font-style: normal;
+}
+
+.el-home-cta *,
+.el-home-cta *::before,
+.el-home-cta *::after { box-sizing: border-box; }
+
+/* ---- Card wrapper (full-bleed within section gutter) ---- */
+.el-home-cta__card {
+  position: relative;
+  border-radius: var(--el-home-cta-card-radius, 28px);
+  overflow: hidden;
+  height: var(--el-home-cta-card-height, 680px);
+  width: 100%;
+}
+
+/* ---- Background layer (image or placeholder) — z-index 0 ---- */
+.el-home-cta__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.el-home-cta__bg--cream { background: var(--el-home-cream); color: var(--el-home-text); }
+.el-home-cta__bg--light { background: var(--el-home-surface); color: var(--el-home-text); }
+.el-home-cta__bg--dark  { background: var(--el-home-dark); color: var(--el-home-text-on-dark); }
+
+.el-home-cta__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---- Placeholder — fidel Placeholder din pdp-chrome.jsx ---- */
+.el-home-cta__placeholder { position: absolute; inset: 0; }
+
+.el-home-cta__placeholder-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--el-home-line-light) 1px, transparent 1px),
+    linear-gradient(90deg, var(--el-home-line-light) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.el-home-cta__bg--dark .el-home-cta__placeholder-grid {
+  background-image:
+    linear-gradient(var(--el-home-line-dark) 1px, transparent 1px),
+    linear-gradient(90deg, var(--el-home-line-dark) 1px, transparent 1px);
+}
+
+.el-home-cta__placeholder-tick {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0.6;
+}
+.el-home-cta__placeholder-tick--tl { top: 20px; left: 20px;
+  border-top: 1px solid var(--el-home-text-muted);
+  border-left: 1px solid var(--el-home-text-muted); }
+.el-home-cta__placeholder-tick--tr { top: 20px; right: 20px;
+  border-top: 1px solid var(--el-home-text-muted);
+  border-right: 1px solid var(--el-home-text-muted); }
+.el-home-cta__placeholder-tick--bl { bottom: 20px; left: 20px;
+  border-bottom: 1px solid var(--el-home-text-muted);
+  border-left: 1px solid var(--el-home-text-muted); }
+.el-home-cta__placeholder-tick--br { bottom: 20px; right: 20px;
+  border-bottom: 1px solid var(--el-home-text-muted);
+  border-right: 1px solid var(--el-home-text-muted); }
+
+.el-home-cta__bg--dark .el-home-cta__placeholder-tick { border-color: var(--el-home-muted-on-dark); }
+
+.el-home-cta__placeholder-format {
+  position: absolute;
+  left: 20px;
+  bottom: 14px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--el-home-text-muted);
+}
+
+.el-home-cta__bg--dark .el-home-cta__placeholder-format { color: var(--el-home-muted-on-dark); }
+
+/* ---- Tint layer — z-index 1 ---- */
+.el-home-cta__tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---- Content layer — z-index 2 ---- */
+.el-home-cta__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: var(--el-home-cta-card-pad, 40px);
+}
+
+.el-home-cta__title {
+  margin: 0;
+  font-size: var(--el-home-cta-title-size, 112px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--el-home-text);
+}
+
+.el-home-cta__title-muted { color: var(--el-home-text-muted); }
+
+.el-home-cta__description {
+  margin: 24px 0 0;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--el-home-cta-desc-color, #3c3c41);
+  max-width: var(--el-home-cta-desc-max, 620px);
+  font-weight: 400;
+}
+
+/* ---- Buttons row ---- */
+.el-home-cta__buttons {
+  margin-top: 32px;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.el-home-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--el-home-font);
+  letter-spacing: -0.005em;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.el-home-cta__btn--primary {
+  width: var(--el-home-cta-primary-width, 260px);
+  height: 60px;
+  padding: 0 28px;
+  border: none;
+  background: var(--el-home-dark);
+  color: var(--el-home-bg);
+  font-size: 16px;
+}
+
+.el-home-cta__btn--primary:hover { background: #2a2a2e; }
+
+.el-home-cta__btn--secondary {
+  height: 52px;
+  padding: 0 26px;
+  border: 1px solid var(--el-home-dark);
+  background: transparent;
+  color: var(--el-home-dark);
+  font-size: 15px;
+}
+
+.el-home-cta__btn--secondary:hover {
+  background: var(--el-home-dark);
+  color: var(--el-home-bg);
+}
+
+/* ---- Trust strip ---- */
+.el-home-cta__trust {
+  margin-top: 28px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  font-size: 13px;
+  color: var(--el-home-trust);
+}
+
+.el-home-cta__trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.el-home-cta__trust-icon svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+/* ---- Responsive ---- */
+@media screen and (max-width: 1100px) {
+  .el-home-cta__card { height: 560px; }
+  .el-home-cta__title { font-size: clamp(80px, 9vw, 96px) !important; }
+  .el-home-cta__content { padding: 32px; }
+  .el-home-cta__description { font-size: 20px; max-width: 560px; }
+}
+
+@media screen and (max-width: 900px) {
+  .el-home-cta__card { height: 480px; }
+  .el-home-cta__title { font-size: clamp(56px, 9vw, 72px) !important; }
+  .el-home-cta__description { font-size: 18px; max-width: 460px; margin-top: 20px; }
+  .el-home-cta__buttons {
+    margin-top: 24px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .el-home-cta__btn--primary { width: 100%; }
+  .el-home-cta__trust { margin-top: 22px; gap: 14px 20px; flex-wrap: wrap; }
+}
+
+@media screen and (max-width: 600px) {
+  .el-home-cta { padding-top: 20px !important; padding-bottom: 20px !important; }
+  .el-home-cta__card { height: 420px; }
+  .el-home-cta__title { font-size: clamp(44px, 11vw, 56px) !important; }
+  .el-home-cta__description { font-size: 16px; line-height: 1.5; margin-top: 16px; }
+  .el-home-cta__content { padding: 24px; }
+  .el-home-cta__buttons { margin-top: 20px; }
+  .el-home-cta__btn--primary { height: 56px; font-size: 15px; }
+  .el-home-cta__btn--secondary { height: 48px; font-size: 14px; }
+  .el-home-cta__trust { gap: 10px 16px; font-size: 12px; }
+}
+</style>
+
+<section
+  class="el-home-cta"
+  data-section-id="{{ section.id }}"
+  aria-labelledby="el-home-cta-title-{{ section.id }}"
+  style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; padding-left: {{ section.settings.padding_top }}px; padding-right: {{ section.settings.padding_top }}px; --el-home-cta-card-radius: {{ section.settings.card_radius }}px; --el-home-cta-card-height: {{ section.settings.card_height }}px; --el-home-cta-card-pad: {{ section.settings.card_padding }}px; --el-home-cta-title-size: {{ section.settings.heading_size }}px; --el-home-cta-desc-max: {{ section.settings.description_max_width }}px; --el-home-cta-desc-color: {{ section.settings.description_color }};"
+>
+  {%- liquid
+    assign img_alt = section.settings.image_alt
+    if img_alt == blank
+      assign img_alt = section.settings.placeholder_label
+    endif
+    if img_alt == blank
+      assign img_alt = section.settings.heading_lead
+    endif
+
+    assign tint_opacity_pct = section.settings.overlay_tint_opacity | default: 0
+    assign tint_opacity = tint_opacity_pct | divided_by: 100.0
+  -%}
+
+  <div class="el-home-cta__card">
+
+    <div class="el-home-cta__bg el-home-cta__bg--{{ section.settings.card_bg_tone }}">
+      {%- if section.settings.image != blank -%}
+        <img
+          class="el-home-cta__image"
+          src="{{ section.settings.image | image_url: width: 2400 }}"
+          srcset="{{ section.settings.image | image_url: width: 800 }} 800w, {{ section.settings.image | image_url: width: 1200 }} 1200w, {{ section.settings.image | image_url: width: 1600 }} 1600w, {{ section.settings.image | image_url: width: 2000 }} 2000w, {{ section.settings.image | image_url: width: 2400 }} 2400w"
+          sizes="100vw"
+          alt="{{ img_alt | escape }}"
+          width="{{ section.settings.image.width }}"
+          height="{{ section.settings.image.height }}"
+          loading="lazy"
+          decoding="async"
+        >
+      {%- else -%}
+        <div class="el-home-cta__placeholder" aria-label="Image placeholder: {{ section.settings.placeholder_label | escape }}">
+          <div class="el-home-cta__placeholder-grid" aria-hidden="true"></div>
+          <span class="el-home-cta__placeholder-tick el-home-cta__placeholder-tick--tl" aria-hidden="true"></span>
+          <span class="el-home-cta__placeholder-tick el-home-cta__placeholder-tick--tr" aria-hidden="true"></span>
+          <span class="el-home-cta__placeholder-tick el-home-cta__placeholder-tick--bl" aria-hidden="true"></span>
+          <span class="el-home-cta__placeholder-tick el-home-cta__placeholder-tick--br" aria-hidden="true"></span>
+          <div class="el-home-cta__placeholder-format" aria-hidden="true">[ Format · Ultrawide 21:9 ]</div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div
+      class="el-home-cta__tint"
+      aria-hidden="true"
+      style="background: {{ section.settings.overlay_tint }}; opacity: {{ tint_opacity }};"
+    ></div>
+
+    <div class="el-home-cta__content">
+      {%- if section.settings.heading_lead != blank or section.settings.heading_muted != blank -%}
+        <h2 class="el-home-cta__title" id="el-home-cta-title-{{ section.id }}">
+          {%- if section.settings.heading_lead != blank -%}
+            <span class="el-home-cta__title-lead">{{ section.settings.heading_lead | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading_muted != blank -%}
+            <span class="el-home-cta__title-muted"> {{ section.settings.heading_muted | escape }}</span>
+          {%- endif -%}
+        </h2>
+      {%- endif -%}
+
+      {%- if cta_product != blank -%}
+        <p class="el-home-cta__description">{{ onetime_price | money }}, or {{ subscribe_price | money }} on subscription. {{ section.settings.description | escape }}</p>
+      {%- elsif section.settings.description != blank -%}
+        <p class="el-home-cta__description">{{ section.settings.description | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.primary_cta_label != blank or cta_discount_pct > 0 -%}
+        <div class="el-home-cta__buttons">
+          {%- if section.settings.primary_cta_label != blank -%}
+            <a href="{{ cta_primary_link }}" class="el-home-cta__btn el-home-cta__btn--primary">{{ section.settings.primary_cta_label | escape }}</a>
+          {%- endif -%}
+
+          {%- if cta_discount_pct > 0 -%}
+            <a href="{{ cta_secondary_link }}" class="el-home-cta__btn el-home-cta__btn--secondary">Subscribe & save {{ cta_discount_pct }}%</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="el-home-cta__trust" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'trust_item' and block.settings.text != blank -%}
+              <span class="el-home-cta__trust-item" role="listitem" {{ block.shopify_attributes }}>
+                {%- if block.settings.show_check -%}
+                  <span class="el-home-cta__trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 7.5L6 10.5 L11 4"/>
+                    </svg>
+                  </span>
+                {%- endif -%}
+                {{ block.settings.text | escape }}
+              </span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL Home CTA",
+  "tag": "section",
+  "class": "section-el-home-cta",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_section", "label": "Show section", "default": true },
+    { "type": "range", "id": "padding_top",    "label": "Padding (vertical & horizontal)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 40, "info": "Used for top/bottom and left/right gutter around the card." },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom (overrides)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 40 },
+
+    { "type": "header", "content": "Card" },
+    { "type": "range", "id": "card_height", "label": "Card height (desktop)", "min": 400, "max": 800, "step": 10, "unit": "px", "default": 680 },
+    { "type": "range", "id": "card_radius", "label": "Card corner radius", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 28 },
+    {
+      "type": "select",
+      "id": "card_bg_tone",
+      "label": "Card placeholder tone",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "light", "label": "Light grey" },
+        { "value": "dark",  "label": "Dark" }
+      ],
+      "default": "cream"
+    },
+    { "type": "range", "id": "card_padding", "label": "Content padding inside card", "min": 20, "max": 80, "step": 4, "unit": "px", "default": 40 },
+
+    { "type": "header", "content": "Heading" },
+    { "type": "text",  "id": "heading_lead",  "label": "Heading — lead",  "default": "Start your" },
+    { "type": "text",  "id": "heading_muted", "label": "Heading — muted (after lead)", "default": "daily ritual." },
+    { "type": "range", "id": "heading_size",  "label": "Heading size (desktop)", "min": 56, "max": 140, "step": 2, "unit": "px", "default": 112 },
+
+    { "type": "header", "content": "Product" },
+    { "type": "product", "id": "cta_product", "label": "Featured product", "info": "Select Cognitive Reserve to render dynamic prices. Leave empty to use the manual description text below as fallback." },
+    { "type": "range", "id": "subscribe_discount_percent", "label": "Subscribe & Save discount", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 5, "info": "Visual discount used in description and Subscribe button label. Same as Hero/Ritual." },
+
+    { "type": "header", "content": "Description" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "60 capsules. 30-day supply. Free UK delivery. Cancel any time." },
+    { "type": "range",    "id": "description_max_width", "label": "Description max-width", "min": 320, "max": 800, "step": 10, "unit": "px", "default": 620 },
+    { "type": "color",    "id": "description_color", "label": "Description text color", "default": "#3c3c41" },
+
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "primary_cta_label", "label": "Primary CTA label", "default": "Start Your Daily Ritual" },
+    { "type": "url",  "id": "primary_cta_link",  "label": "Primary CTA link",  "info": "If empty, falls back to the Featured product URL, then to /products/cognitive-reserve." },
+    { "type": "url",  "id": "secondary_cta_link", "label": "Secondary CTA link", "info": "If empty, falls back to the Featured product URL, then to /products/cognitive-reserve." },
+
+    { "type": "header", "content": "Image / Placeholder" },
+    { "type": "image_picker", "id": "image",    "label": "Background image (overrides placeholder)" },
+    { "type": "text",         "id": "image_alt", "label": "Image alt text", "info": "Falls back to placeholder label, then to heading lead." },
+    { "type": "text",     "id": "placeholder_label", "label": "Placeholder label (shown if no image)", "default": "Final hero — product + lifestyle, advertised energy" },
+    { "type": "textarea", "id": "placeholder_note",  "label": "Placeholder note (shown if no image)",  "default": "Bold product-forward landscape. Hero scale." },
+    { "type": "color",    "id": "overlay_tint",      "label": "Text overlay tint (optional, for image readability)", "default": "#ffffff" },
+    { "type": "range",    "id": "overlay_tint_opacity", "label": "Tint opacity", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 0, "info": "Increase if dark text isn't readable on a busy image. 0 = no tint." }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust item",
+      "limit": 6,
+      "settings": [
+        { "type": "text",     "id": "text",       "label": "Text",          "default": "Free UK delivery" },
+        { "type": "checkbox", "id": "show_check", "label": "Show check icon", "default": true }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Home CTA",
+      "blocks": [
+        { "type": "trust_item", "settings": { "text": "Free UK delivery", "show_check": true } },
+        { "type": "trust_item", "settings": { "text": "30-day returns",   "show_check": true } },
+        { "type": "trust_item", "settings": { "text": "Cancel anytime",   "show_check": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

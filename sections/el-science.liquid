@@ -1,0 +1,537 @@
+<style>
+.el-science {
+  background-color: {{ section.settings.bg_color | default: '#f5f0e8' }};
+  padding: 120px 20px;
+  font-family: 'Outfit', 'Helvetica Neue', sans-serif;
+  color: #0a0a0a;
+  position: relative;
+  overflow: hidden;
+}
+
+.el-science__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.el-science__header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.el-science__eyebrow {
+  color: #c9a84c;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.el-science__eyebrow::before,
+.el-science__eyebrow::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: rgba(201, 168, 76, 0.4);
+}
+
+.el-science__divider {
+  display: none;
+}
+
+.el-science__heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #0f1f18;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.el-science__subheading {
+  color: rgba(15, 31, 24, 0.5);
+  font-size: 15px;
+  line-height: 1.8;
+  font-weight: 300;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.el-science__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.el-science__card {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(201, 168, 76, 0.12);
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 0, 0.15, 1);
+  backdrop-filter: blur(10px);
+}
+
+.el-science__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.4), transparent);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.el-science__card:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(201, 168, 76, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(15, 31, 24, 0.08);
+}
+
+.el-science__card:hover::before {
+  opacity: 1;
+}
+
+.el-science__card:nth-child(2),
+.el-science__card:nth-child(4) {
+  transform: translateY(40px);
+}
+
+.el-science__card:nth-child(2):hover,
+.el-science__card:nth-child(4):hover {
+  transform: translateY(36px);
+}
+
+.el-science__media {
+  aspect-ratio: 4 / 3;
+  background: rgba(245, 240, 232, 0.5);
+  overflow: hidden;
+  position: relative;
+}
+
+.el-science__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 0, 0.15, 1);
+}
+
+.el-science__card:hover .el-science__media img {
+  transform: scale(1.06);
+}
+
+.el-science__body {
+  padding: 36px 36px 40px;
+  position: relative;
+}
+
+.el-science__number {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  font-family: 'Cinzel', serif;
+  font-size: 72px;
+  font-weight: 400;
+  color: rgba(201, 168, 76, 0.08);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.el-science__category {
+  color: #c9a84c;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.el-science__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #0f1f18;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.el-science__desc {
+  color: rgba(15, 31, 24, 0.55);
+  font-size: 14px;
+  line-height: 1.75;
+  font-weight: 300;
+  margin-bottom: 24px;
+}
+
+.el-science__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.el-science__tag {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #0f1f18;
+  padding: 6px 14px;
+  border: 1px solid rgba(15, 31, 24, 0.12);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.el-science__card:hover .el-science__tag {
+  border-color: rgba(201, 168, 76, 0.3);
+}
+
+@media screen and (max-width: 900px) {
+  .el-science {
+    padding: 80px 16px;
+  }
+
+  .el-science__header {
+    margin-bottom: 60px;
+  }
+
+  .el-science__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .el-science__card:nth-child(2),
+  .el-science__card:nth-child(4) {
+    transform: none;
+  }
+
+  .el-science__card:hover {
+    transform: none;
+  }
+
+  .el-science__card:nth-child(2):hover,
+  .el-science__card:nth-child(4):hover {
+    transform: none;
+  }
+
+  .el-science__body {
+    padding: 28px 24px 32px;
+  }
+
+  .el-science__number {
+    font-size: 56px;
+    right: 16px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .el-science {
+    padding: 60px 12px;
+  }
+
+  .el-science__heading {
+    font-size: 32px;
+  }
+
+  .el-science__body {
+    padding: 24px 20px 28px;
+  }
+}
+</style>
+
+<section class="el-science" id="El-Science-{{ section.id }}">
+  <div class="el-science__inner">
+    <header class="el-science__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="el-science__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <hr class="el-science__divider" />
+      {%- if section.settings.heading != blank -%}
+        <h2 class="el-science__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="el-science__subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </header>
+
+    <div class="el-science__grid">
+      {%- for i in (1..4) -%}
+        {%- case i -%}
+          {%- when 1 -%}
+            {%- assign c_number = section.settings.card1_number -%}
+            {%- assign c_category = section.settings.card1_category -%}
+            {%- assign c_title = section.settings.card1_title -%}
+            {%- assign c_desc = section.settings.card1_desc -%}
+            {%- assign c_tags = section.settings.card1_tags -%}
+            {%- assign c_image_src = 'https://cdn.shopify.com/s/files/1/1016/4984/2508/files/01.avif?v=1776276276' -%}
+          {%- when 2 -%}
+            {%- assign c_number = section.settings.card2_number -%}
+            {%- assign c_category = section.settings.card2_category -%}
+            {%- assign c_title = section.settings.card2_title -%}
+            {%- assign c_desc = section.settings.card2_desc -%}
+            {%- assign c_tags = section.settings.card2_tags -%}
+            {%- assign c_image_src = 'https://cdn.shopify.com/s/files/1/1016/4984/2508/files/02section.avif?v=1776276589' -%}
+          {%- when 3 -%}
+            {%- assign c_number = section.settings.card3_number -%}
+            {%- assign c_category = section.settings.card3_category -%}
+            {%- assign c_title = section.settings.card3_title -%}
+            {%- assign c_desc = section.settings.card3_desc -%}
+            {%- assign c_tags = section.settings.card3_tags -%}
+            {%- assign c_image_src = 'https://cdn.shopify.com/s/files/1/1016/4984/2508/files/03section.jpg?v=1776276593' -%}
+          {%- when 4 -%}
+            {%- assign c_number = section.settings.card4_number -%}
+            {%- assign c_category = section.settings.card4_category -%}
+            {%- assign c_title = section.settings.card4_title -%}
+            {%- assign c_desc = section.settings.card4_desc -%}
+            {%- assign c_tags = section.settings.card4_tags -%}
+            {%- assign c_image_src = 'https://cdn.shopify.com/s/files/1/1016/4984/2508/files/04section.jpg?v=1776276593' -%}
+        {%- endcase -%}
+
+        <article class="el-science__card">
+          <div class="el-science__media">
+            <img class="el-science__img"
+                 src="{{ c_image_src }}"
+                 alt="{{ c_title }}"
+                 loading="lazy"
+                 style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="el-science__body">
+            {%- if c_number != blank -%}
+              <span class="el-science__number" aria-hidden="true">{{ c_number }}</span>
+            {%- endif -%}
+            {%- if c_category != blank -%}
+              <p class="el-science__category">{{ c_category }}</p>
+            {%- endif -%}
+            {%- if c_title != blank -%}
+              <h3 class="el-science__title">{{ c_title }}</h3>
+            {%- endif -%}
+            {%- if c_desc != blank -%}
+              <p class="el-science__desc">{{ c_desc }}</p>
+            {%- endif -%}
+            {%- if c_tags != blank -%}
+              {%- assign tag_list = c_tags | split: '·' -%}
+              <div class="el-science__tags">
+                {%- for tag in tag_list -%}
+                  {%- assign tag_clean = tag | strip -%}
+                  {%- if tag_clean != blank -%}
+                    <span class="el-science__tag">{{ tag_clean }}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EL Science",
+  "tag": "section",
+  "class": "section-el-science",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#f5f0e8"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Science"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Cognitive Reserve"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "6 science-backed ingredients working together for focus, energy, gut health and better sleep."
+    },
+    {
+      "type": "header",
+      "content": "Card 01 — Mental Clarity"
+    },
+    {
+      "type": "image_picker",
+      "id": "card1_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "card1_number",
+      "label": "Number",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "card1_category",
+      "label": "Category",
+      "default": "MENTAL CLARITY"
+    },
+    {
+      "type": "text",
+      "id": "card1_title",
+      "label": "Title",
+      "default": "Enhanced Focus"
+    },
+    {
+      "type": "textarea",
+      "id": "card1_desc",
+      "label": "Description",
+      "default": "Safr'Inside® saffron extract and EnXtra® support mental clarity and focus without the jitters of caffeine."
+    },
+    {
+      "type": "text",
+      "id": "card1_tags",
+      "label": "Tags (separate with ·)",
+      "default": "Non-Stimulant · No Crash · All Day"
+    },
+    {
+      "type": "header",
+      "content": "Card 02 — Sustained Energy"
+    },
+    {
+      "type": "image_picker",
+      "id": "card2_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "card2_number",
+      "label": "Number",
+      "default": "02"
+    },
+    {
+      "type": "text",
+      "id": "card2_category",
+      "label": "Category",
+      "default": "SUSTAINED ENERGY"
+    },
+    {
+      "type": "text",
+      "id": "card2_title",
+      "label": "Title",
+      "default": "Natural Energy"
+    },
+    {
+      "type": "textarea",
+      "id": "card2_desc",
+      "label": "Description",
+      "default": "Vitamin B12 and Vitamin C contribute to the reduction of tiredness and fatigue. Sustained energy all day."
+    },
+    {
+      "type": "text",
+      "id": "card2_tags",
+      "label": "Tags (separate with ·)",
+      "default": "No Caffeine · Sustained · EFSA Approved"
+    },
+    {
+      "type": "header",
+      "content": "Card 03 — Gut Health"
+    },
+    {
+      "type": "image_picker",
+      "id": "card3_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "card3_number",
+      "label": "Number",
+      "default": "03"
+    },
+    {
+      "type": "text",
+      "id": "card3_category",
+      "label": "Category",
+      "default": "GUT HEALTH"
+    },
+    {
+      "type": "text",
+      "id": "card3_title",
+      "label": "Title",
+      "default": "Digestive Balance"
+    },
+    {
+      "type": "textarea",
+      "id": "card3_desc",
+      "label": "Description",
+      "default": "A precision-dosed probiotic blend supporting your gut microbiome for daily digestive comfort and balance."
+    },
+    {
+      "type": "text",
+      "id": "card3_tags",
+      "label": "Tags (separate with ·)",
+      "default": "1B CFU · Shelf Stable · Daily Support"
+    },
+    {
+      "type": "header",
+      "content": "Card 04 — Better Sleep"
+    },
+    {
+      "type": "image_picker",
+      "id": "card4_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "card4_number",
+      "label": "Number",
+      "default": "04"
+    },
+    {
+      "type": "text",
+      "id": "card4_category",
+      "label": "Category",
+      "default": "BETTER SLEEP"
+    },
+    {
+      "type": "text",
+      "id": "card4_title",
+      "label": "Title",
+      "default": "Quality Rest"
+    },
+    {
+      "type": "textarea",
+      "id": "card4_desc",
+      "label": "Description",
+      "default": "A calming blend of natural botanicals to help you unwind, fall asleep faster and wake up refreshed."
+    },
+    {
+      "type": "text",
+      "id": "card4_tags",
+      "label": "Tags (separate with ·)",
+      "default": "Relaxation · Natural · Non-Habit Forming"
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL Science"
+    }
+  ]
+}
+{% endschema %}
